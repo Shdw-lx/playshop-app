@@ -14,6 +14,7 @@ PlayShop is a social-commerce app: a vertical photo/video **Feed**, shop discove
 - **[DECISION]** No delivery, transport or parcel tracking by PlayShop. Products are picked up in shop; services are performed by the merchant.
 - **[DECISION]** Languages: French and English from v1. No hardcoded UI strings.
 - **[DECISION]** The server is the source of truth for every financial state.
+- **FIGMA LINK** https://www.figma.com/design/6XZ0hivsfacasdgrFIeR1x/PlayShop-design?node-id=2-2052&t=E6jaf1fBsoDo2MuP-0
 
 ## 2. Stack
 
