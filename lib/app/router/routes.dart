@@ -1,0 +1,34 @@
+/// Chemins et noms de routes centralisés.
+abstract final class AppRoutes {
+  static const splash = '/splash';
+  static const feed = '/';
+  static const signIn = '/auth/sign-in';
+  static const shops = '/shops';
+  static const catalog = '/catalog';
+  static const services = '/services';
+  static const orders = '/orders';
+  static const bookings = '/bookings';
+  static const payments = '/payments';
+  static const loyalty = '/loyalty';
+  static const affiliates = '/affiliates';
+  static const notifications = '/notifications';
+  static const messaging = '/messages';
+  static const profile = '/profile';
+  static const create = '/create';
+  static const welcome = '/welcome';
+  static const signUp = '/auth/sign-up';
+
+  /// Consultation publique sans connexion (cahier §1) : tout ce qui n'est pas
+  /// listé ici reste public. Ces routes exigent un compte (actions sociales ou
+  /// commerciales protégées). Le serveur revérifie TOUJOURS les droits.
+  static const protectedPrefixes = <String>[
+    orders,
+    bookings,
+    payments,
+    loyalty,
+    affiliates,
+    notifications,
+    messaging,
+    create,
+  ];
+}
