@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 
-/// Bouton principal PlayShop (dégradé violet -> bleu).
+/// Bouton principal PlayShop (dégradé).
 class PsGradientButton extends StatelessWidget {
   const PsGradientButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.expanded = true,
+    this.gradient = PsGradients.primary,
+    this.pill = false,
+    this.trailingIcon,
   });
 
   final String label;
@@ -15,11 +18,16 @@ class PsGradientButton extends StatelessWidget {
   /// Null = désactivé (action impossible).
   final VoidCallback? onPressed;
   final bool expanded;
+  final Gradient gradient;
+
+  /// Extrémités complètement arrondies.
+  final bool pill;
+  final IconData? trailingIcon;
 
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
-    final radius = BorderRadius.circular(PsRadius.lg);
+    final radius = BorderRadius.circular(pill ? PsRadius.pill : PsRadius.lg);
 
     return Semantics(
       button: true,
@@ -31,10 +39,7 @@ class PsGradientButton extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: Ink(
-            decoration: BoxDecoration(
-              gradient: PsGradients.primary,
-              borderRadius: radius,
-            ),
+            decoration: BoxDecoration(gradient: gradient, borderRadius: radius),
             child: InkWell(
               borderRadius: radius,
               onTap: onPressed,
@@ -48,13 +53,22 @@ class PsGradientButton extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                       horizontal: PsSpacing.xl,
                     ),
-                    child: Text(
-                      label,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          label,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                        ),
+                        if (trailingIcon != null) ...[
+                          const SizedBox(width: PsSpacing.sm),
+                          Icon(trailingIcon, size: 20, color: Colors.white),
+                        ],
+                      ],
                     ),
                   ),
                 ),

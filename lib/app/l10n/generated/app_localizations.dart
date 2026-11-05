@@ -110,6 +110,48 @@ abstract class AppLocalizations {
   /// **'Réessayer'**
   String get actionRetry;
 
+  /// No description provided for @actionSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get actionSignIn;
+
+  /// No description provided for @actionSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get actionSignOut;
+
+  /// No description provided for @actionSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get actionSkip;
+
+  /// No description provided for @actionBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédent'**
+  String get actionBack;
+
+  /// No description provided for @actionNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get actionNext;
+
+  /// No description provided for @actionStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get actionStart;
+
+  /// No description provided for @actionCreateAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon compte'**
+  String get actionCreateAccount;
+
   /// No description provided for @stateLoading.
   ///
   /// In fr, this message translates to:
@@ -230,17 +272,11 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get navProfile;
 
-  /// No description provided for @actionSignIn.
+  /// No description provided for @navCreate.
   ///
   /// In fr, this message translates to:
-  /// **'Se connecter'**
-  String get actionSignIn;
-
-  /// No description provided for @actionSignOut.
-  ///
-  /// In fr, this message translates to:
-  /// **'Se déconnecter'**
-  String get actionSignOut;
+  /// **'Publier'**
+  String get navCreate;
 
   /// No description provided for @signInDevButton.
   ///
@@ -248,113 +284,89 @@ abstract class AppLocalizations {
   /// **'Connexion de test (dev)'**
   String get signInDevButton;
 
-  /// No description provided for @navCreate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Publier'**
-  String get navCreate;
-
   /// No description provided for @splashTagline.
   ///
   /// In fr, this message translates to:
   /// **'Regarde. Découvre. Achète sur place.'**
   String get splashTagline;
 
-  /// No description provided for @actionSkip.
+  /// No description provided for @onboarding1Line1.
   ///
   /// In fr, this message translates to:
-  /// **'Passer'**
-  String get actionSkip;
-
-  /// No description provided for @actionNext.
-  ///
-  /// In fr, this message translates to:
-  /// **'Suivant'**
-  String get actionNext;
-
-  /// No description provided for @actionStart.
-  ///
-  /// In fr, this message translates to:
-  /// **'Commencer'**
-  String get actionStart;
-
-  /// No description provided for @actionSee.
-  ///
-  /// In fr, this message translates to:
-  /// **'Voir'**
-  String get actionSee;
-
-  /// No description provided for @onboarding1Title.
-  ///
-  /// In fr, this message translates to:
-  /// **'Regarde, et trouve ce qui te plaît'**
-  String get onboarding1Title;
+  /// **'Bienvenue sur'**
+  String get onboarding1Line1;
 
   /// No description provided for @onboarding1Body.
   ///
   /// In fr, this message translates to:
-  /// **'Un fil de vidéos et de photos de boutiques près de chez toi. Aucun compte requis pour explorer.'**
+  /// **'Découvre, achète et profite d\'une expérience shopping unique.'**
   String get onboarding1Body;
 
-  /// No description provided for @onboarding1OfferTitle.
+  /// No description provided for @onboarding2Line1.
   ///
   /// In fr, this message translates to:
-  /// **'Robe wax, taille M'**
-  String get onboarding1OfferTitle;
+  /// **'Explore'**
+  String get onboarding2Line1;
 
-  /// No description provided for @onboarding1OfferCaption.
+  /// No description provided for @onboarding2Prefix.
   ///
   /// In fr, this message translates to:
-  /// **'Retrait en boutique'**
-  String get onboarding1OfferCaption;
+  /// **'les meilleures'**
+  String get onboarding2Prefix;
 
-  /// No description provided for @onboarding2Title.
+  /// No description provided for @onboarding2Accent.
   ///
   /// In fr, this message translates to:
-  /// **'Une offre vue, une offre vraie'**
-  String get onboarding2Title;
+  /// **'boutiques'**
+  String get onboarding2Accent;
 
   /// No description provided for @onboarding2Body.
   ///
   /// In fr, this message translates to:
-  /// **'Le prix affiché est celui de la boutique. Tu paies via PlayShop, tu inspectes sur place, puis tu confirmes.'**
+  /// **'Trouve tes boutiques préférées près de chez toi et parcours leurs vitrines.'**
   String get onboarding2Body;
 
-  /// No description provided for @onboarding2OfferTitle.
+  /// No description provided for @onboarding3Line1.
   ///
   /// In fr, this message translates to:
-  /// **'Casque audio'**
-  String get onboarding2OfferTitle;
+  /// **'Récupère ta commande'**
+  String get onboarding3Line1;
 
-  /// No description provided for @onboarding2OfferCaption.
+  /// No description provided for @onboarding3Prefix.
   ///
   /// In fr, this message translates to:
-  /// **'Inspection sur place'**
-  String get onboarding2OfferCaption;
+  /// **'directement en'**
+  String get onboarding3Prefix;
 
-  /// No description provided for @onboarding3Title.
+  /// No description provided for @onboarding3Accent.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvre ta boutique, garde ton compte'**
-  String get onboarding3Title;
+  /// **'boutique'**
+  String get onboarding3Accent;
 
   /// No description provided for @onboarding3Body.
   ///
   /// In fr, this message translates to:
-  /// **'Produits, services ou les deux. Un seul compte pour acheter, publier et vendre.'**
+  /// **'Tu inspectes l\'article sur place, puis tu confirmes la remise.'**
   String get onboarding3Body;
 
-  /// No description provided for @onboarding3OfferTitle.
+  /// No description provided for @onboarding4Line1.
   ///
   /// In fr, this message translates to:
-  /// **'Massage relaxant'**
-  String get onboarding3OfferTitle;
+  /// **'Paie en toute sécurité'**
+  String get onboarding4Line1;
 
-  /// No description provided for @onboarding3OfferCaption.
+  /// No description provided for @onboarding4Prefix.
   ///
   /// In fr, this message translates to:
-  /// **'Sur réservation'**
-  String get onboarding3OfferCaption;
+  /// **'avec'**
+  String get onboarding4Prefix;
+
+  /// No description provided for @onboarding4Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton paiement est protégé jusqu\'à ta confirmation. Gagne aussi des récompenses sur tes achats éligibles.'**
+  String get onboarding4Body;
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionRetry => 'Try again';
 
   @override
+  String get actionSignIn => 'Sign in';
+
+  @override
+  String get actionSignOut => 'Sign out';
+
+  @override
+  String get actionSkip => 'Skip';
+
+  @override
+  String get actionBack => 'Previous';
+
+  @override
+  String get actionNext => 'Next';
+
+  @override
+  String get actionStart => 'Get started';
+
+  @override
+  String get actionCreateAccount => 'Create my account';
+
+  @override
   String get stateLoading => 'Loading…';
 
   @override
@@ -83,68 +104,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get actionSignIn => 'Sign in';
-
-  @override
-  String get actionSignOut => 'Sign out';
+  String get navCreate => 'Create';
 
   @override
   String get signInDevButton => 'Test sign-in (dev)';
 
   @override
-  String get navCreate => 'Create';
-
-  @override
   String get splashTagline => 'Watch. Discover. Buy in person.';
 
   @override
-  String get actionSkip => 'Skip';
-
-  @override
-  String get actionNext => 'Next';
-
-  @override
-  String get actionStart => 'Get started';
-
-  @override
-  String get actionSee => 'View';
-
-  @override
-  String get onboarding1Title => 'Watch, and find what you like';
+  String get onboarding1Line1 => 'Welcome to';
 
   @override
   String get onboarding1Body =>
-      'A feed of videos and photos from shops near you. No account needed to explore.';
+      'Discover, shop and enjoy a unique shopping experience.';
 
   @override
-  String get onboarding1OfferTitle => 'Wax dress, size M';
+  String get onboarding2Line1 => 'Explore';
 
   @override
-  String get onboarding1OfferCaption => 'Pick up in store';
+  String get onboarding2Prefix => 'the best';
 
   @override
-  String get onboarding2Title => 'One offer seen, one real offer';
+  String get onboarding2Accent => 'shops';
 
   @override
   String get onboarding2Body =>
-      'The price shown is the shop\'s price. You pay through PlayShop, inspect in person, then confirm.';
+      'Find your favourite shops near you and browse their storefronts.';
 
   @override
-  String get onboarding2OfferTitle => 'Audio headset';
+  String get onboarding3Line1 => 'Pick up your order';
 
   @override
-  String get onboarding2OfferCaption => 'Inspect on site';
+  String get onboarding3Prefix => 'right in';
 
   @override
-  String get onboarding3Title => 'Open your shop, keep your account';
+  String get onboarding3Accent => 'store';
 
   @override
   String get onboarding3Body =>
-      'Products, services or both. One account to buy, publish and sell.';
+      'You inspect the item on the spot, then confirm the handover.';
 
   @override
-  String get onboarding3OfferTitle => 'Relaxing massage';
+  String get onboarding4Line1 => 'Pay with confidence';
 
   @override
-  String get onboarding3OfferCaption => 'By appointment';
+  String get onboarding4Prefix => 'with';
+
+  @override
+  String get onboarding4Body =>
+      'Your payment is protected until you confirm. Earn rewards on eligible purchases too.';
 }

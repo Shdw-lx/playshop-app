@@ -134,3 +134,53 @@ extension PsPaletteContext on BuildContext {
       ? PsPalette.dark
       : PsPalette.light;
 }
+
+/// Couleurs de marque des écrans d'accueil (splash, bienvenue…).
+/// Ces écrans restent sombres dans les deux thèmes : on change tout ici.
+abstract final class PsBrand {
+  // Fond de l'écran de bienvenue (haut → bas).
+  static const welcomeBackgroundTop = Color(0xFF0F0331);
+  static const welcomeBackgroundMid = Color(0xFF06021F);
+  static const welcomeBackgroundBottom = Color(0xFF040213);
+  static const welcomeBackground = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      welcomeBackgroundTop,
+      welcomeBackgroundMid,
+      welcomeBackgroundBottom,
+    ],
+    stops: [0, 0.55, 1],
+  );
+
+  // Dégradé « vif » (boutons, mot-clé PlayShop).
+  static const vividStart = Color(0xFF9314FD);
+  static const vividEnd = Color(0xFF2C94FE);
+  static const vivid = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [vividStart, vividEnd],
+  );
+
+  // Couleurs d'accent des pages de bienvenue.
+  static const violet = Color(0xFF7A0AF5);
+  static const amber = Color(0xFFFFB900);
+  static const blue = Color(0xFF0395FD);
+
+  // Indicateur de pages, texte, verre dépoli.
+  static const dotOff = Color(0xFF2D2152);
+  static const bodyText = Color(0xFFD9D4EC);
+  static const glassFill = Color(0x1FFFFFFF); // blanc 12 %
+  static const glassBorder = Color(0x47FFFFFF); // blanc 28 %
+
+  // Image introuvable : fond de secours.
+  static const fallbackMedia = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF7B3AE8), Color(0xFF4E2B9E), Color(0xFF1F1A4D)],
+  );
+
+  // Splash.
+  static const splashHalo = Color(0xFF301B57);
+  static const splashHaloClear = Color(0x00301B57); // même teinte, transparent
+}

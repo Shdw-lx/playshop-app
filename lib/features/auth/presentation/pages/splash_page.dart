@@ -25,7 +25,6 @@ const _holdAfterFull = Duration(
 ); // « P » plein avant de partir
 const _exitDuration = Duration(milliseconds: 350); // fondu de sortie
 const _ambientDuration = Duration(seconds: 12);
-const _haloColor = Color(0xFF301B57);
 const _glyphOpacity = 0.07;
 const _latticeSpacing = 28.0;
 const _latticeFadeStart = 0.66;
@@ -155,7 +154,7 @@ class _SplashPageState extends ConsumerState<SplashPage>
                       gradient: RadialGradient(
                         center: Alignment(0, -0.5),
                         radius: 0.55,
-                        colors: [_haloColor, Color(0x00301B57)],
+                        colors: [PsBrand.splashHalo, PsBrand.splashHaloClear],
                       ),
                     ),
                   ),

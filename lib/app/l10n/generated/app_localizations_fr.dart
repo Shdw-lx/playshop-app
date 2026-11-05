@@ -16,6 +16,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionRetry => 'Réessayer';
 
   @override
+  String get actionSignIn => 'Se connecter';
+
+  @override
+  String get actionSignOut => 'Se déconnecter';
+
+  @override
+  String get actionSkip => 'Passer';
+
+  @override
+  String get actionBack => 'Précédent';
+
+  @override
+  String get actionNext => 'Suivant';
+
+  @override
+  String get actionStart => 'Commencer';
+
+  @override
+  String get actionCreateAccount => 'Créer mon compte';
+
+  @override
   String get stateLoading => 'Chargement…';
 
   @override
@@ -83,68 +104,54 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get actionSignIn => 'Se connecter';
-
-  @override
-  String get actionSignOut => 'Se déconnecter';
+  String get navCreate => 'Publier';
 
   @override
   String get signInDevButton => 'Connexion de test (dev)';
 
   @override
-  String get navCreate => 'Publier';
-
-  @override
   String get splashTagline => 'Regarde. Découvre. Achète sur place.';
 
   @override
-  String get actionSkip => 'Passer';
-
-  @override
-  String get actionNext => 'Suivant';
-
-  @override
-  String get actionStart => 'Commencer';
-
-  @override
-  String get actionSee => 'Voir';
-
-  @override
-  String get onboarding1Title => 'Regarde, et trouve ce qui te plaît';
+  String get onboarding1Line1 => 'Bienvenue sur';
 
   @override
   String get onboarding1Body =>
-      'Un fil de vidéos et de photos de boutiques près de chez toi. Aucun compte requis pour explorer.';
+      'Découvre, achète et profite d\'une expérience shopping unique.';
 
   @override
-  String get onboarding1OfferTitle => 'Robe wax, taille M';
+  String get onboarding2Line1 => 'Explore';
 
   @override
-  String get onboarding1OfferCaption => 'Retrait en boutique';
+  String get onboarding2Prefix => 'les meilleures';
 
   @override
-  String get onboarding2Title => 'Une offre vue, une offre vraie';
+  String get onboarding2Accent => 'boutiques';
 
   @override
   String get onboarding2Body =>
-      'Le prix affiché est celui de la boutique. Tu paies via PlayShop, tu inspectes sur place, puis tu confirmes.';
+      'Trouve tes boutiques préférées près de chez toi et parcours leurs vitrines.';
 
   @override
-  String get onboarding2OfferTitle => 'Casque audio';
+  String get onboarding3Line1 => 'Récupère ta commande';
 
   @override
-  String get onboarding2OfferCaption => 'Inspection sur place';
+  String get onboarding3Prefix => 'directement en';
 
   @override
-  String get onboarding3Title => 'Ouvre ta boutique, garde ton compte';
+  String get onboarding3Accent => 'boutique';
 
   @override
   String get onboarding3Body =>
-      'Produits, services ou les deux. Un seul compte pour acheter, publier et vendre.';
+      'Tu inspectes l\'article sur place, puis tu confirmes la remise.';
 
   @override
-  String get onboarding3OfferTitle => 'Massage relaxant';
+  String get onboarding4Line1 => 'Paie en toute sécurité';
 
   @override
-  String get onboarding3OfferCaption => 'Sur réservation';
+  String get onboarding4Prefix => 'avec';
+
+  @override
+  String get onboarding4Body =>
+      'Ton paiement est protégé jusqu\'à ta confirmation. Gagne aussi des récompenses sur tes achats éligibles.';
 }
