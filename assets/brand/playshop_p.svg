@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 577" fill="none" role="img" aria-label="PlayShop">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="496" y2="577" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A3BED"/>
+      <stop offset="1" stop-color="#4D6CF3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#g)" fill-rule="evenodd" d="M0 0H304A192.5 192.5 0 0 1 304 385H160V577H0Z M176 113L318 193L176 273Z"/>
+</svg>
