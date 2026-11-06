@@ -154,4 +154,231 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onboarding4Body =>
       'Ton paiement est protégé jusqu\'à ta confirmation. Gagne aussi des récompenses sur tes achats éligibles.';
+
+  @override
+  String get actionGoBack => 'Retour';
+
+  @override
+  String get actionShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get actionHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get commonComingSoon => 'Bientôt disponible.';
+
+  @override
+  String get fieldEmailHint => 'Adresse e-mail';
+
+  @override
+  String get fieldPasswordHint => 'Mot de passe';
+
+  @override
+  String get fieldFullNameHint => 'Nom complet';
+
+  @override
+  String get fieldPasswordTooShort => '8 caractères minimum.';
+
+  @override
+  String get signInTitle => 'Bon retour !';
+
+  @override
+  String get signInSubtitle => 'Connectez-vous pour continuer';
+
+  @override
+  String get authRememberMe => 'Se souvenir de moi';
+
+  @override
+  String get authForgotPasswordLink => 'Mot de passe oublié ?';
+
+  @override
+  String get authSignInSubmit => 'Se connecter';
+
+  @override
+  String get authOr => 'ou';
+
+  @override
+  String get authContinueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get authNoAccountYet => 'Pas encore de compte ?';
+
+  @override
+  String get authSignUpLink => 'S\'inscrire';
+
+  @override
+  String get authHaveAccount => 'Déjà un compte ?';
+
+  @override
+  String get authSignInLink => 'Se connecter';
+
+  @override
+  String get signUpTitle => 'Créez votre compte';
+
+  @override
+  String get signUpSubtitle => 'Rejoignez notre communauté !';
+
+  @override
+  String get authAcceptPrefix => 'J\'accepte les ';
+
+  @override
+  String get authTermsLink => 'conditions d\'utilisation';
+
+  @override
+  String get authAcceptMiddle => ' et la ';
+
+  @override
+  String get authPrivacyLink => 'politique de confidentialité';
+
+  @override
+  String get authTermsRequired =>
+      'Vous devez accepter les conditions pour continuer.';
+
+  @override
+  String get authSignUpSubmit => 'S\'inscrire';
+
+  @override
+  String get forgotTitle => 'Mot de passe oublié ?';
+
+  @override
+  String get forgotBody =>
+      'Pas de souci ! Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.';
+
+  @override
+  String get forgotSend => 'Envoyer le lien';
+
+  @override
+  String get forgotSentTitle => 'Lien envoyé';
+
+  @override
+  String get forgotSentBody =>
+      'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé. Pensez à vérifier vos spams.';
+
+  @override
+  String get authBackToSignIn => 'Retour à la connexion';
+
+  @override
+  String get authErrorInvalidCredentials => 'E-mail ou mot de passe incorrect.';
+
+  @override
+  String get authErrorEmailTaken =>
+      'Un compte existe déjà avec cette adresse e-mail.';
+
+  @override
+  String get authErrorNetwork =>
+      'Connexion impossible. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get authErrorGeneric => 'Une erreur est survenue. Réessayez.';
+
+  @override
+  String get actionExplore => 'Explorer';
+
+  @override
+  String get gateTitle => 'Connectez-vous pour continuer';
+
+  @override
+  String get gateBody =>
+      'Pour aimer, commenter ou commander, il faut un compte PlayShop. Vous gardez l\'accès à tout le reste sans compte.';
+
+  @override
+  String get gateLater => 'Plus tard';
+
+  @override
+  String get profileGuestTitle => 'Connectez-vous pour accéder à votre profil';
+
+  @override
+  String get profileGuestBody =>
+      'Retrouvez vos publications, vos abonnés et vos boutiques au même endroit.';
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profilePosts => 'Publications';
+
+  @override
+  String get profileFollowers => 'Abonnés';
+
+  @override
+  String get profileFollowing => 'Abonnements';
+
+  @override
+  String get profileTabAbout => 'À propos';
+
+  @override
+  String get profileRoleClient => 'Client';
+
+  @override
+  String get profileRoleCreator => 'Créateur';
+
+  @override
+  String get profileMyShops => 'Mes boutiques';
+
+  @override
+  String get profileEmptyPosts => 'Aucune publication pour l\'instant';
+
+  @override
+  String get profileEmptyPostsCta => 'Publier';
+
+  @override
+  String get profileAboutBio => 'Biographie';
+
+  @override
+  String get profileAboutCountry => 'Pays';
+
+  @override
+  String get profileAboutMember => 'Membre depuis';
+
+  @override
+  String get profileShare => 'Partager';
+
+  @override
+  String get profileMore => 'Plus d\'options';
+
+  @override
+  String get profileChangePhoto => 'Changer la photo';
+
+  @override
+  String get profileSettings => 'Paramètres';
+
+  @override
+  String get profileAddName => 'Ajoutez votre nom';
+
+  @override
+  String get profileAddBio => 'Ajoutez une bio';
+
+  @override
+  String get profileAboutEmpty => 'Complétez votre profil pour vous présenter.';
+
+  @override
+  String get profileAboutComplete => 'Compléter';
+
+  @override
+  String get editProfileTitle => 'Modifier le profil';
+
+  @override
+  String get editNameLabel => 'Nom public';
+
+  @override
+  String get editHandleLabel => 'Identifiant';
+
+  @override
+  String get editBioLabel => 'Biographie';
+
+  @override
+  String get editCountryLabel => 'Pays';
+
+  @override
+  String get editSave => 'Enregistrer';
+
+  @override
+  String get editChangeBanner => 'Changer';
+
+  @override
+  String get profileSaved => 'Profil mis à jour.';
+
+  @override
+  String get fieldHandleInvalid =>
+      '3 à 30 caractères : lettres, chiffres, point ou tiret bas.';
 }

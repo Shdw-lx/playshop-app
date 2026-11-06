@@ -17,6 +17,7 @@ class PlayShopApp extends ConsumerWidget {
       themeMode: ThemeMode.system, // clair / sombre / automatique (cahier §16)
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: false,
     );
   }
 }

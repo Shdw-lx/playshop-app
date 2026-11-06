@@ -11,6 +11,7 @@ import 'package:playshop_app/core/a11y/a11y.dart';
 import 'package:playshop_app/features/auth/data/onboarding_store.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 
 // Les couleurs viennent de PsBrand (lib/app/theme/tokens.dart).
 
@@ -85,10 +86,14 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
     super.dispose();
   }
 
-  Future<void> _finish(String route) async {
+  Future<void> _finish(String route, {bool push = false}) async {
     await ref.read(onboardingStoreProvider).markSeen();
     if (!mounted) return;
-    context.go(route);
+    if (push) {
+      context.push(route);
+    } else {
+      context.go(route);
+    }
   }
 
   void _goTo(int index) {
@@ -125,7 +130,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
 
   void _next() {
     if (_isLast) {
-      _finish(AppRoutes.signUp); // « Créer mon compte »
+      _finish(AppRoutes.feed);
       return;
     }
     _go(1);
@@ -172,8 +177,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
     ];
 
     final label = _page == 0
-        ? l10n.actionStart
-        : (_isLast ? l10n.actionCreateAccount : l10n.actionNext);
+        ? l10n.actionExplore
+        : (_isLast ? l10n.actionStart : l10n.actionNext);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
@@ -266,22 +271,59 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
                           24,
                           0,
                           24,
-                          PsSpacing.xl,
+                          PsSpacing.md,
                         ),
                         child: Center(
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 320),
-                            child: Row(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                Expanded(
-                                  child: PsGradientButton(
-                                    label: label,
-                                    onPressed: _next,
-                                    gradient: PsBrand.vivid,
-                                    pill: true,
-                                    trailingIcon: _isLast
-                                        ? null
-                                        : Icons.arrow_forward_rounded,
+                                PsGradientButton(
+                                  label: label,
+                                  onPressed: _next,
+                                  expanded: true,
+                                  gradient: PsBrand.vivid,
+                                  pill: true,
+                                  trailingIcon: Icons.arrow_forward_rounded,
+                                ),
+                                const SizedBox(height: 6),
+                                // Place réservée : pas de saut de mise en page.
+                                AnimatedOpacity(
+                                  opacity: _isLast ? 1 : 0,
+                                  duration: PsDurations.panel,
+                                  child: IgnorePointer(
+                                    ignoring: !_isLast,
+                                    child: ExcludeSemantics(
+                                      excluding: !_isLast,
+                                      child: Wrap(
+                                        alignment: WrapAlignment.center,
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
+                                        children: [
+                                          AuthLink(
+                                            label: l10n.actionCreateAccount,
+                                            onPressed: () => _finish(
+                                              AppRoutes.signUp,
+                                              push: true,
+                                            ),
+                                          ),
+                                          const Text(
+                                            '·',
+                                            style: TextStyle(
+                                              color: PsBrand.fieldHint,
+                                            ),
+                                          ),
+                                          AuthLink(
+                                            label: l10n.authSignInLink,
+                                            onPressed: () => _finish(
+                                              AppRoutes.signIn,
+                                              push: true,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],

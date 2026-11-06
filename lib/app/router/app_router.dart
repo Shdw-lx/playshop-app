@@ -6,7 +6,6 @@ import 'package:playshop_app/app/router/guards.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/affiliates/presentation/pages/affiliates_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/auth_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/profile_page.dart';
 import 'package:playshop_app/features/bookings/presentation/pages/bookings_page.dart';
 import 'package:playshop_app/features/catalog/presentation/pages/catalog_page.dart';
@@ -20,8 +19,11 @@ import 'package:playshop_app/features/services/presentation/pages/services_page.
 import 'package:playshop_app/features/shops/presentation/pages/shops_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/create_post_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/splash_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/welcome_page.dart';
+import 'package:playshop_app/features/auth/presentation/pages/sign_in_page.dart';
+import 'package:playshop_app/features/auth/presentation/pages/sign_up_page.dart';
+import 'package:playshop_app/features/auth/presentation/pages/forgot_password_page.dart';
+import 'package:playshop_app/features/auth/presentation/pages/edit_profile_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Réévalue les redirections quand la session change.
@@ -76,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       // Écrans plein écran, hors barre du bas.
-      GoRoute(path: AppRoutes.signIn, builder: (_, _) => const AuthPage()),
+      GoRoute(path: AppRoutes.signIn, builder: (_, _) => SignInPage()),
       GoRoute(path: AppRoutes.catalog, builder: (_, _) => const CatalogPage()),
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashPage()),
       GoRoute(path: AppRoutes.welcome, builder: (_, _) => const WelcomePage()),
@@ -106,6 +108,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.create,
         builder: (_, _) => const CreatePostPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (_, _) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.profileEdit,
+        builder: (_, _) => const EditProfilePage(),
       ),
     ],
   );
