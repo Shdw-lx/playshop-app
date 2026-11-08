@@ -135,10 +135,11 @@ extension PsPaletteContext on BuildContext {
       : PsPalette.light;
 }
 
-/// Couleurs de marque des écrans d'accueil (splash, bienvenue…).
-/// Ces écrans restent sombres dans les deux thèmes : on change tout ici.
+/// Couleurs de marque des écrans d'accueil et d'authentification
+/// (splash, bienvenue, connexion, inscription…). Ces écrans restent sombres
+/// dans les deux thèmes : pour retoucher la palette, on change tout ICI.
 abstract final class PsBrand {
-  // Fond de l'écran de bienvenue (haut → bas).
+  // Fond (haut → bas).
   static const welcomeBackgroundTop = Color(0xFF0F0331);
   static const welcomeBackgroundMid = Color(0xFF06021F);
   static const welcomeBackgroundBottom = Color(0xFF040213);
@@ -162,16 +163,29 @@ abstract final class PsBrand {
     colors: [vividStart, vividEnd],
   );
 
-  // Couleurs d'accent des pages de bienvenue.
+  // Accents des pages de bienvenue.
   static const violet = Color(0xFF7A0AF5);
   static const amber = Color(0xFFFFB900);
   static const blue = Color(0xFF0395FD);
 
-  // Indicateur de pages, texte, verre dépoli.
+  // Textes et verre dépoli.
   static const dotOff = Color(0xFF2D2152);
   static const bodyText = Color(0xFFD9D4EC);
   static const glassFill = Color(0x1FFFFFFF); // blanc 12 %
   static const glassBorder = Color(0x47FFFFFF); // blanc 28 %
+
+  // Formulaires.
+  static const fieldFill = Color(0xFF13102B);
+  static const fieldBorder = Color(0xFF2E2A52);
+  static const fieldBorderFocus = Color(0xFF8B5CFF);
+  static const fieldHint = Color(0xFFB2ADCB);
+  static const link = Color(0xFF9B7BFF);
+  static const error = Color(0xFFFF6B7A);
+
+  // Vagues du bas et losanges animés.
+  static const waveDeep = Color(0xFF2A1670);
+  static const waveLight = Color(0xFF4B2BB8);
+  static const diamondSoft = Color(0xFFB9A4FF);
 
   // Image introuvable : fond de secours.
   static const fallbackMedia = LinearGradient(
@@ -182,5 +196,39 @@ abstract final class PsBrand {
 
   // Splash.
   static const splashHalo = Color(0xFF301B57);
-  static const splashHaloClear = Color(0x00301B57); // même teinte, transparent
+  static const splashHaloClear = Color(0x00301B57); // même teinte, transparente
+
+  // Dégradés de secours des vignettes (publications sans image).
+  static const mediaGradients = <LinearGradient>[
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF3B8CFF), Color(0xFF1A2A6B)],
+    ),
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFF2B245), Color(0xFF8A3E12)],
+    ),
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF7B3AE8), Color(0xFF1B1040)],
+    ),
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFB4560F), Color(0xFF4A3322)],
+    ),
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF3B8CFF), Color(0xFF7B3AE8)],
+    ),
+    LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFF2B245), Color(0xFF7B4CA8)],
+    ),
+  ];
 }

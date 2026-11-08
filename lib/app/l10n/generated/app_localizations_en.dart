@@ -154,4 +154,231 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding4Body =>
       'Your payment is protected until you confirm. Earn rewards on eligible purchases too.';
+
+  @override
+  String get actionGoBack => 'Back';
+
+  @override
+  String get actionShowPassword => 'Show password';
+
+  @override
+  String get actionHidePassword => 'Hide password';
+
+  @override
+  String get commonComingSoon => 'Coming soon.';
+
+  @override
+  String get fieldEmailHint => 'Email address';
+
+  @override
+  String get fieldPasswordHint => 'Password';
+
+  @override
+  String get fieldFullNameHint => 'Full name';
+
+  @override
+  String get fieldPasswordTooShort => 'At least 8 characters.';
+
+  @override
+  String get signInTitle => 'Welcome back!';
+
+  @override
+  String get signInSubtitle => 'Sign in to continue';
+
+  @override
+  String get authRememberMe => 'Remember me';
+
+  @override
+  String get authForgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get authSignInSubmit => 'Sign in';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authNoAccountYet => 'Don\'t have an account yet?';
+
+  @override
+  String get authSignUpLink => 'Sign up';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authSignInLink => 'Sign in';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpSubtitle => 'Join our community!';
+
+  @override
+  String get authAcceptPrefix => 'I accept the ';
+
+  @override
+  String get authTermsLink => 'terms of use';
+
+  @override
+  String get authAcceptMiddle => ' and the ';
+
+  @override
+  String get authPrivacyLink => 'privacy policy';
+
+  @override
+  String get authTermsRequired => 'You must accept the terms to continue.';
+
+  @override
+  String get authSignUpSubmit => 'Sign up';
+
+  @override
+  String get forgotTitle => 'Forgot your password?';
+
+  @override
+  String get forgotBody =>
+      'No worries! Enter your email address and we\'ll send you a link to reset your password.';
+
+  @override
+  String get forgotSend => 'Send the link';
+
+  @override
+  String get forgotSentTitle => 'Link sent';
+
+  @override
+  String get forgotSentBody =>
+      'If an account exists for this address, a reset link has just been sent. Remember to check your spam folder.';
+
+  @override
+  String get authBackToSignIn => 'Back to sign in';
+
+  @override
+  String get authErrorInvalidCredentials => 'Incorrect email or password.';
+
+  @override
+  String get authErrorEmailTaken =>
+      'An account already exists with this email address.';
+
+  @override
+  String get authErrorNetwork =>
+      'Unable to connect. Check your network and try again.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get actionExplore => 'Explore';
+
+  @override
+  String get gateTitle => 'Sign in to continue';
+
+  @override
+  String get gateBody =>
+      'To like, comment or order, you need a PlayShop account. You keep access to everything else without one.';
+
+  @override
+  String get gateLater => 'Later';
+
+  @override
+  String get profileGuestTitle => 'Sign in to access your profile';
+
+  @override
+  String get profileGuestBody =>
+      'Find your posts, followers and shops in one place.';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profilePosts => 'Posts';
+
+  @override
+  String get profileFollowers => 'Followers';
+
+  @override
+  String get profileFollowing => 'Following';
+
+  @override
+  String get profileTabAbout => 'About';
+
+  @override
+  String get profileRoleClient => 'Client';
+
+  @override
+  String get profileRoleCreator => 'Creator';
+
+  @override
+  String get profileMyShops => 'My shops';
+
+  @override
+  String get profileEmptyPosts => 'No posts yet';
+
+  @override
+  String get profileEmptyPostsCta => 'Post';
+
+  @override
+  String get profileAboutBio => 'Bio';
+
+  @override
+  String get profileAboutCountry => 'Country';
+
+  @override
+  String get profileAboutMember => 'Member since';
+
+  @override
+  String get profileShare => 'Share';
+
+  @override
+  String get profileMore => 'More options';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profileAddName => 'Add your name';
+
+  @override
+  String get profileAddBio => 'Add a bio';
+
+  @override
+  String get profileAboutEmpty =>
+      'Complete your profile to introduce yourself.';
+
+  @override
+  String get profileAboutComplete => 'Complete';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get editNameLabel => 'Public name';
+
+  @override
+  String get editHandleLabel => 'Username';
+
+  @override
+  String get editBioLabel => 'Bio';
+
+  @override
+  String get editCountryLabel => 'Country';
+
+  @override
+  String get editSave => 'Save';
+
+  @override
+  String get editChangeBanner => 'Change';
+
+  @override
+  String get profileSaved => 'Profile updated.';
+
+  @override
+  String get fieldHandleInvalid =>
+      '3 to 30 characters: letters, digits, dot or underscore.';
 }

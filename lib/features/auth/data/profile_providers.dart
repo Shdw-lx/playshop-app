@@ -1,0 +1,129 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/core/config/app_config.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
+import 'package:playshop_app/core/storage/display_cache.dart';
+import 'package:playshop_app/features/auth/domain/profile_repository.dart';
+
+/// Données de profil saisies par l'utilisateur, gardées sur l'appareil
+/// EN ATTENDANT l'API (contenu public du profil seulement : jamais de jeton,
+/// de pièce d'identité ni de donnée financière).
+class ProfileLocalStore {
+  ProfileLocalStore(this._cache);
+  final DisplayCache _cache;
+
+  static const _key = 'profile.me';
+
+  Map<String, dynamic>? read() {
+    final raw = _cache.read(_key);
+    if (raw == null) return null;
+    try {
+      return jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> write(Map<String, dynamic> value) =>
+      _cache.write(_key, jsonEncode(value));
+
+  Future<void> clear() => _cache.remove(_key);
+
+  /// Inscription : on retient le nom saisi.
+  Future<void> saveOnSignUp(String fullName) => write({
+    'displayName': fullName,
+    'memberSince': DateTime.now().toIso8601String(),
+  });
+
+  /// Connexion : si rien n'est connu sur cet appareil, profil vide.
+  Future<void> ensureOnSignIn() async {
+    if (read() != null) return;
+    await write({
+      'displayName': '',
+      'memberSince': DateTime.now().toIso8601String(),
+    });
+  }
+}
+
+final profileLocalStoreProvider = Provider<ProfileLocalStore>(
+  (ref) => ProfileLocalStore(ref.watch(displayCacheProvider)),
+);
+
+String? _nonEmpty(Object? v) {
+  if (v is! String) return null;
+  final t = v.trim();
+  return t.isEmpty ? null : t;
+}
+
+/// Implémentation locale (sans serveur) : AUCUNE donnée inventée. Les
+/// publications et compteurs viendront de l'API ; pour un compte neuf ils
+/// sont réellement vides.
+class LocalProfileRepository implements ProfileRepository {
+  LocalProfileRepository(this._store);
+  final ProfileLocalStore _store;
+
+  @override
+  Future<UserProfile> me() async {
+    final m = _store.read() ?? const <String, dynamic>{};
+    return UserProfile(
+      id: 'local',
+      displayName: _nonEmpty(m['displayName']) ?? '',
+      handle: _nonEmpty(m['handle']),
+      country: _nonEmpty(m['country']),
+      bio: _nonEmpty(m['bio']),
+      postCount: 0,
+      followerCount: 0,
+      followingCount: 0,
+      roles: const {ProfileRole.client},
+      memberSince:
+          DateTime.tryParse((m['memberSince'] as String?) ?? '') ??
+          DateTime.now(),
+    );
+  }
+
+  @override
+  Future<List<ProfilePost>> myPosts() async => const [];
+
+  @override
+  Future<UserProfile> updateMe(ProfileUpdate u) async {
+    final m = Map<String, dynamic>.from(_store.read() ?? const {});
+    void put(String key, String value) {
+      final t = value.trim();
+      if (t.isEmpty) {
+        m.remove(key);
+      } else {
+        m[key] = t;
+      }
+    }
+
+    put('displayName', u.displayName);
+    put('handle', u.handle);
+    put('bio', u.bio);
+    put('country', u.country);
+    m.putIfAbsent('memberSince', () => DateTime.now().toIso8601String());
+    await _store.write(m);
+    return me();
+  }
+}
+
+final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
+  // L'implémentation locale ne doit JAMAIS partir en production.
+  if (ref.read(appConfigProvider).isProd) {
+    throw UnimplementedError(
+      'ProfileRepository réel à brancher avant la prod.',
+    );
+  }
+  return LocalProfileRepository(ref.watch(profileLocalStoreProvider));
+});
+
+// Dépendent de la session : déconnexion => les données sont jetées.
+final myProfileProvider = FutureProvider.autoDispose<UserProfile>((ref) {
+  ref.watch(sessionControllerProvider);
+  return ref.watch(profileRepositoryProvider).me();
+});
+
+final myPostsProvider = FutureProvider.autoDispose<List<ProfilePost>>((ref) {
+  ref.watch(sessionControllerProvider);
+  return ref.watch(profileRepositoryProvider).myPosts();
+});

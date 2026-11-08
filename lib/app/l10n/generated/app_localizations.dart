@@ -367,6 +367,444 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ton paiement est protégé jusqu\'à ta confirmation. Gagne aussi des récompenses sur tes achats éligibles.'**
   String get onboarding4Body;
+
+  /// No description provided for @actionGoBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get actionGoBack;
+
+  /// No description provided for @actionShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get actionShowPassword;
+
+  /// No description provided for @actionHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get actionHidePassword;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible.'**
+  String get commonComingSoon;
+
+  /// No description provided for @fieldEmailHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get fieldEmailHint;
+
+  /// No description provided for @fieldPasswordHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get fieldPasswordHint;
+
+  /// No description provided for @fieldFullNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get fieldFullNameHint;
+
+  /// No description provided for @fieldPasswordTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum.'**
+  String get fieldPasswordTooShort;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon retour !'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour continuer'**
+  String get signInSubtitle;
+
+  /// No description provided for @authRememberMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se souvenir de moi'**
+  String get authRememberMe;
+
+  /// No description provided for @authForgotPasswordLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get authForgotPasswordLink;
+
+  /// No description provided for @authSignInSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authSignInSubmit;
+
+  /// No description provided for @authOr.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get authOr;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authNoAccountYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ?'**
+  String get authNoAccountYet;
+
+  /// No description provided for @authSignUpLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'inscrire'**
+  String get authSignUpLink;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authSignInLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authSignInLink;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoignez notre communauté !'**
+  String get signUpSubtitle;
+
+  /// No description provided for @authAcceptPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte les '**
+  String get authAcceptPrefix;
+
+  /// No description provided for @authTermsLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'conditions d\'utilisation'**
+  String get authTermsLink;
+
+  /// No description provided for @authAcceptMiddle.
+  ///
+  /// In fr, this message translates to:
+  /// **' et la '**
+  String get authAcceptMiddle;
+
+  /// No description provided for @authPrivacyLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'politique de confidentialité'**
+  String get authPrivacyLink;
+
+  /// No description provided for @authTermsRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devez accepter les conditions pour continuer.'**
+  String get authTermsRequired;
+
+  /// No description provided for @authSignUpSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'inscrire'**
+  String get authSignUpSubmit;
+
+  /// No description provided for @forgotTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get forgotTitle;
+
+  /// No description provided for @forgotBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de souci ! Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.'**
+  String get forgotBody;
+
+  /// No description provided for @forgotSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get forgotSend;
+
+  /// No description provided for @forgotSentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien envoyé'**
+  String get forgotSentTitle;
+
+  /// No description provided for @forgotSentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé. Pensez à vérifier vos spams.'**
+  String get forgotSentBody;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get authBackToSignIn;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou mot de passe incorrect.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte existe déjà avec cette adresse e-mail.'**
+  String get authErrorEmailTaken;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Vérifiez votre réseau et réessayez.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorGeneric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue. Réessayez.'**
+  String get authErrorGeneric;
+
+  /// No description provided for @actionExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer'**
+  String get actionExplore;
+
+  /// No description provided for @gateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour continuer'**
+  String get gateTitle;
+
+  /// No description provided for @gateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour aimer, commenter ou commander, il faut un compte PlayShop. Vous gardez l\'accès à tout le reste sans compte.'**
+  String get gateBody;
+
+  /// No description provided for @gateLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get gateLater;
+
+  /// No description provided for @profileGuestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour accéder à votre profil'**
+  String get profileGuestTitle;
+
+  /// No description provided for @profileGuestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrouvez vos publications, vos abonnés et vos boutiques au même endroit.'**
+  String get profileGuestBody;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get profileEdit;
+
+  /// No description provided for @profilePosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications'**
+  String get profilePosts;
+
+  /// No description provided for @profileFollowers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés'**
+  String get profileFollowers;
+
+  /// No description provided for @profileFollowing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get profileFollowing;
+
+  /// No description provided for @profileTabAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get profileTabAbout;
+
+  /// No description provided for @profileRoleClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get profileRoleClient;
+
+  /// No description provided for @profileRoleCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get profileRoleCreator;
+
+  /// No description provided for @profileMyShops.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes boutiques'**
+  String get profileMyShops;
+
+  /// No description provided for @profileEmptyPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune publication pour l\'instant'**
+  String get profileEmptyPosts;
+
+  /// No description provided for @profileEmptyPostsCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get profileEmptyPostsCta;
+
+  /// No description provided for @profileAboutBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Biographie'**
+  String get profileAboutBio;
+
+  /// No description provided for @profileAboutCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get profileAboutCountry;
+
+  /// No description provided for @profileAboutMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre depuis'**
+  String get profileAboutMember;
+
+  /// No description provided for @profileShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get profileShare;
+
+  /// No description provided for @profileMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get profileMore;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get profileSettings;
+
+  /// No description provided for @profileAddName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez votre nom'**
+  String get profileAddName;
+
+  /// No description provided for @profileAddBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez une bio'**
+  String get profileAddBio;
+
+  /// No description provided for @profileAboutEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complétez votre profil pour vous présenter.'**
+  String get profileAboutEmpty;
+
+  /// No description provided for @profileAboutComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter'**
+  String get profileAboutComplete;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get editProfileTitle;
+
+  /// No description provided for @editNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom public'**
+  String get editNameLabel;
+
+  /// No description provided for @editHandleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant'**
+  String get editHandleLabel;
+
+  /// No description provided for @editBioLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Biographie'**
+  String get editBioLabel;
+
+  /// No description provided for @editCountryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get editCountryLabel;
+
+  /// No description provided for @editSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get editSave;
+
+  /// No description provided for @editChangeBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get editChangeBanner;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil mis à jour.'**
+  String get profileSaved;
+
+  /// No description provided for @fieldHandleInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 à 30 caractères : lettres, chiffres, point ou tiret bas.'**
+  String get fieldHandleInvalid;
 }
 
 class _AppLocalizationsDelegate

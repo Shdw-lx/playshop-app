@@ -5,26 +5,28 @@ import 'package:playshop_app/app/router/app_shell.dart';
 import 'package:playshop_app/app/router/guards.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
-import 'package:playshop_app/features/affiliates/presentation/pages/affiliates_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/auth_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/profile_page.dart';
-import 'package:playshop_app/features/bookings/presentation/pages/bookings_page.dart';
-import 'package:playshop_app/features/catalog/presentation/pages/catalog_page.dart';
-import 'package:playshop_app/features/feed/presentation/pages/feed_page.dart';
-import 'package:playshop_app/features/loyalty/presentation/pages/loyalty_page.dart';
-import 'package:playshop_app/features/messaging/presentation/pages/messaging_page.dart';
-import 'package:playshop_app/features/notifications/presentation/pages/notifications_page.dart';
-import 'package:playshop_app/features/orders/presentation/pages/orders_page.dart';
-import 'package:playshop_app/features/payments/presentation/pages/payments_page.dart';
-import 'package:playshop_app/features/services/presentation/pages/services_page.dart';
-import 'package:playshop_app/features/shops/presentation/pages/shops_page.dart';
-import 'package:playshop_app/features/feed/presentation/pages/create_post_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/splash_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/sign_up_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/welcome_page.dart';
+import 'package:playshop_app/features/affiliates/presentation/screens/affiliates_screen.dart';
+import 'package:playshop_app/features/auth/presentation/screens/edit_profile_screen.dart';
+import 'package:playshop_app/features/auth/presentation/screens/forgot_password_screen.dart';
+import 'package:playshop_app/features/auth/presentation/screens/profile_screen.dart';
+import 'package:playshop_app/features/auth/presentation/screens/sign_in_screen.dart';
+import 'package:playshop_app/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:playshop_app/features/bookings/presentation/screens/bookings_screen.dart';
+import 'package:playshop_app/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
+import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
+import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
+import 'package:playshop_app/features/messaging/presentation/screens/messaging_screen.dart';
+import 'package:playshop_app/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:playshop_app/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:playshop_app/features/onboarding/presentation/screens/splash_screen.dart';
+import 'package:playshop_app/features/orders/presentation/screens/orders_screen.dart';
+import 'package:playshop_app/features/payments/presentation/screens/payments_screen.dart';
+import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/shops_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // Réévalue les redirections quand la session change.
+  // Re-evaluate redirects when the session changes.
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionControllerProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
@@ -37,76 +39,46 @@ final routerProvider = Provider<GoRouter>((ref) {
       location: state.uri,
     ),
     routes: [
-      // Onglets principaux (barre du bas).
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.feed,
-                builder: (_, _) => const FeedPage(),
-              ),
+              GoRoute(path: AppRoutes.feed, builder: (_, _) => const FeedScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.shops,
-                builder: (_, _) => const ShopsPage(),
-              ),
+              GoRoute(path: AppRoutes.shops, builder: (_, _) => const ShopsScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.messaging,
-                builder: (_, _) => const MessagingPage(),
-              ),
+              GoRoute(path: AppRoutes.messaging, builder: (_, _) => const MessagingScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.profile,
-                builder: (_, _) => const ProfilePage(),
-              ),
+              GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
             ],
           ),
         ],
       ),
-      // Écrans plein écran, hors barre du bas.
-      GoRoute(path: AppRoutes.signIn, builder: (_, _) => const AuthPage()),
-      GoRoute(path: AppRoutes.catalog, builder: (_, _) => const CatalogPage()),
-      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashPage()),
-      GoRoute(path: AppRoutes.welcome, builder: (_, _) => const WelcomePage()),
-      GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpPage()),
-      GoRoute(
-        path: AppRoutes.services,
-        builder: (_, _) => const ServicesPage(),
-      ),
-      GoRoute(path: AppRoutes.orders, builder: (_, _) => const OrdersPage()),
-      GoRoute(
-        path: AppRoutes.bookings,
-        builder: (_, _) => const BookingsPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.payments,
-        builder: (_, _) => const PaymentsPage(),
-      ),
-      GoRoute(path: AppRoutes.loyalty, builder: (_, _) => const LoyaltyPage()),
-      GoRoute(
-        path: AppRoutes.affiliates,
-        builder: (_, _) => const AffiliatesPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.notifications,
-        builder: (_, _) => const NotificationsPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.create,
-        builder: (_, _) => const CreatePostPage(),
-      ),
+      GoRoute(path: AppRoutes.signIn, builder: (_, _) => const SignInScreen()),
+      GoRoute(path: AppRoutes.catalog, builder: (_, _) => const CatalogScreen()),
+      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: AppRoutes.welcome, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpScreen()),
+      GoRoute(path: AppRoutes.services, builder: (_, _) => const ServicesScreen()),
+      GoRoute(path: AppRoutes.orders, builder: (_, _) => const OrdersScreen()),
+      GoRoute(path: AppRoutes.bookings, builder: (_, _) => const BookingsScreen()),
+      GoRoute(path: AppRoutes.payments, builder: (_, _) => const PaymentsScreen()),
+      GoRoute(path: AppRoutes.loyalty, builder: (_, _) => const LoyaltyScreen()),
+      GoRoute(path: AppRoutes.affiliates, builder: (_, _) => const AffiliatesScreen()),
+      GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: AppRoutes.create, builder: (_, _) => const CreatePostScreen()),
+      GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(path: AppRoutes.profileEdit, builder: (_, _) => const EditProfileScreen()),
     ],
   );
 });
