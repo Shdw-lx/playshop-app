@@ -190,7 +190,6 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   top: 0,
                   height: 120,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
