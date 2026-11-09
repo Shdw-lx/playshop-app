@@ -12,7 +12,11 @@ import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Slivers for the signed-in user's post grid and its loading/empty/error states.
 class ProfilePostsSlivers extends ConsumerWidget {
-  const ProfilePostsSlivers({super.key, required this.onPostTap, required this.onRetry});
+  const ProfilePostsSlivers({
+    super.key,
+    required this.onPostTap,
+    required this.onRetry,
+  });
   final VoidCallback onPostTap;
   final VoidCallback onRetry;
 
@@ -22,7 +26,10 @@ class ProfilePostsSlivers extends ConsumerWidget {
     Widget grid(int count, Widget Function(int) itemBuilder) => SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       sliver: SliverGrid(
-        delegate: SliverChildBuilderDelegate((_, index) => itemBuilder(index), childCount: count),
+        delegate: SliverChildBuilderDelegate(
+          (_, index) => itemBuilder(index),
+          childCount: count,
+        ),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
           mainAxisSpacing: 8,
@@ -33,42 +40,49 @@ class ProfilePostsSlivers extends ConsumerWidget {
     );
 
     return posts.when(
-      loading: () => [grid(6, (index) => _PostTile(index: index, onTap: onPostTap))],
-      error: (_, _) => [
-        SliverToBoxAdapter(child: ProfileErrorView(compact: true, onRetry: onRetry)),
-      ],
+      loading: () =>
+          grid(6, (index) => _PostTile(index: index, onTap: onPostTap)),
+      error: (_, _) => SliverToBoxAdapter(
+        child: ProfileErrorView(compact: true, onRetry: onRetry),
+      ),
       data: (list) => list.isEmpty
-          ? [SliverToBoxAdapter(child: _EmptyPosts())]
-          : [grid(list.length, (index) => _PostTile(index: index, post: list[index], onTap: onPostTap))],
+          ? const SliverToBoxAdapter(child: _EmptyPosts())
+          : grid(
+              list.length,
+              (index) =>
+                  _PostTile(index: index, post: list[index], onTap: onPostTap),
+            ),
     );
   }
 }
 
+/// Vignette à un seul coin coupé (haut droit), façon étiquette.
 class _CutCornerClipper extends CustomClipper<Path> {
-  const _CutCornerClipper({this.cut = 24, this.radius = 14});
-  final double cut;
-  final double radius;
+  const _CutCornerClipper();
+
+  /// Taille de la coupe (haut droit) et arrondi des autres coins.
+  static const double _cut = 24;
+  static const double _radius = 14;
 
   @override
-  Path getClip(Size size) {
-    final w = size.width;
-    final h = size.height;
-    final r = radius;
+  Path getClip(Size s) {
+    final w = s.width;
+    final h = s.height;
     return Path()
-      ..moveTo(r, 0)
-      ..lineTo(w - cut, 0)
-      ..lineTo(w, cut)
-      ..lineTo(w, h - r)
-      ..quadraticBezierTo(w, h, w - r, h)
-      ..lineTo(r, h)
-      ..quadraticBezierTo(0, h, 0, h - r)
-      ..lineTo(0, r)
-      ..quadraticBezierTo(0, 0, r, 0)
+      ..moveTo(_radius, 0)
+      ..lineTo(w - _cut, 0)
+      ..lineTo(w, _cut)
+      ..lineTo(w, h - _radius)
+      ..quadraticBezierTo(w, h, w - _radius, h)
+      ..lineTo(_radius, h)
+      ..quadraticBezierTo(0, h, 0, h - _radius)
+      ..lineTo(0, _radius)
+      ..quadraticBezierTo(0, 0, _radius, 0)
       ..close();
   }
 
   @override
-  bool shouldReclip(_CutCornerClipper old) => old.cut != cut || old.radius != radius;
+  bool shouldReclip(_CutCornerClipper old) => false;
 }
 
 class _PostTile extends StatelessWidget {
@@ -90,6 +104,7 @@ class _PostTile extends StatelessWidget {
         child: PsMediaFrame(
           gradient: gradients[index % gradients.length],
           imageUrl: item?.thumbUrl,
+          radius: 0,
           child: item == null
               ? null
               : Stack(
@@ -100,7 +115,10 @@ class _PostTile extends StatelessWidget {
                           gradient: LinearGradient(
                             begin: Alignment.center,
                             end: Alignment.bottomCenter,
-                            colors: [Colors.transparent, Colors.black.withValues(alpha: .55)],
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withValues(alpha: .55),
+                            ],
                           ),
                         ),
                       ),
@@ -110,7 +128,11 @@ class _PostTile extends StatelessWidget {
                       bottom: 8,
                       child: Row(
                         children: [
-                          const Icon(Icons.play_arrow_outlined, size: 15, color: Colors.white),
+                          const Icon(
+                            Icons.play_arrow_outlined,
+                            size: 15,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 2),
                           Text(
                             formatCount(item.views, locale: locale),
@@ -141,7 +163,11 @@ class _EmptyPosts extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(40, 36, 40, 0),
       child: Column(
         children: [
-          const Icon(Icons.photo_library_outlined, size: 44, color: PsBrand.fieldHint),
+          const Icon(
+            Icons.photo_library_outlined,
+            size: 44,
+            color: PsBrand.fieldHint,
+          ),
           const SizedBox(height: 12),
           Text(
             l10n.profileEmptyPosts,
@@ -166,7 +192,11 @@ class _EmptyPosts extends StatelessWidget {
 }
 
 class ProfileErrorView extends StatelessWidget {
-  const ProfileErrorView({super.key, required this.onRetry, this.compact = false});
+  const ProfileErrorView({
+    super.key,
+    required this.onRetry,
+    this.compact = false,
+  });
   final VoidCallback onRetry;
   final bool compact;
 

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/a11y/a11y.dart';
@@ -16,6 +18,7 @@ class PsMediaFrame extends StatefulWidget {
     required this.gradient,
     this.imageUrl,
     this.assetPath,
+    this.imageBytes,
     this.radius = 28,
     this.fit = BoxFit.cover,
     this.imageAlignment = Alignment.center,
@@ -28,6 +31,9 @@ class PsMediaFrame extends StatefulWidget {
   final Gradient gradient;
   final String? imageUrl;
   final String? assetPath;
+
+  /// Image déjà en mémoire (choisie sur l'appareil). Prioritaire sur le reste.
+  final Uint8List? imageBytes;
   final double radius;
   final BoxFit fit;
   final Alignment imageAlignment;
@@ -59,6 +65,7 @@ class _PsMediaFrameState extends State<PsMediaFrame>
   bool _imageReady = false;
 
   ImageProvider? get _provider {
+    if (widget.imageBytes != null) return MemoryImage(widget.imageBytes!);
     if (widget.assetPath != null) return AssetImage(widget.assetPath!);
     if (widget.imageUrl != null) return NetworkImage(widget.imageUrl!);
     return null;
@@ -76,7 +83,9 @@ class _PsMediaFrameState extends State<PsMediaFrame>
   @override
   void didUpdateWidget(PsMediaFrame old) {
     super.didUpdateWidget(old);
-    if (old.imageUrl != widget.imageUrl || old.assetPath != widget.assetPath) {
+    if (old.imageUrl != widget.imageUrl ||
+        old.assetPath != widget.assetPath ||
+        !identical(old.imageBytes, widget.imageBytes)) {
       _imageReady = false;
       if (!_reduceMotion) _ambient.repeat();
     }

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 enum ProfileRole { client, creator, influencer, ambassador, owner }
 
 class UserProfile {
@@ -14,6 +16,8 @@ class UserProfile {
     this.bio,
     this.avatarUrl,
     this.bannerUrl,
+    this.avatarBytes,
+    this.bannerBytes,
   });
 
   final String id;
@@ -30,8 +34,11 @@ class UserProfile {
   final DateTime memberSince;
   final String? avatarUrl;
   final String? bannerUrl;
+  final Uint8List? avatarBytes;
+  final Uint8List? bannerBytes;
 }
 
+/// Champs modifiables. Une chaîne vide = champ effacé.
 /// Champs modifiables. Une chaîne vide = champ effacé.
 class ProfileUpdate {
   const ProfileUpdate({
@@ -39,12 +46,18 @@ class ProfileUpdate {
     this.handle = '',
     this.bio = '',
     this.country = '',
+    this.avatarBytes,
+    this.bannerBytes,
   });
 
   final String displayName;
   final String handle;
   final String bio;
   final String country;
+
+  /// Nouvelles images choisies sur l'appareil. null = inchangée.
+  final Uint8List? avatarBytes;
+  final Uint8List? bannerBytes;
 }
 
 class ProfilePost {

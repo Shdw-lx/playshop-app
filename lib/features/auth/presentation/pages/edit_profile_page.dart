@@ -9,6 +9,7 @@ import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_fields.dart';
+import 'package:playshop_app/shared/utils/pick_image.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
@@ -35,6 +36,10 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   bool _saving = false;
   String? _error;
 
+  // Images choisies, pas encore enregistrées (aperçu immédiat).
+  Uint8List? _avatarBytes;
+  Uint8List? _bannerBytes;
+
   @override
   void dispose() {
     _name.dispose();
@@ -54,12 +59,22 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     _country.text = profile.country ?? '';
   }
 
-  void _soon() {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+  Future<void> _pick(ProfileImageKind kind) async {
+    if (_saving) return;
+    try {
+      final bytes = await pickProfileImage(kind);
+      if (bytes == null || !mounted) return;
+      setState(() {
+        if (kind == ProfileImageKind.avatar) {
+          _avatarBytes = bytes;
+        } else {
+          _bannerBytes = bytes;
+        }
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _error = AppLocalizations.of(context).authErrorGeneric);
+    }
   }
 
   Future<void> _save() async {
@@ -79,6 +94,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
               handle: _handle.text.toLowerCase(),
               bio: _bio.text,
               country: _country.text,
+              avatarBytes: _avatarBytes,
+              bannerBytes: _bannerBytes,
             ),
           );
       ref.invalidate(myProfileProvider);
@@ -163,8 +180,10 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
           ProfileEditBanner(
             profile: profile,
             displayName: _name.text,
-            onChangeBanner: _soon,
-            onChangeAvatar: _soon,
+            avatarBytes: _avatarBytes,
+            bannerBytes: _bannerBytes,
+            onChangeBanner: () => _pick(ProfileImageKind.banner),
+            onChangeAvatar: () => _pick(ProfileImageKind.avatar),
           ),
           const SizedBox(height: 18),
           ProfileLabeledField(

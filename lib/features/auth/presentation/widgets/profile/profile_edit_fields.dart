@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
@@ -37,6 +39,7 @@ class ProfileLabeledField extends StatelessWidget {
 }
 
 /// Editable banner and avatar preview shared by profile editing screens.
+/// Bannière et avatar modifiables du formulaire de profil.
 class ProfileEditBanner extends StatelessWidget {
   const ProfileEditBanner({
     super.key,
@@ -44,12 +47,18 @@ class ProfileEditBanner extends StatelessWidget {
     required this.displayName,
     required this.onChangeBanner,
     required this.onChangeAvatar,
+    this.avatarBytes,
+    this.bannerBytes,
   });
 
   final UserProfile profile;
   final String displayName;
   final VoidCallback onChangeBanner;
   final VoidCallback onChangeAvatar;
+
+  /// Aperçu des images choisies (pas encore enregistrées).
+  final Uint8List? avatarBytes;
+  final Uint8List? bannerBytes;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +81,8 @@ class ProfileEditBanner extends StatelessWidget {
                   PsMediaFrame(
                     gradient: PsBrand.fallbackMedia,
                     imageUrl: profile.bannerUrl,
+                    imageBytes: bannerBytes ?? profile.bannerBytes,
+                    radius: 20,
                   ),
                   Positioned(
                     right: 10,
@@ -117,6 +128,7 @@ class ProfileEditBanner extends StatelessWidget {
             child: ProfileAvatar(
               name: displayName,
               imageUrl: profile.avatarUrl,
+              imageBytes: avatarBytes ?? profile.avatarBytes,
               size: 90,
               editLabel: l10n.profileChangePhoto,
               onEdit: onChangeAvatar,

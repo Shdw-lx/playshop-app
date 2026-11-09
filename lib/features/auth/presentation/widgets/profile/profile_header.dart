@@ -54,13 +54,13 @@ class ProfileHeader extends StatelessWidget {
                 PsMediaFrame(
                   gradient: PsBrand.fallbackMedia,
                   imageUrl: profile?.bannerUrl,
+                  radius: 0,
                 ),
                 RepaintBoundary(
                   child: AnimatedBuilder(
                     animation: wave,
-                    builder: (_, _) => CustomPaint(
-                      painter: _BannerWavePainter(wave.value),
-                    ),
+                    builder: (_, _) =>
+                        CustomPaint(painter: _BannerWavePainter(wave.value)),
                   ),
                 ),
               ],
@@ -151,10 +151,17 @@ class _BannerWavePainter extends CustomPainter {
     final h = size.height;
     final phase = t * 2 * math.pi;
 
-    void layer(Color color, double alpha, double base, double amp, double shift) {
+    void layer(
+      Color color,
+      double alpha,
+      double base,
+      double amp,
+      double shift,
+    ) {
       final path = Path()..moveTo(0, h);
       for (var x = 0.0; x <= w; x += 6) {
-        final y = h - base + math.sin(x / w * 3 * math.pi + phase + shift) * amp;
+        final y =
+            h - base + math.sin(x / w * 3 * math.pi + phase + shift) * amp;
         path.lineTo(x, y);
       }
       path
