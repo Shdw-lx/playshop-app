@@ -22,7 +22,29 @@ enum PsIconName {
   love('love'),
   community('community'),
   delivery('delivery'),
-  playshopMark('playshop-mark');
+  playshopMark('playshop-mark'),
+
+  // Ajoutées pour les boutiques, le fil et Découvrir.
+  arrowLeft('arrow-left'),
+  chevronRight('chevron-right'),
+  share('share'),
+  more('more'),
+  bookmark('bookmark'),
+  star('star'),
+  filter('filter'),
+  photo('photo'),
+  video('video'),
+  package('package'),
+  briefcase('briefcase'),
+  gem('gem'),
+  pin('pin'),
+  check('check'),
+  shirt('shirt'),
+  phone('phone'),
+  beauty('beauty'),
+  crown('crown'),
+  pen('pen'),
+  gift('gift');
 
   const PsIconName(this.file);
   final String file;

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/config/app_config.dart';
@@ -56,6 +57,15 @@ String? _nonEmpty(Object? v) {
   return t.isEmpty ? null : t;
 }
 
+Uint8List? _decodeImage(Object? v) {
+  if (v is! String || v.isEmpty) return null;
+  try {
+    return base64Decode(v);
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Implémentation locale (sans serveur) : AUCUNE donnée inventée. Les
 /// publications et compteurs viendront de l'API ; pour un compte neuf ils
 /// sont réellement vides.
@@ -79,6 +89,8 @@ class LocalProfileRepository implements ProfileRepository {
       memberSince:
           DateTime.tryParse((m['memberSince'] as String?) ?? '') ??
           DateTime.now(),
+      avatarBytes: _decodeImage(m['avatar']),
+      bannerBytes: _decodeImage(m['banner']),
     );
   }
 
@@ -101,6 +113,8 @@ class LocalProfileRepository implements ProfileRepository {
     put('handle', u.handle);
     put('bio', u.bio);
     put('country', u.country);
+    if (u.avatarBytes != null) m['avatar'] = base64Encode(u.avatarBytes!);
+    if (u.bannerBytes != null) m['banner'] = base64Encode(u.bannerBytes!);
     m.putIfAbsent('memberSince', () => DateTime.now().toIso8601String());
     await _store.write(m);
     return me();

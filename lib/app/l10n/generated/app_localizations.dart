@@ -805,6 +805,462 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'3 à 30 caractères : lettres, chiffres, point ou tiret bas.'**
   String get fieldHandleInvalid;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get actionContinue;
+
+  /// No description provided for @createShopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une boutique'**
+  String get createShopTitle;
+
+  /// No description provided for @createShopStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {current} sur {total}'**
+  String createShopStep(int current, int total);
+
+  /// No description provided for @createShopKindTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel type de boutique ?'**
+  String get createShopKindTitle;
+
+  /// No description provided for @createShopKindBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le type de votre boutique pour commencer.'**
+  String get createShopKindBody;
+
+  /// No description provided for @createShopKindHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre activité n\'est pas dans la liste ? Vous pourrez la décrire à l\'étape suivante.'**
+  String get createShopKindHint;
+
+  /// No description provided for @shopKindProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits'**
+  String get shopKindProducts;
+
+  /// No description provided for @shopKindProductsDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendez des articles physiques'**
+  String get shopKindProductsDesc;
+
+  /// No description provided for @shopKindServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get shopKindServices;
+
+  /// No description provided for @shopKindServicesDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposez vos services'**
+  String get shopKindServicesDesc;
+
+  /// No description provided for @shopKindMixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mixte'**
+  String get shopKindMixed;
+
+  /// No description provided for @shopKindMixedDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits et services'**
+  String get shopKindMixedDesc;
+
+  /// No description provided for @createShopDetailsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez votre boutique'**
+  String get createShopDetailsTitle;
+
+  /// No description provided for @createShopDetailsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces informations seront visibles sur votre vitrine.'**
+  String get createShopDetailsBody;
+
+  /// No description provided for @shopNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la boutique'**
+  String get shopNameHint;
+
+  /// No description provided for @shopDescriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre activité en quelques mots'**
+  String get shopDescriptionHint;
+
+  /// No description provided for @shopCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get shopCategoryTitle;
+
+  /// No description provided for @shopCategoryFashion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode'**
+  String get shopCategoryFashion;
+
+  /// No description provided for @shopCategoryTech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tech'**
+  String get shopCategoryTech;
+
+  /// No description provided for @shopCategoryBeauty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté'**
+  String get shopCategoryBeauty;
+
+  /// No description provided for @shopCategoryHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maison'**
+  String get shopCategoryHome;
+
+  /// No description provided for @shopCategoryOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get shopCategoryOther;
+
+  /// No description provided for @createShopPlaceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où vous trouver ?'**
+  String get createShopPlaceTitle;
+
+  /// No description provided for @createShopPlaceBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos clients pourront retirer leurs articles en boutique.'**
+  String get createShopPlaceBody;
+
+  /// No description provided for @shopCityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get shopCityHint;
+
+  /// No description provided for @shopAreaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quartier (facultatif)'**
+  String get shopAreaHint;
+
+  /// No description provided for @shopCountryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get shopCountryHint;
+
+  /// No description provided for @createShopSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer ma boutique'**
+  String get createShopSubmit;
+
+  /// No description provided for @createShopDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique créée.'**
+  String get createShopDone;
+
+  /// No description provided for @shopNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette boutique est introuvable.'**
+  String get shopNotFound;
+
+  /// No description provided for @shopVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique vérifiée'**
+  String get shopVerified;
+
+  /// No description provided for @shopStatFollowers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés'**
+  String get shopStatFollowers;
+
+  /// No description provided for @shopStatOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres'**
+  String get shopStatOffers;
+
+  /// No description provided for @shopStatRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get shopStatRating;
+
+  /// No description provided for @shopTabProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits'**
+  String get shopTabProducts;
+
+  /// No description provided for @shopTabServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get shopTabServices;
+
+  /// No description provided for @shopTabReviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis'**
+  String get shopTabReviews;
+
+  /// No description provided for @shopTabAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get shopTabAbout;
+
+  /// No description provided for @shopEmptyProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit pour l\'instant.'**
+  String get shopEmptyProducts;
+
+  /// No description provided for @shopEmptyServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun service pour l\'instant.'**
+  String get shopEmptyServices;
+
+  /// No description provided for @shopEmptyReviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore d\'avis.'**
+  String get shopEmptyReviews;
+
+  /// No description provided for @shopAboutDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get shopAboutDescription;
+
+  /// No description provided for @shopAboutActivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get shopAboutActivity;
+
+  /// No description provided for @shopAboutLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation'**
+  String get shopAboutLocation;
+
+  /// No description provided for @shopAboutSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur PlayShop depuis'**
+  String get shopAboutSince;
+
+  /// No description provided for @feedSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get feedSearch;
+
+  /// No description provided for @feedNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get feedNotifications;
+
+  /// No description provided for @feedVisitorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez des produits incroyables !'**
+  String get feedVisitorTitle;
+
+  /// No description provided for @feedVisitorBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour profiter de toutes les fonctionnalités.'**
+  String get feedVisitorBody;
+
+  /// No description provided for @feedPopularTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications populaires'**
+  String get feedPopularTitle;
+
+  /// No description provided for @feedPopularEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les publications populaires apparaîtront ici.'**
+  String get feedPopularEmpty;
+
+  /// No description provided for @feedComposerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quoi de neuf ?'**
+  String get feedComposerHint;
+
+  /// No description provided for @feedComposerPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get feedComposerPhoto;
+
+  /// No description provided for @feedComposerVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo'**
+  String get feedComposerVideo;
+
+  /// No description provided for @feedComposerProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit'**
+  String get feedComposerProduct;
+
+  /// No description provided for @feedEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à voir pour l\'instant'**
+  String get feedEmptyTitle;
+
+  /// No description provided for @feedEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les publications des boutiques et des créateurs que vous suivez apparaîtront ici.'**
+  String get feedEmptyBody;
+
+  /// No description provided for @feedErrorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger le fil'**
+  String get feedErrorTitle;
+
+  /// No description provided for @feedErrorBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessaie dans un instant.'**
+  String get feedErrorBody;
+
+  /// No description provided for @postJustNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'à l\'instant'**
+  String get postJustNow;
+
+  /// No description provided for @postMinutesAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} min'**
+  String postMinutesAgo(int count);
+
+  /// No description provided for @postHoursAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} h'**
+  String postHoursAgo(int count);
+
+  /// No description provided for @postDaysAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} j'**
+  String postDaysAgo(int count);
+
+  /// No description provided for @postMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de la publication'**
+  String get postMenu;
+
+  /// No description provided for @postDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get postDelete;
+
+  /// No description provided for @postLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aime'**
+  String get postLike;
+
+  /// No description provided for @postComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commenter'**
+  String get postComment;
+
+  /// No description provided for @postShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get postShare;
+
+  /// No description provided for @postImageSemantic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de la publication'**
+  String get postImageSemantic;
+
+  /// No description provided for @createPostTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle publication'**
+  String get createPostTitle;
+
+  /// No description provided for @createPostHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quoi de neuf ?'**
+  String get createPostHint;
+
+  /// No description provided for @createPostSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get createPostSubmit;
+
+  /// No description provided for @createPostRemovePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get createPostRemovePhoto;
+
+  /// No description provided for @createPostPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication ajoutée'**
+  String get createPostPublished;
+
+  /// No description provided for @createPostError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La publication a échoué. Réessaie.'**
+  String get createPostError;
+
+  /// No description provided for @createPostPhotoError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ajouter cette photo.'**
+  String get createPostPhotoError;
 }
 
 class _AppLocalizationsDelegate

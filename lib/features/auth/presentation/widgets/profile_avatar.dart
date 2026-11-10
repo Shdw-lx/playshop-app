@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
@@ -12,10 +14,12 @@ class ProfileAvatar extends StatelessWidget {
     required this.editLabel,
     required this.onEdit,
     this.imageUrl,
+    this.imageBytes,
   });
 
   final String name;
   final String? imageUrl;
+  final Uint8List? imageBytes;
   final double size;
   final String editLabel;
   final VoidCallback onEdit;
@@ -26,6 +30,7 @@ class ProfileAvatar extends StatelessWidget {
     final initial = trimmed.isEmpty
         ? ''
         : trimmed.characters.first.toUpperCase();
+    final hasImage = imageUrl != null || imageBytes != null;
 
     return SizedBox(
       width: size,
@@ -56,8 +61,10 @@ class ProfileAvatar extends StatelessWidget {
                 child: PsMediaFrame(
                   gradient: PsBrand.fallbackMedia,
                   imageUrl: imageUrl,
+                  imageBytes: imageBytes,
+                  radius: 0,
                   semanticLabel: trimmed.isEmpty ? null : trimmed,
-                  child: imageUrl != null
+                  child: hasImage
                       ? null
                       : Center(
                           child: initial.isEmpty

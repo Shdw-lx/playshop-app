@@ -19,6 +19,9 @@ abstract final class AppRoutes {
   static const signUp = '/auth/sign-up';
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
+  static const createShop = '/shops/new';
+  static const shop = '/shops/:id';
+  static String shopPath(String id) => '/shops/$id';
 
   /// Consultation publique sans connexion (cahier §1) : tout ce qui n'est pas
   /// listé ici reste public. Ces routes exigent un compte (actions sociales ou

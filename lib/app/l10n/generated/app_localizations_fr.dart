@@ -381,4 +381,247 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get fieldHandleInvalid =>
       '3 à 30 caractères : lettres, chiffres, point ou tiret bas.';
+
+  @override
+  String get actionContinue => 'Continuer';
+
+  @override
+  String get createShopTitle => 'Créer une boutique';
+
+  @override
+  String createShopStep(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get createShopKindTitle => 'Quel type de boutique ?';
+
+  @override
+  String get createShopKindBody =>
+      'Choisissez le type de votre boutique pour commencer.';
+
+  @override
+  String get createShopKindHint =>
+      'Votre activité n\'est pas dans la liste ? Vous pourrez la décrire à l\'étape suivante.';
+
+  @override
+  String get shopKindProducts => 'Produits';
+
+  @override
+  String get shopKindProductsDesc => 'Vendez des articles physiques';
+
+  @override
+  String get shopKindServices => 'Services';
+
+  @override
+  String get shopKindServicesDesc => 'Proposez vos services';
+
+  @override
+  String get shopKindMixed => 'Mixte';
+
+  @override
+  String get shopKindMixedDesc => 'Produits et services';
+
+  @override
+  String get createShopDetailsTitle => 'Présentez votre boutique';
+
+  @override
+  String get createShopDetailsBody =>
+      'Ces informations seront visibles sur votre vitrine.';
+
+  @override
+  String get shopNameHint => 'Nom de la boutique';
+
+  @override
+  String get shopDescriptionHint => 'Décrivez votre activité en quelques mots';
+
+  @override
+  String get shopCategoryTitle => 'Activité';
+
+  @override
+  String get shopCategoryFashion => 'Mode';
+
+  @override
+  String get shopCategoryTech => 'Tech';
+
+  @override
+  String get shopCategoryBeauty => 'Beauté';
+
+  @override
+  String get shopCategoryHome => 'Maison';
+
+  @override
+  String get shopCategoryOther => 'Autre';
+
+  @override
+  String get createShopPlaceTitle => 'Où vous trouver ?';
+
+  @override
+  String get createShopPlaceBody =>
+      'Vos clients pourront retirer leurs articles en boutique.';
+
+  @override
+  String get shopCityHint => 'Ville';
+
+  @override
+  String get shopAreaHint => 'Quartier (facultatif)';
+
+  @override
+  String get shopCountryHint => 'Pays';
+
+  @override
+  String get createShopSubmit => 'Créer ma boutique';
+
+  @override
+  String get createShopDone => 'Boutique créée.';
+
+  @override
+  String get shopNotFound => 'Cette boutique est introuvable.';
+
+  @override
+  String get shopVerified => 'Boutique vérifiée';
+
+  @override
+  String get shopStatFollowers => 'Abonnés';
+
+  @override
+  String get shopStatOffers => 'Offres';
+
+  @override
+  String get shopStatRating => 'Note';
+
+  @override
+  String get shopTabProducts => 'Produits';
+
+  @override
+  String get shopTabServices => 'Services';
+
+  @override
+  String get shopTabReviews => 'Avis';
+
+  @override
+  String get shopTabAbout => 'À propos';
+
+  @override
+  String get shopEmptyProducts => 'Aucun produit pour l\'instant.';
+
+  @override
+  String get shopEmptyServices => 'Aucun service pour l\'instant.';
+
+  @override
+  String get shopEmptyReviews => 'Pas encore d\'avis.';
+
+  @override
+  String get shopAboutDescription => 'Description';
+
+  @override
+  String get shopAboutActivity => 'Activité';
+
+  @override
+  String get shopAboutLocation => 'Localisation';
+
+  @override
+  String get shopAboutSince => 'Sur PlayShop depuis';
+
+  @override
+  String get feedSearch => 'Rechercher';
+
+  @override
+  String get feedNotifications => 'Notifications';
+
+  @override
+  String get feedVisitorTitle => 'Découvrez des produits incroyables !';
+
+  @override
+  String get feedVisitorBody =>
+      'Connectez-vous pour profiter de toutes les fonctionnalités.';
+
+  @override
+  String get feedPopularTitle => 'Publications populaires';
+
+  @override
+  String get feedPopularEmpty =>
+      'Les publications populaires apparaîtront ici.';
+
+  @override
+  String get feedComposerHint => 'Quoi de neuf ?';
+
+  @override
+  String get feedComposerPhoto => 'Photo';
+
+  @override
+  String get feedComposerVideo => 'Vidéo';
+
+  @override
+  String get feedComposerProduct => 'Produit';
+
+  @override
+  String get feedEmptyTitle => 'Rien à voir pour l\'instant';
+
+  @override
+  String get feedEmptyBody =>
+      'Les publications des boutiques et des créateurs que vous suivez apparaîtront ici.';
+
+  @override
+  String get feedErrorTitle => 'Impossible de charger le fil';
+
+  @override
+  String get feedErrorBody => 'Réessaie dans un instant.';
+
+  @override
+  String get postJustNow => 'à l\'instant';
+
+  @override
+  String postMinutesAgo(int count) {
+    return 'il y a $count min';
+  }
+
+  @override
+  String postHoursAgo(int count) {
+    return 'il y a $count h';
+  }
+
+  @override
+  String postDaysAgo(int count) {
+    return 'il y a $count j';
+  }
+
+  @override
+  String get postMenu => 'Options de la publication';
+
+  @override
+  String get postDelete => 'Supprimer';
+
+  @override
+  String get postLike => 'J\'aime';
+
+  @override
+  String get postComment => 'Commenter';
+
+  @override
+  String get postShare => 'Partager';
+
+  @override
+  String get postImageSemantic => 'Photo de la publication';
+
+  @override
+  String get createPostTitle => 'Nouvelle publication';
+
+  @override
+  String get createPostHint => 'Quoi de neuf ?';
+
+  @override
+  String get createPostSubmit => 'Publier';
+
+  @override
+  String get createPostRemovePhoto => 'Retirer la photo';
+
+  @override
+  String get createPostPublished => 'Publication ajoutée';
+
+  @override
+  String get createPostError => 'La publication a échoué. Réessaie.';
+
+  @override
+  String get createPostPhotoError => 'Impossible d\'ajouter cette photo.';
 }

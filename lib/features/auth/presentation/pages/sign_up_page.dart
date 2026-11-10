@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/gestures.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
+
+///import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/auth_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
@@ -112,9 +112,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
       onAcceptedChanged: _onAcceptedChanged,
       onLegalLinkTap: _soon,
       onSubmit: _submit,
-      onSignIn: () => context.pushReplacement(
-        authRoute(context, AppRoutes.signIn),
-      ),
+      onSignIn: () =>
+          context.pushReplacement(authRoute(context, AppRoutes.signIn)),
     ),
   );
 }
