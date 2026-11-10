@@ -117,5 +117,40 @@
   "editSave": "Save",
   "editChangeBanner": "Change",
   "profileSaved": "Profile updated.",
-  "fieldHandleInvalid": "3 to 30 characters: letters, digits, dot or underscore."
+  "fieldHandleInvalid": "3 to 30 characters: letters, digits, dot or underscore.",
+  "actionContinue": "Continue",
+  "createShopTitle": "Create a shop",
+  "createShopStep": "Step {current} of {total}",
+  "@createShopStep": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "createShopKindTitle": "What kind of shop?",
+  "createShopKindBody": "Choose your shop type to get started.",
+  "createShopKindHint": "Your business isn't in the list? You can describe it in the next step.",
+  "shopKindProducts": "Products",
+  "shopKindProductsDesc": "Sell physical items",
+  "shopKindServices": "Services",
+  "shopKindServicesDesc": "Offer your services",
+  "shopKindMixed": "Mixed",
+  "shopKindMixedDesc": "Products and services",
+  "createShopDetailsTitle": "Introduce your shop",
+  "createShopDetailsBody": "This information will be shown on your storefront.",
+  "shopNameHint": "Shop name",
+  "shopDescriptionHint": "Describe your business in a few words",
+  "shopCategoryTitle": "Business",
+  "shopCategoryFashion": "Fashion",
+  "shopCategoryTech": "Tech",
+  "shopCategoryBeauty": "Beauty",
+  "shopCategoryHome": "Home",
+  "shopCategoryOther": "Other",
+  "createShopPlaceTitle": "Where can customers find you?",
+  "createShopPlaceBody": "Your customers will be able to pick up their items in store.",
+  "shopCityHint": "City",
+  "shopAreaHint": "Neighbourhood (optional)",
+  "shopCountryHint": "Country",
+  "createShopSubmit": "Create my shop",
+  "createShopDone": "Shop created."
 }

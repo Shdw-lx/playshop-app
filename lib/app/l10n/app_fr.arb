@@ -117,5 +117,40 @@
   "editSave": "Enregistrer",
   "editChangeBanner": "Changer",
   "profileSaved": "Profil mis à jour.",
-  "fieldHandleInvalid": "3 à 30 caractères : lettres, chiffres, point ou tiret bas."
+  "fieldHandleInvalid": "3 à 30 caractères : lettres, chiffres, point ou tiret bas.",
+  "actionContinue": "Continuer",
+  "createShopTitle": "Créer une boutique",
+  "createShopStep": "Étape {current} sur {total}",
+  "@createShopStep": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "createShopKindTitle": "Quel type de boutique ?",
+  "createShopKindBody": "Choisissez le type de votre boutique pour commencer.",
+  "createShopKindHint": "Votre activité n'est pas dans la liste ? Vous pourrez la décrire à l'étape suivante.",
+  "shopKindProducts": "Produits",
+  "shopKindProductsDesc": "Vendez des articles physiques",
+  "shopKindServices": "Services",
+  "shopKindServicesDesc": "Proposez vos services",
+  "shopKindMixed": "Mixte",
+  "shopKindMixedDesc": "Produits et services",
+  "createShopDetailsTitle": "Présentez votre boutique",
+  "createShopDetailsBody": "Ces informations seront visibles sur votre vitrine.",
+  "shopNameHint": "Nom de la boutique",
+  "shopDescriptionHint": "Décrivez votre activité en quelques mots",
+  "shopCategoryTitle": "Activité",
+  "shopCategoryFashion": "Mode",
+  "shopCategoryTech": "Tech",
+  "shopCategoryBeauty": "Beauté",
+  "shopCategoryHome": "Maison",
+  "shopCategoryOther": "Autre",
+  "createShopPlaceTitle": "Où vous trouver ?",
+  "createShopPlaceBody": "Vos clients pourront retirer leurs articles en boutique.",
+  "shopCityHint": "Ville",
+  "shopAreaHint": "Quartier (facultatif)",
+  "shopCountryHint": "Pays",
+  "createShopSubmit": "Créer ma boutique",
+  "createShopDone": "Boutique créée."
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
@@ -46,7 +45,8 @@ class SignUpForm extends StatefulWidget {
 
 class _SignUpFormState extends State<SignUpForm> {
   late final _termsTap = TapGestureRecognizer()..onTap = widget.onLegalLinkTap;
-  late final _privacyTap = TapGestureRecognizer()..onTap = widget.onLegalLinkTap;
+  late final _privacyTap = TapGestureRecognizer()
+    ..onTap = widget.onLegalLinkTap;
 
   @override
   void dispose() {
@@ -165,7 +165,10 @@ class _SignUpFormState extends State<SignUpForm> {
                   liveRegion: true,
                   child: Text(
                     l10n.authTermsRequired,
-                    style: const TextStyle(fontSize: 12.5, color: PsBrand.error),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: PsBrand.error,
+                    ),
                   ),
                 ),
               ),

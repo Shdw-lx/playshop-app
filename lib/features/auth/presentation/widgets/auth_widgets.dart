@@ -7,6 +7,7 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 
 /// Squelette commun : fond animé, contenu centré (max 400 px, lisible sur
 /// desktop), défilement quand le clavier s'ouvre, bouton retour optionnel.
@@ -16,11 +17,13 @@ class AuthScaffold extends StatelessWidget {
     required this.child,
     this.showBack = true,
     this.maxWidth = 400,
+    this.wave = true,
   });
 
   final Widget child;
   final bool showBack;
   final double maxWidth;
+  final bool wave;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +31,7 @@ class AuthScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: PsBrand.welcomeBackgroundMid,
       body: PsAuthBackground(
+        wave: wave,
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, c) => SingleChildScrollView(
@@ -67,38 +71,22 @@ class AuthScaffold extends StatelessWidget {
 }
 
 /// Bouton retour rond « verre dépoli » (maquettes).
+/// Bouton retour des écrans d'authentification (voir PsBackButton).
 class AuthBackButton extends StatelessWidget {
   const AuthBackButton({super.key, required this.label});
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
+    return PsBackButton(
       label: label,
-      child: Material(
-        color: PsBrand.glassFill,
-        shape: const CircleBorder(side: BorderSide(color: PsBrand.glassBorder)),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.feed);
-            }
-          },
-          child: const SizedBox(
-            width: 44,
-            height: 44,
-            child: Icon(
-              Icons.arrow_back_ios_new_rounded,
-              size: 18,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ),
+      onPressed: () {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutes.feed);
+        }
+      },
     );
   }
 }

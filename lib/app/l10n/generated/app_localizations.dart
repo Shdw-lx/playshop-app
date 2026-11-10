@@ -805,6 +805,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'3 à 30 caractères : lettres, chiffres, point ou tiret bas.'**
   String get fieldHandleInvalid;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get actionContinue;
+
+  /// No description provided for @createShopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une boutique'**
+  String get createShopTitle;
+
+  /// No description provided for @createShopStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {current} sur {total}'**
+  String createShopStep(int current, int total);
+
+  /// No description provided for @createShopKindTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel type de boutique ?'**
+  String get createShopKindTitle;
+
+  /// No description provided for @createShopKindBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le type de votre boutique pour commencer.'**
+  String get createShopKindBody;
+
+  /// No description provided for @createShopKindHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre activité n\'est pas dans la liste ? Vous pourrez la décrire à l\'étape suivante.'**
+  String get createShopKindHint;
+
+  /// No description provided for @shopKindProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits'**
+  String get shopKindProducts;
+
+  /// No description provided for @shopKindProductsDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendez des articles physiques'**
+  String get shopKindProductsDesc;
+
+  /// No description provided for @shopKindServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get shopKindServices;
+
+  /// No description provided for @shopKindServicesDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposez vos services'**
+  String get shopKindServicesDesc;
+
+  /// No description provided for @shopKindMixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mixte'**
+  String get shopKindMixed;
+
+  /// No description provided for @shopKindMixedDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits et services'**
+  String get shopKindMixedDesc;
+
+  /// No description provided for @createShopDetailsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez votre boutique'**
+  String get createShopDetailsTitle;
+
+  /// No description provided for @createShopDetailsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces informations seront visibles sur votre vitrine.'**
+  String get createShopDetailsBody;
+
+  /// No description provided for @shopNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la boutique'**
+  String get shopNameHint;
+
+  /// No description provided for @shopDescriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre activité en quelques mots'**
+  String get shopDescriptionHint;
+
+  /// No description provided for @shopCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get shopCategoryTitle;
+
+  /// No description provided for @shopCategoryFashion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode'**
+  String get shopCategoryFashion;
+
+  /// No description provided for @shopCategoryTech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tech'**
+  String get shopCategoryTech;
+
+  /// No description provided for @shopCategoryBeauty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté'**
+  String get shopCategoryBeauty;
+
+  /// No description provided for @shopCategoryHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maison'**
+  String get shopCategoryHome;
+
+  /// No description provided for @shopCategoryOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get shopCategoryOther;
+
+  /// No description provided for @createShopPlaceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où vous trouver ?'**
+  String get createShopPlaceTitle;
+
+  /// No description provided for @createShopPlaceBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos clients pourront retirer leurs articles en boutique.'**
+  String get createShopPlaceBody;
+
+  /// No description provided for @shopCityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get shopCityHint;
+
+  /// No description provided for @shopAreaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quartier (facultatif)'**
+  String get shopAreaHint;
+
+  /// No description provided for @shopCountryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get shopCountryHint;
+
+  /// No description provided for @createShopSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer ma boutique'**
+  String get createShopSubmit;
+
+  /// No description provided for @createShopDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique créée.'**
+  String get createShopDone;
 }
 
 class _AppLocalizationsDelegate

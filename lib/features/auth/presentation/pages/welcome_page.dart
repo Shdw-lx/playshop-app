@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,16 +11,11 @@ import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dar
 import 'package:playshop_app/features/auth/presentation/widgets/onboarding/onboarding_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_lattice.dart';
-import 'package:playshop_app/shared/widgets/fill_reveal_logo.dart';
 
-const _holdAfterFull = Duration(milliseconds: 300);
-const _exitDuration = Duration(milliseconds: 350);
 const _ambientDuration = Duration(seconds: 12);
-const _glyphOpacity = 0.07;
 const _latticeSpacing = 28.0;
 const _latticeFadeStart = 0.66;
 const _latticeFadeEnd = 0.92;
-const _logoHeight = 72.0;
 const _holdSplash = bool.fromEnvironment('HOLD_SPLASH');
 
 /// Splash / onboarding entry screen for first-time users.
@@ -190,7 +183,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           PsSpacing.sm,
-                          PsSpacing.xs,
+                          18,
                           PsSpacing.sm,
                           0,
                         ),
@@ -210,11 +203,16 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
                         child: PageView.builder(
                           controller: _controller,
                           itemCount: _count,
-                          onPageChanged: (index) => setState(() => _page = index),
+                          onPageChanged: (index) =>
+                              setState(() => _page = index),
                           itemBuilder: (_, index) => AnimatedBuilder(
-                            animation: Listenable.merge([_controller, _ambient]),
+                            animation: Listenable.merge([
+                              _controller,
+                              _ambient,
+                            ]),
                             builder: (_, _) {
-                              final page = _controller.hasClients &&
+                              final page =
+                                  _controller.hasClients &&
                                       _controller.position.haveDimensions
                                   ? _controller.page ?? _page.toDouble()
                                   : _page.toDouble();
@@ -316,7 +314,9 @@ class _WelcomePageState extends ConsumerState<WelcomePage>
                             spacing: _latticeSpacing,
                             fadeStart: _latticeFadeStart,
                             fadeEnd: _latticeFadeEnd,
-                            lineColor: PsBrand.waveLight.withValues(alpha: 0.22),
+                            lineColor: PsBrand.waveLight.withValues(
+                              alpha: 0.22,
+                            ),
                             glowColor: PsBrand.waveLight,
                             animate: true,
                           ),

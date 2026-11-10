@@ -4,9 +4,10 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/shared/utils/count_format.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+
+/*import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';*/
 
 class _ProfileSkeletonBar extends StatelessWidget {
   const _ProfileSkeletonBar({required this.width, this.height = 16});
@@ -53,7 +54,11 @@ class _AddHint extends StatelessWidget {
 }
 
 class ProfileIdentity extends StatelessWidget {
-  const ProfileIdentity({super.key, required this.profile, required this.onEdit});
+  const ProfileIdentity({
+    super.key,
+    required this.profile,
+    required this.onEdit,
+  });
   final UserProfile? profile;
   final VoidCallback onEdit;
 
@@ -104,7 +109,10 @@ class ProfileIdentity extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   color: PsBrand.fieldFill,
                   borderRadius: BorderRadius.circular(999),
@@ -164,7 +172,8 @@ class ProfileStats extends StatelessWidget {
     Widget card(int? value, String label) => Expanded(
       child: Semantics(
         button: true,
-        label: '${value == null ? '' : formatCount(value, locale: locale)} $label',
+        label:
+            '${value == null ? '' : formatCount(value, locale: locale)} $label',
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
@@ -219,7 +228,11 @@ class ProfileStats extends StatelessWidget {
 }
 
 class ProfileRoleChips extends StatelessWidget {
-  const ProfileRoleChips({super.key, required this.profile, required this.onTap});
+  const ProfileRoleChips({
+    super.key,
+    required this.profile,
+    required this.onTap,
+  });
   final UserProfile? profile;
   final VoidCallback onTap;
 
@@ -240,7 +253,9 @@ class ProfileRoleChips extends StatelessWidget {
             height: 44,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: active ? PsBrand.violet.withValues(alpha: .18) : PsBrand.fieldFill,
+              color: active
+                  ? PsBrand.violet.withValues(alpha: .18)
+                  : PsBrand.fieldFill,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: active ? PsBrand.fieldBorderFocus : PsBrand.fieldBorder,
@@ -264,7 +279,11 @@ class ProfileRoleChips extends StatelessWidget {
                   ),
                   if (active) ...[
                     const SizedBox(width: 4),
-                    const Icon(Icons.check_rounded, size: 15, color: Colors.white),
+                    const Icon(
+                      Icons.check_rounded,
+                      size: 15,
+                      color: Colors.white,
+                    ),
                   ],
                 ],
               ),
@@ -276,9 +295,15 @@ class ProfileRoleChips extends StatelessWidget {
 
     return Row(
       children: [
-        chip(l10n.profileRoleClient, active: roles.contains(ProfileRole.client)),
+        chip(
+          l10n.profileRoleClient,
+          active: roles.contains(ProfileRole.client),
+        ),
         const SizedBox(width: 10),
-        chip(l10n.profileRoleCreator, active: roles.contains(ProfileRole.creator)),
+        chip(
+          l10n.profileRoleCreator,
+          active: roles.contains(ProfileRole.creator),
+        ),
         const SizedBox(width: 10),
         chip(l10n.profileMyShops),
       ],
@@ -320,8 +345,12 @@ class ProfileTabs extends StatelessWidget {
                         duration: PsDurations.panel,
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: selected == i ? FontWeight.w700 : FontWeight.w500,
-                          color: selected == i ? Colors.white : PsBrand.fieldHint,
+                          fontWeight: selected == i
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: selected == i
+                              ? Colors.white
+                              : PsBrand.fieldHint,
                         ),
                         child: Text(labels[i]),
                       ),
@@ -380,9 +409,19 @@ class ProfileAbout extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 12.5, color: PsBrand.fieldHint)),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 12.5, color: PsBrand.fieldHint),
+          ),
           const SizedBox(height: 4),
-          Text(value, style: const TextStyle(fontSize: 15, height: 1.4, color: Colors.white)),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 15,
+              height: 1.4,
+              color: Colors.white,
+            ),
+          ),
         ],
       ),
     );
@@ -401,7 +440,10 @@ class ProfileAbout extends StatelessWidget {
           ),
           if (!hasInfo) ...[
             const SizedBox(height: 4),
-            Text(l10n.profileAboutEmpty, style: const TextStyle(fontSize: 14.5, color: PsBrand.bodyText)),
+            Text(
+              l10n.profileAboutEmpty,
+              style: const TextStyle(fontSize: 14.5, color: PsBrand.bodyText),
+            ),
             _AddHint(label: l10n.profileAboutComplete, onTap: onEdit),
           ],
         ],

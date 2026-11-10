@@ -122,6 +122,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     final profile = ref.watch(myProfileProvider);
 
     return AuthScaffold(
+      wave: false,
       child: profile.when(
         loading: () => const Padding(
           padding: EdgeInsets.only(top: 120),

@@ -24,6 +24,7 @@ import 'package:playshop_app/features/orders/presentation/screens/orders_screen.
 import 'package:playshop_app/features/payments/presentation/screens/payments_screen.dart';
 import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/shops_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluate redirects when the session changes.
@@ -44,41 +45,90 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.feed, builder: (_, _) => const FeedScreen()),
+              GoRoute(
+                path: AppRoutes.feed,
+                builder: (_, _) => const FeedScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.shops, builder: (_, _) => const ShopsScreen()),
+              GoRoute(
+                path: AppRoutes.shops,
+                builder: (_, _) => const ShopsScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.messaging, builder: (_, _) => const MessagingScreen()),
+              GoRoute(
+                path: AppRoutes.messaging,
+                builder: (_, _) => const MessagingScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (_, _) => const ProfileScreen(),
+              ),
             ],
           ),
         ],
       ),
       GoRoute(path: AppRoutes.signIn, builder: (_, _) => const SignInScreen()),
-      GoRoute(path: AppRoutes.catalog, builder: (_, _) => const CatalogScreen()),
+      GoRoute(
+        path: AppRoutes.catalog,
+        builder: (_, _) => const CatalogScreen(),
+      ),
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(path: AppRoutes.welcome, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (_, _) => const OnboardingScreen(),
+      ),
       GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpScreen()),
-      GoRoute(path: AppRoutes.services, builder: (_, _) => const ServicesScreen()),
+      GoRoute(
+        path: AppRoutes.services,
+        builder: (_, _) => const ServicesScreen(),
+      ),
       GoRoute(path: AppRoutes.orders, builder: (_, _) => const OrdersScreen()),
-      GoRoute(path: AppRoutes.bookings, builder: (_, _) => const BookingsScreen()),
-      GoRoute(path: AppRoutes.payments, builder: (_, _) => const PaymentsScreen()),
-      GoRoute(path: AppRoutes.loyalty, builder: (_, _) => const LoyaltyScreen()),
-      GoRoute(path: AppRoutes.affiliates, builder: (_, _) => const AffiliatesScreen()),
-      GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsScreen()),
-      GoRoute(path: AppRoutes.create, builder: (_, _) => const CreatePostScreen()),
-      GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()),
-      GoRoute(path: AppRoutes.profileEdit, builder: (_, _) => const EditProfileScreen()),
+      GoRoute(
+        path: AppRoutes.bookings,
+        builder: (_, _) => const BookingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.payments,
+        builder: (_, _) => const PaymentsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.loyalty,
+        builder: (_, _) => const LoyaltyScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.affiliates,
+        builder: (_, _) => const AffiliatesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.create,
+        builder: (_, _) => const CreatePostScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (_, _) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profileEdit,
+        builder: (_, _) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.createShop,
+        builder: (_, _) => const CreateShopScreen(),
+      ),
     ],
   );
 });

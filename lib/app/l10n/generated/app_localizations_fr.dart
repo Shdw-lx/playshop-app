@@ -381,4 +381,97 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get fieldHandleInvalid =>
       '3 à 30 caractères : lettres, chiffres, point ou tiret bas.';
+
+  @override
+  String get actionContinue => 'Continuer';
+
+  @override
+  String get createShopTitle => 'Créer une boutique';
+
+  @override
+  String createShopStep(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get createShopKindTitle => 'Quel type de boutique ?';
+
+  @override
+  String get createShopKindBody =>
+      'Choisissez le type de votre boutique pour commencer.';
+
+  @override
+  String get createShopKindHint =>
+      'Votre activité n\'est pas dans la liste ? Vous pourrez la décrire à l\'étape suivante.';
+
+  @override
+  String get shopKindProducts => 'Produits';
+
+  @override
+  String get shopKindProductsDesc => 'Vendez des articles physiques';
+
+  @override
+  String get shopKindServices => 'Services';
+
+  @override
+  String get shopKindServicesDesc => 'Proposez vos services';
+
+  @override
+  String get shopKindMixed => 'Mixte';
+
+  @override
+  String get shopKindMixedDesc => 'Produits et services';
+
+  @override
+  String get createShopDetailsTitle => 'Présentez votre boutique';
+
+  @override
+  String get createShopDetailsBody =>
+      'Ces informations seront visibles sur votre vitrine.';
+
+  @override
+  String get shopNameHint => 'Nom de la boutique';
+
+  @override
+  String get shopDescriptionHint => 'Décrivez votre activité en quelques mots';
+
+  @override
+  String get shopCategoryTitle => 'Activité';
+
+  @override
+  String get shopCategoryFashion => 'Mode';
+
+  @override
+  String get shopCategoryTech => 'Tech';
+
+  @override
+  String get shopCategoryBeauty => 'Beauté';
+
+  @override
+  String get shopCategoryHome => 'Maison';
+
+  @override
+  String get shopCategoryOther => 'Autre';
+
+  @override
+  String get createShopPlaceTitle => 'Où vous trouver ?';
+
+  @override
+  String get createShopPlaceBody =>
+      'Vos clients pourront retirer leurs articles en boutique.';
+
+  @override
+  String get shopCityHint => 'Ville';
+
+  @override
+  String get shopAreaHint => 'Quartier (facultatif)';
+
+  @override
+  String get shopCountryHint => 'Pays';
+
+  @override
+  String get createShopSubmit => 'Créer ma boutique';
+
+  @override
+  String get createShopDone => 'Boutique créée.';
 }

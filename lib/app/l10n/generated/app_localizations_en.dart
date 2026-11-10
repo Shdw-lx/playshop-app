@@ -381,4 +381,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fieldHandleInvalid =>
       '3 to 30 characters: letters, digits, dot or underscore.';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String get createShopTitle => 'Create a shop';
+
+  @override
+  String createShopStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get createShopKindTitle => 'What kind of shop?';
+
+  @override
+  String get createShopKindBody => 'Choose your shop type to get started.';
+
+  @override
+  String get createShopKindHint =>
+      'Your business isn\'t in the list? You can describe it in the next step.';
+
+  @override
+  String get shopKindProducts => 'Products';
+
+  @override
+  String get shopKindProductsDesc => 'Sell physical items';
+
+  @override
+  String get shopKindServices => 'Services';
+
+  @override
+  String get shopKindServicesDesc => 'Offer your services';
+
+  @override
+  String get shopKindMixed => 'Mixed';
+
+  @override
+  String get shopKindMixedDesc => 'Products and services';
+
+  @override
+  String get createShopDetailsTitle => 'Introduce your shop';
+
+  @override
+  String get createShopDetailsBody =>
+      'This information will be shown on your storefront.';
+
+  @override
+  String get shopNameHint => 'Shop name';
+
+  @override
+  String get shopDescriptionHint => 'Describe your business in a few words';
+
+  @override
+  String get shopCategoryTitle => 'Business';
+
+  @override
+  String get shopCategoryFashion => 'Fashion';
+
+  @override
+  String get shopCategoryTech => 'Tech';
+
+  @override
+  String get shopCategoryBeauty => 'Beauty';
+
+  @override
+  String get shopCategoryHome => 'Home';
+
+  @override
+  String get shopCategoryOther => 'Other';
+
+  @override
+  String get createShopPlaceTitle => 'Where can customers find you?';
+
+  @override
+  String get createShopPlaceBody =>
+      'Your customers will be able to pick up their items in store.';
+
+  @override
+  String get shopCityHint => 'City';
+
+  @override
+  String get shopAreaHint => 'Neighbourhood (optional)';
+
+  @override
+  String get shopCountryHint => 'Country';
+
+  @override
+  String get createShopSubmit => 'Create my shop';
+
+  @override
+  String get createShopDone => 'Shop created.';
 }
