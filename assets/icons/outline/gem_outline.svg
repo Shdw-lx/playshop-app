@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" role="img" aria-label="gem outline">
+<defs>
+ <linearGradient id="a" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#B56BFF"/><stop offset=".52" stop-color="#7657F5"/><stop offset="1" stop-color="#398DEB"/></linearGradient>
+ <linearGradient id="b" x1="3" y1="4" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#F7B84F"/><stop offset="1" stop-color="#E97837"/></linearGradient>
+</defs><path d="M7 4h10l3.8 5.2L12 20 3.2 9.2Z" fill="none" stroke="url(#a)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M3.2 9.2h17.6M9.6 4 8 9.2 12 20l4-10.8L14.4 4" fill="none" stroke="url(#a)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/><path d="m18.6 2.6.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="url(#b)"/></svg>
