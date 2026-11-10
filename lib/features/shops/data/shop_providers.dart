@@ -48,6 +48,7 @@ Shop? _parse(Map<String, dynamic> m) {
       city: _opt(m['city'] as String?),
       area: _opt(m['area'] as String?),
       country: _opt(m['country'] as String?),
+      isMine: true,
     );
   } catch (_) {
     return null; // entrée abîmée : on l'ignore
@@ -108,3 +109,7 @@ final myShopsProvider = FutureProvider.autoDispose<List<Shop>>((ref) {
   ref.watch(sessionControllerProvider);
   return ref.watch(shopRepositoryProvider).myShops();
 });
+
+final shopProvider = FutureProvider.autoDispose.family<Shop?, String>(
+  (ref, id) => ref.watch(shopRepositoryProvider).byId(id),
+);

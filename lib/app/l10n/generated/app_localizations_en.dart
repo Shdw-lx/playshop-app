@@ -473,4 +473,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createShopDone => 'Shop created.';
+
+  @override
+  String get shopNotFound => 'This shop could not be found.';
+
+  @override
+  String get shopVerified => 'Verified shop';
+
+  @override
+  String get shopStatFollowers => 'Followers';
+
+  @override
+  String get shopStatOffers => 'Offers';
+
+  @override
+  String get shopStatRating => 'Rating';
+
+  @override
+  String get shopTabProducts => 'Products';
+
+  @override
+  String get shopTabServices => 'Services';
+
+  @override
+  String get shopTabReviews => 'Reviews';
+
+  @override
+  String get shopTabAbout => 'About';
+
+  @override
+  String get shopEmptyProducts => 'No products yet.';
+
+  @override
+  String get shopEmptyServices => 'No services yet.';
+
+  @override
+  String get shopEmptyReviews => 'No reviews yet.';
+
+  @override
+  String get shopAboutDescription => 'Description';
+
+  @override
+  String get shopAboutActivity => 'Activity';
+
+  @override
+  String get shopAboutLocation => 'Location';
+
+  @override
+  String get shopAboutSince => 'On PlayShop since';
+
+  @override
+  String get feedSearch => 'Search';
+
+  @override
+  String get feedNotifications => 'Notifications';
+
+  @override
+  String get feedVisitorTitle => 'Discover amazing products!';
+
+  @override
+  String get feedVisitorBody => 'Sign in to enjoy all the features.';
+
+  @override
+  String get feedPopularTitle => 'Popular posts';
+
+  @override
+  String get feedPopularEmpty => 'Popular posts will show up here.';
+
+  @override
+  String get feedComposerHint => 'What\'s new?';
+
+  @override
+  String get feedComposerPhoto => 'Photo';
+
+  @override
+  String get feedComposerVideo => 'Video';
+
+  @override
+  String get feedComposerProduct => 'Product';
+
+  @override
+  String get feedEmptyTitle => 'Nothing to see yet';
+
+  @override
+  String get feedEmptyBody =>
+      'Posts from the shops and creators you follow will show up here.';
+
+  @override
+  String get feedErrorTitle => 'Couldn\'t load the feed';
+
+  @override
+  String get feedErrorBody => 'Please try again in a moment.';
+
+  @override
+  String get postJustNow => 'just now';
+
+  @override
+  String postMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String postHoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String postDaysAgo(int count) {
+    return '$count d ago';
+  }
+
+  @override
+  String get postMenu => 'Post options';
+
+  @override
+  String get postDelete => 'Delete';
+
+  @override
+  String get postLike => 'Like';
+
+  @override
+  String get postComment => 'Comment';
+
+  @override
+  String get postShare => 'Share';
+
+  @override
+  String get postImageSemantic => 'Post photo';
+
+  @override
+  String get createPostTitle => 'New post';
+
+  @override
+  String get createPostHint => 'What\'s new?';
+
+  @override
+  String get createPostSubmit => 'Publish';
+
+  @override
+  String get createPostRemovePhoto => 'Remove photo';
+
+  @override
+  String get createPostPublished => 'Post published';
+
+  @override
+  String get createPostError => 'Couldn\'t publish. Please try again.';
+
+  @override
+  String get createPostPhotoError => 'Couldn\'t add this photo.';
 }

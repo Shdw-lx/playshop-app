@@ -13,8 +13,6 @@ import 'package:playshop_app/features/auth/presentation/screens/sign_in_screen.d
 import 'package:playshop_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:playshop_app/features/bookings/presentation/screens/bookings_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/catalog_screen.dart';
-import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
-import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
 import 'package:playshop_app/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:playshop_app/features/notifications/presentation/screens/notifications_screen.dart';
@@ -25,6 +23,9 @@ import 'package:playshop_app/features/payments/presentation/screens/payments_scr
 import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/shops_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
+import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
+import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluate redirects when the session changes.
@@ -128,6 +129,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.createShop,
         builder: (_, _) => const CreateShopScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.shop,
+        builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
       ),
     ],
   );

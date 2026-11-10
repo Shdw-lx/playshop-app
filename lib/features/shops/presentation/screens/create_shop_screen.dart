@@ -85,7 +85,7 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
       _error = null;
     });
     try {
-      await ref
+      final shop = await ref
           .read(shopRepositoryProvider)
           .create(
             ShopDraft(
@@ -103,7 +103,11 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(l10n.createShopDone)));
-      context.go(AppRoutes.profile);
+      // Le profil dessous, la vitrine dessus : le retour revient au profil.
+      final router = GoRouter.of(context);
+      router
+        ..go(AppRoutes.profile)
+        ..push(AppRoutes.shopPath(shop.id));
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = l10n.authErrorGeneric);

@@ -19,6 +19,7 @@ class Shop {
     this.followerCount = 0,
     this.offerCount = 0,
     this.rating,
+    this.isMine = false,
   });
 
   final String id;
@@ -35,6 +36,7 @@ class Shop {
   final bool verified;
   final int followerCount;
   final int offerCount;
+  final bool isMine;
 
   /// Note moyenne des avis vérifiés ; null tant qu'il n'y en a pas.
   final double? rating;
