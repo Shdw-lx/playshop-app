@@ -194,6 +194,18 @@ abstract final class PsBrand {
     colors: [Color(0xFF7B3AE8), Color(0xFF4E2B9E), Color(0xFF1F1A4D)],
   );
 
+  // Cartes « verre sombre » du fil : fond dégradé et liseré lumineux subtil.
+  static const cardFill = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF15113A), Color(0xFF0D0A26)],
+  );
+  static const cardBorder = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0x598B5CFF), Color(0x1A8B5CFF), Color(0x40FFB900)],
+  );
+
   // Splash.
   static const splashHalo = Color(0xFF301B57);
   static const splashHaloClear = Color(0x00301B57); // même teinte, transparente

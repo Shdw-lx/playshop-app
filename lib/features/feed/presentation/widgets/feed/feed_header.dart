@@ -31,7 +31,7 @@ class FeedHeader extends StatelessWidget {
           _HeaderAction(
             icon: PsIconName.search,
             label: l10n.feedSearch,
-            onTap: () => context.go(AppRoutes.catalog),
+            onTap: () => context.go(AppRoutes.shops),
           ),
           _HeaderAction(
             icon: PsIconName.notifications,

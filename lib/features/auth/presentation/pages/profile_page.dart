@@ -11,6 +11,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dar
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_details.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_posts.dart';
+import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
@@ -179,6 +180,8 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
         await ref.read(sessionControllerProvider.notifier).signOut();
         await ref.read(feedLocalStoreProvider).clear();
         ref.invalidate(feedControllerProvider);
+        await ref.read(offerLocalStoreProvider).clear();
+        ref.invalidate(offersProvider);
     }
   }
 
@@ -231,7 +234,7 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
                 const SizedBox(height: 12),
                 ProfileRoleChips(
                   profile: profile,
-                  onTap: () => _soon(context),
+                  onTap: () => context.push(AppRoutes.statuses),
                   onMyShops: () => openMyShops(context),
                 ),
                 const SizedBox(height: 18),

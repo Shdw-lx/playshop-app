@@ -624,4 +624,207 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get createPostPhotoError => 'Impossible d\'ajouter cette photo.';
+
+  @override
+  String get statusesTitle => 'Mes statuts';
+
+  @override
+  String get statusesBannerTitle => 'Passez au statut supérieur !';
+
+  @override
+  String get statusesBannerBody =>
+      'Crée du contenu, ouvre une boutique ou parraine tes amis pour débloquer de nouveaux avantages.';
+
+  @override
+  String get statusActive => 'Actif';
+
+  @override
+  String get statusSoon => 'Bientôt';
+
+  @override
+  String get statusCreate => 'Créer';
+
+  @override
+  String get statusClientTitle => 'Client';
+
+  @override
+  String get statusClientDesc =>
+      'Achète, réserve et suis tes boutiques préférées.';
+
+  @override
+  String get statusCreatorTitle => 'Créateur';
+
+  @override
+  String get statusCreatorDesc =>
+      'Publie des photos et des vidéos pour faire découvrir des produits.';
+
+  @override
+  String get statusInfluencerTitle => 'Influenceur';
+
+  @override
+  String get statusInfluencerDesc =>
+      'Fais rayonner les boutiques auprès de ta communauté.';
+
+  @override
+  String get statusAmbassadorTitle => 'Ambassadeur';
+
+  @override
+  String get statusAmbassadorDesc =>
+      'Parraine de nouveaux membres et gagne des récompenses.';
+
+  @override
+  String get statusOwnerTitle => 'Propriétaire';
+
+  @override
+  String get statusOwnerDesc =>
+      'Ouvre ta boutique et vends tes produits ou services.';
+
+  @override
+  String get discoverSearchHint => 'Rechercher un produit ou un service';
+
+  @override
+  String get discoverClear => 'Effacer la recherche';
+
+  @override
+  String get discoverAll => 'Toutes';
+
+  @override
+  String get discoverShopsTitle => 'Boutiques';
+
+  @override
+  String get discoverEmptyTitle => 'Aucune offre pour l\'instant';
+
+  @override
+  String get discoverEmptyBody =>
+      'Les produits et services apparaîtront ici dès qu\'ils seront publiés.';
+
+  @override
+  String get discoverNoResultsTitle => 'Aucun résultat';
+
+  @override
+  String get discoverNoResultsBody =>
+      'Essaie un autre mot ou une autre catégorie.';
+
+  @override
+  String get discoverCategories => 'Catégories';
+
+  @override
+  String get discoverOffersTitle => 'Offres';
+
+  @override
+  String get offerKindProducts => 'Produits';
+
+  @override
+  String get offerKindServices => 'Services';
+
+  @override
+  String get offerKindGastronomy => 'Gastronomie';
+
+  @override
+  String get offerFieldRequired => 'Champ obligatoire';
+
+  @override
+  String get offerPriceInvalid => 'Entre un prix valide';
+
+  @override
+  String get offerAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get offerRemovePhoto => 'Retirer la photo';
+
+  @override
+  String get newOfferTitle => 'Nouveau produit';
+
+  @override
+  String get newOfferNameLabel => 'Nom';
+
+  @override
+  String get newOfferNameHint => 'Robe wax';
+
+  @override
+  String get newOfferCategoryLabel => 'Catégorie';
+
+  @override
+  String get newOfferCategoryHint => 'Mode › Robes';
+
+  @override
+  String get newOfferPriceLabel => 'Prix (FCFA)';
+
+  @override
+  String get newOfferPriceHint => '18 500';
+
+  @override
+  String get newOfferSizesLabel =>
+      'Variantes (tailles, séparées par des virgules)';
+
+  @override
+  String get newOfferSizesHint => 'S, M, L, XL';
+
+  @override
+  String get newOfferStockTitle => 'Suivre le stock';
+
+  @override
+  String get newOfferStockHint => 'Facultatif, mise à jour automatique';
+
+  @override
+  String get newOfferPhotosLabel => 'Photos (1 min.)';
+
+  @override
+  String get newOfferPhotoRequired => 'Ajoute au moins une photo.';
+
+  @override
+  String get newOfferSave => 'Enregistrer';
+
+  @override
+  String get newOfferSaved => 'Produit enregistré';
+
+  @override
+  String get newOfferError => 'L\'enregistrement a échoué. Réessaie.';
+
+  @override
+  String get newOfferNoShopTitle => 'Crée d\'abord ta boutique';
+
+  @override
+  String get newOfferNoShopBody => 'Un produit appartient à une boutique.';
+
+  @override
+  String get newOfferNoShopCta => 'Créer ma boutique';
+
+  @override
+  String get newOfferStorageFull =>
+      'Espace de stockage plein. Utilise des photos plus légères ou supprime d\'anciennes publications.';
+
+  @override
+  String get offerFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get offerNotFound => 'Offre introuvable';
+
+  @override
+  String get offerSizeLabel => 'Taille';
+
+  @override
+  String get offerMessage => 'Message';
+
+  @override
+  String offerBuy(String price) {
+    return 'Acheter · $price';
+  }
+
+  @override
+  String offerReserve(String price) {
+    return 'Réserver · $price';
+  }
+
+  @override
+  String offerOrder(String price) {
+    return 'Commander · $price';
+  }
+
+  @override
+  String get offerPickupTitle => 'Retrait en boutique';
+
+  @override
+  String get offerPickupBody =>
+      'Tu inspectes l\'article sur place avant de confirmer. PlayShop ne gère aucune livraison.';
 }

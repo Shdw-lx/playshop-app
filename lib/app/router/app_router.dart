@@ -6,6 +6,7 @@ import 'package:playshop_app/app/router/guards.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/affiliates/presentation/screens/affiliates_screen.dart';
+import 'package:playshop_app/features/auth/presentation/pages/statuses_page.dart';
 import 'package:playshop_app/features/auth/presentation/screens/edit_profile_screen.dart';
 import 'package:playshop_app/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:playshop_app/features/auth/presentation/screens/profile_screen.dart';
@@ -13,6 +14,8 @@ import 'package:playshop_app/features/auth/presentation/screens/sign_in_screen.d
 import 'package:playshop_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:playshop_app/features/bookings/presentation/screens/bookings_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
+import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
 import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
 import 'package:playshop_app/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:playshop_app/features/notifications/presentation/screens/notifications_screen.dart';
@@ -21,7 +24,7 @@ import 'package:playshop_app/features/onboarding/presentation/screens/splash_scr
 import 'package:playshop_app/features/orders/presentation/screens/orders_screen.dart';
 import 'package:playshop_app/features/payments/presentation/screens/payments_screen.dart';
 import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
-import 'package:playshop_app/features/shops/presentation/screens/shops_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/discover_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
@@ -56,7 +59,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.shops,
-                builder: (_, _) => const ShopsScreen(),
+                builder: (_, _) => const DiscoverScreen(),
               ),
             ],
           ),
@@ -127,12 +130,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const EditProfileScreen(),
       ),
       GoRoute(
+        path: AppRoutes.statuses,
+        builder: (_, _) => const StatusesPage(),
+      ),
+      GoRoute(
         path: AppRoutes.createShop,
         builder: (_, _) => const CreateShopScreen(),
       ),
       GoRoute(
         path: AppRoutes.shop,
         builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.newOffer,
+        builder: (_, _) => const NewOfferScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.offer,
+        builder: (_, state) => OfferScreen(id: state.pathParameters['id']!),
       ),
     ],
   );

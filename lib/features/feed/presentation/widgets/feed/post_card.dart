@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_actions.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_header.dart';
+import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
 
-/// Carte de publication : auteur, texte, photo, actions.
+/// Publication : auteur, texte, photo pleine largeur, actions.
 class PostCard extends ConsumerWidget {
   const PostCard({super.key, required this.post});
 
@@ -26,55 +26,51 @@ class PostCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final controller = ref.read(feedControllerProvider.notifier);
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 8, 4),
-      decoration: BoxDecoration(
-        color: PsBrand.fieldFill,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: PsBrand.fieldBorder),
-      ),
+    return PsGlowCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PostHeader(post: post, onDelete: () => controller.remove(post.id)),
-          if (post.text.isNotEmpty) ...[
-            const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 6, 0),
+            child: PostHeader(
+              post: post,
+              onDelete: () => controller.remove(post.id),
+            ),
+          ),
+          if (post.text.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
               child: Text(
                 post.text,
                 style: const TextStyle(
-                  fontSize: 15,
-                  height: 1.4,
+                  fontSize: 15.5,
+                  height: 1.45,
                   color: Colors.white,
                 ),
               ),
             ),
-          ],
-          if (post.imageBytes != null) ...[
-            const SizedBox(height: 12),
+          if (post.imageBytes != null)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AspectRatio(
-                  aspectRatio: 4 / 3,
-                  child: Image.memory(
-                    post.imageBytes!,
-                    fit: BoxFit.cover,
-                    gaplessPlayback: true,
-                    semanticLabel: l10n.postImageSemantic,
-                  ),
+              padding: const EdgeInsets.only(top: 12),
+              child: AspectRatio(
+                aspectRatio: 4 / 3,
+                child: Image.memory(
+                  post.imageBytes!,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  semanticLabel: l10n.postImageSemantic,
                 ),
               ),
             ),
-          ],
-          const SizedBox(height: 4),
-          PostActions(
-            post: post,
-            onLike: () => controller.toggleLike(post.id),
-            onComment: () => _soon(context),
-            onShare: () => _soon(context),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: PostActions(
+              post: post,
+              onLike: () => controller.toggleLike(post.id),
+              onComment: () => _soon(context),
+              onShare: () => _soon(context),
+            ),
           ),
         ],
       ),

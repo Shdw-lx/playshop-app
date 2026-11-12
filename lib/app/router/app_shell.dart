@@ -97,7 +97,8 @@ class _NavItem extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
+                AnimatedContainer(
+                  duration: PsDurations.icon,
                   width: 24,
                   height: 24,
                   decoration: BoxDecoration(
@@ -111,7 +112,19 @@ class _NavItem extends StatelessWidget {
                           ]
                         : const [],
                   ),
-                  child: PsIcon(icon, outlined: true, color: color),
+                  child: AnimatedSwitcher(
+                    duration: PsDurations.icon,
+                    child: selected
+                        // Actif : icône pleine, dégradés d'origine.
+                        ? PsIcon(icon, key: const ValueKey('on'))
+                        // Inactif : contour grisé.
+                        : PsIcon(
+                            icon,
+                            key: const ValueKey('off'),
+                            outlined: true,
+                            color: color,
+                          ),
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(

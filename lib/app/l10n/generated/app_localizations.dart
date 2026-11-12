@@ -1261,6 +1261,378 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible d\'ajouter cette photo.'**
   String get createPostPhotoError;
+
+  /// No description provided for @statusesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes statuts'**
+  String get statusesTitle;
+
+  /// No description provided for @statusesBannerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passez au statut supérieur !'**
+  String get statusesBannerTitle;
+
+  /// No description provided for @statusesBannerBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée du contenu, ouvre une boutique ou parraine tes amis pour débloquer de nouveaux avantages.'**
+  String get statusesBannerBody;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get statusActive;
+
+  /// No description provided for @statusSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt'**
+  String get statusSoon;
+
+  /// No description provided for @statusCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get statusCreate;
+
+  /// No description provided for @statusClientTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get statusClientTitle;
+
+  /// No description provided for @statusClientDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achète, réserve et suis tes boutiques préférées.'**
+  String get statusClientDesc;
+
+  /// No description provided for @statusCreatorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get statusCreatorTitle;
+
+  /// No description provided for @statusCreatorDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publie des photos et des vidéos pour faire découvrir des produits.'**
+  String get statusCreatorDesc;
+
+  /// No description provided for @statusInfluencerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Influenceur'**
+  String get statusInfluencerTitle;
+
+  /// No description provided for @statusInfluencerDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fais rayonner les boutiques auprès de ta communauté.'**
+  String get statusInfluencerDesc;
+
+  /// No description provided for @statusAmbassadorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ambassadeur'**
+  String get statusAmbassadorTitle;
+
+  /// No description provided for @statusAmbassadorDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parraine de nouveaux membres et gagne des récompenses.'**
+  String get statusAmbassadorDesc;
+
+  /// No description provided for @statusOwnerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propriétaire'**
+  String get statusOwnerTitle;
+
+  /// No description provided for @statusOwnerDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre ta boutique et vends tes produits ou services.'**
+  String get statusOwnerDesc;
+
+  /// No description provided for @discoverSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un produit ou un service'**
+  String get discoverSearchHint;
+
+  /// No description provided for @discoverClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get discoverClear;
+
+  /// No description provided for @discoverAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get discoverAll;
+
+  /// No description provided for @discoverShopsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutiques'**
+  String get discoverShopsTitle;
+
+  /// No description provided for @discoverEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune offre pour l\'instant'**
+  String get discoverEmptyTitle;
+
+  /// No description provided for @discoverEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les produits et services apparaîtront ici dès qu\'ils seront publiés.'**
+  String get discoverEmptyBody;
+
+  /// No description provided for @discoverNoResultsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get discoverNoResultsTitle;
+
+  /// No description provided for @discoverNoResultsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essaie un autre mot ou une autre catégorie.'**
+  String get discoverNoResultsBody;
+
+  /// No description provided for @discoverCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get discoverCategories;
+
+  /// No description provided for @discoverOffersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres'**
+  String get discoverOffersTitle;
+
+  /// No description provided for @offerKindProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits'**
+  String get offerKindProducts;
+
+  /// No description provided for @offerKindServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get offerKindServices;
+
+  /// No description provided for @offerKindGastronomy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gastronomie'**
+  String get offerKindGastronomy;
+
+  /// No description provided for @offerFieldRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champ obligatoire'**
+  String get offerFieldRequired;
+
+  /// No description provided for @offerPriceInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre un prix valide'**
+  String get offerPriceInvalid;
+
+  /// No description provided for @offerAddPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get offerAddPhoto;
+
+  /// No description provided for @offerRemovePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get offerRemovePhoto;
+
+  /// No description provided for @newOfferTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau produit'**
+  String get newOfferTitle;
+
+  /// No description provided for @newOfferNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get newOfferNameLabel;
+
+  /// No description provided for @newOfferNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Robe wax'**
+  String get newOfferNameHint;
+
+  /// No description provided for @newOfferCategoryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get newOfferCategoryLabel;
+
+  /// No description provided for @newOfferCategoryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode › Robes'**
+  String get newOfferCategoryHint;
+
+  /// No description provided for @newOfferPriceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix (FCFA)'**
+  String get newOfferPriceLabel;
+
+  /// No description provided for @newOfferPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'18 500'**
+  String get newOfferPriceHint;
+
+  /// No description provided for @newOfferSizesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes (tailles, séparées par des virgules)'**
+  String get newOfferSizesLabel;
+
+  /// No description provided for @newOfferSizesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'S, M, L, XL'**
+  String get newOfferSizesHint;
+
+  /// No description provided for @newOfferStockTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre le stock'**
+  String get newOfferStockTitle;
+
+  /// No description provided for @newOfferStockHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif, mise à jour automatique'**
+  String get newOfferStockHint;
+
+  /// No description provided for @newOfferPhotosLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos (1 min.)'**
+  String get newOfferPhotosLabel;
+
+  /// No description provided for @newOfferPhotoRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute au moins une photo.'**
+  String get newOfferPhotoRequired;
+
+  /// No description provided for @newOfferSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get newOfferSave;
+
+  /// No description provided for @newOfferSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit enregistré'**
+  String get newOfferSaved;
+
+  /// No description provided for @newOfferError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'enregistrement a échoué. Réessaie.'**
+  String get newOfferError;
+
+  /// No description provided for @newOfferNoShopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée d\'abord ta boutique'**
+  String get newOfferNoShopTitle;
+
+  /// No description provided for @newOfferNoShopBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un produit appartient à une boutique.'**
+  String get newOfferNoShopBody;
+
+  /// No description provided for @newOfferNoShopCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer ma boutique'**
+  String get newOfferNoShopCta;
+
+  /// No description provided for @newOfferStorageFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace de stockage plein. Utilise des photos plus légères ou supprime d\'anciennes publications.'**
+  String get newOfferStorageFull;
+
+  /// No description provided for @offerFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get offerFavorite;
+
+  /// No description provided for @offerNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre introuvable'**
+  String get offerNotFound;
+
+  /// No description provided for @offerSizeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get offerSizeLabel;
+
+  /// No description provided for @offerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message'**
+  String get offerMessage;
+
+  /// No description provided for @offerBuy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acheter · {price}'**
+  String offerBuy(String price);
+
+  /// No description provided for @offerReserve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver · {price}'**
+  String offerReserve(String price);
+
+  /// No description provided for @offerOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commander · {price}'**
+  String offerOrder(String price);
+
+  /// No description provided for @offerPickupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait en boutique'**
+  String get offerPickupTitle;
+
+  /// No description provided for @offerPickupBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu inspectes l\'article sur place avant de confirmer. PlayShop ne gère aucune livraison.'**
+  String get offerPickupBody;
 }
 
 class _AppLocalizationsDelegate

@@ -621,4 +621,202 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createPostPhotoError => 'Couldn\'t add this photo.';
+
+  @override
+  String get statusesTitle => 'My statuses';
+
+  @override
+  String get statusesBannerTitle => 'Level up your status!';
+
+  @override
+  String get statusesBannerBody =>
+      'Create content, open a shop or refer friends to unlock new perks.';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusSoon => 'Soon';
+
+  @override
+  String get statusCreate => 'Create';
+
+  @override
+  String get statusClientTitle => 'Client';
+
+  @override
+  String get statusClientDesc => 'Buy, book and follow your favourite shops.';
+
+  @override
+  String get statusCreatorTitle => 'Creator';
+
+  @override
+  String get statusCreatorDesc =>
+      'Share photos and videos to showcase products.';
+
+  @override
+  String get statusInfluencerTitle => 'Influencer';
+
+  @override
+  String get statusInfluencerDesc => 'Promote shops to your community.';
+
+  @override
+  String get statusAmbassadorTitle => 'Ambassador';
+
+  @override
+  String get statusAmbassadorDesc => 'Refer new members and earn rewards.';
+
+  @override
+  String get statusOwnerTitle => 'Owner';
+
+  @override
+  String get statusOwnerDesc =>
+      'Open your shop and sell your products or services.';
+
+  @override
+  String get discoverSearchHint => 'Search a product or a service';
+
+  @override
+  String get discoverClear => 'Clear search';
+
+  @override
+  String get discoverAll => 'All';
+
+  @override
+  String get discoverShopsTitle => 'Shops';
+
+  @override
+  String get discoverEmptyTitle => 'No offers yet';
+
+  @override
+  String get discoverEmptyBody =>
+      'Products and services will show up here as soon as they are published.';
+
+  @override
+  String get discoverNoResultsTitle => 'No results';
+
+  @override
+  String get discoverNoResultsBody => 'Try another word or another category.';
+
+  @override
+  String get discoverCategories => 'Categories';
+
+  @override
+  String get discoverOffersTitle => 'Offers';
+
+  @override
+  String get offerKindProducts => 'Products';
+
+  @override
+  String get offerKindServices => 'Services';
+
+  @override
+  String get offerKindGastronomy => 'Food';
+
+  @override
+  String get offerFieldRequired => 'Required field';
+
+  @override
+  String get offerPriceInvalid => 'Enter a valid price';
+
+  @override
+  String get offerAddPhoto => 'Add a photo';
+
+  @override
+  String get offerRemovePhoto => 'Remove photo';
+
+  @override
+  String get newOfferTitle => 'New product';
+
+  @override
+  String get newOfferNameLabel => 'Name';
+
+  @override
+  String get newOfferNameHint => 'Wax dress';
+
+  @override
+  String get newOfferCategoryLabel => 'Category';
+
+  @override
+  String get newOfferCategoryHint => 'Fashion › Dresses';
+
+  @override
+  String get newOfferPriceLabel => 'Price (FCFA)';
+
+  @override
+  String get newOfferPriceHint => '18,500';
+
+  @override
+  String get newOfferSizesLabel => 'Variants (sizes, comma-separated)';
+
+  @override
+  String get newOfferSizesHint => 'S, M, L, XL';
+
+  @override
+  String get newOfferStockTitle => 'Track stock';
+
+  @override
+  String get newOfferStockHint => 'Optional, updated automatically';
+
+  @override
+  String get newOfferPhotosLabel => 'Photos (1 min.)';
+
+  @override
+  String get newOfferPhotoRequired => 'Add at least one photo.';
+
+  @override
+  String get newOfferSave => 'Save';
+
+  @override
+  String get newOfferSaved => 'Product saved';
+
+  @override
+  String get newOfferError => 'Couldn\'t save. Please try again.';
+
+  @override
+  String get newOfferNoShopTitle => 'Create your shop first';
+
+  @override
+  String get newOfferNoShopBody => 'A product belongs to a shop.';
+
+  @override
+  String get newOfferNoShopCta => 'Create my shop';
+
+  @override
+  String get newOfferStorageFull =>
+      'Storage is full. Use lighter photos or delete old posts.';
+
+  @override
+  String get offerFavorite => 'Add to favourites';
+
+  @override
+  String get offerNotFound => 'Offer not found';
+
+  @override
+  String get offerSizeLabel => 'Size';
+
+  @override
+  String get offerMessage => 'Message';
+
+  @override
+  String offerBuy(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String offerReserve(String price) {
+    return 'Book · $price';
+  }
+
+  @override
+  String offerOrder(String price) {
+    return 'Order · $price';
+  }
+
+  @override
+  String get offerPickupTitle => 'Pick-up in store';
+
+  @override
+  String get offerPickupBody =>
+      'You inspect the item in store before confirming. PlayShop does not handle any delivery.';
 }

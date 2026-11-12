@@ -67,15 +67,19 @@ class ProfilePostTile extends StatelessWidget {
                     if (item.imageBytes == null && item.text.isNotEmpty)
                       Positioned.fill(
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(10, 12, 24, 28),
-                          child: Text(
-                            item.text,
-                            maxLines: 5,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              height: 1.3,
-                              color: Colors.white,
+                          padding: const EdgeInsets.fromLTRB(10, 20, 10, 28),
+                          child: Center(
+                            child: Text(
+                              item.text,
+                              textAlign: TextAlign.center,
+                              maxLines: 4,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 14.5,
+                                height: 1.3,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
