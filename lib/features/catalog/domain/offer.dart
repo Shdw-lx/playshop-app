@@ -37,6 +37,22 @@ class Offer {
   final OfferStatus status;
   final List<Uint8List> photos;
   final DateTime createdAt;
+
+  Offer copyWith({OfferStatus? status}) => Offer(
+    id: id,
+    shopId: shopId,
+    shopName: shopName,
+    shopCity: shopCity,
+    kind: kind,
+    name: name,
+    priceFcfa: priceFcfa,
+    createdAt: createdAt,
+    category: category,
+    sizes: sizes,
+    trackStock: trackStock,
+    status: status ?? this.status,
+    photos: photos,
+  );
 }
 
 /// Recherche de l'écran Découvrir.
@@ -82,4 +98,8 @@ abstract class OfferRepository {
   Future<List<Offer>> search(OfferQuery query);
   Future<Offer?> byId(String id);
   Future<Offer> create(OfferDraft draft);
+
+  /// Toutes les offres de l'utilisateur, archivées comprises.
+  Future<List<Offer>> mine();
+  Future<Offer> setStatus(String id, OfferStatus status);
 }

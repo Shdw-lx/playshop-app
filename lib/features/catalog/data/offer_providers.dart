@@ -32,3 +32,8 @@ final offersProvider = FutureProvider.autoDispose
 final offerProvider = FutureProvider.autoDispose.family<Offer?, String>(
   (ref, id) => ref.watch(offerRepositoryProvider).byId(id),
 );
+
+/// Toutes mes offres (archivées comprises), pour l'écran Catalogue.
+final myOffersProvider = FutureProvider.autoDispose<List<Offer>>(
+  (ref) => ref.watch(offerRepositoryProvider).mine(),
+);

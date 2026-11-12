@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_buy_button.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Boutons du bas : « Message » et « Acheter · prix », dans le prolongement
@@ -71,12 +71,9 @@ class OfferBottomBar extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     flex: 3,
-                    child: PsGradientButton(
-                      label: buyLabel,
-                      onPressed: onBuy,
-                      expanded: true,
-                      gradient: PsBrand.vivid,
-                      pill: true,
+                    child: Expanded(
+                      flex: 3,
+                      child: OfferBuyButton(label: buyLabel, onPressed: onBuy),
                     ),
                   ),
                 ],

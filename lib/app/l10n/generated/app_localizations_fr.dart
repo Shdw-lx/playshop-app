@@ -827,4 +827,41 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get offerPickupBody =>
       'Tu inspectes l\'article sur place avant de confirmer. PlayShop ne gère aucune livraison.';
+
+  @override
+  String get offerQuantityLabel => 'Quantité';
+
+  @override
+  String get offerQuantityLess => 'Diminuer la quantité';
+
+  @override
+  String get offerQuantityMore => 'Augmenter la quantité';
+
+  @override
+  String get catalogTitle => 'Catalogue';
+
+  @override
+  String get catalogAdd => '+ Ajouter';
+
+  @override
+  String get catalogOpenOffer => 'Voir la fiche';
+
+  @override
+  String get catalogEmptyProducts => 'Aucun produit pour l\'instant';
+
+  @override
+  String get catalogEmptyServices => 'Aucun service pour l\'instant';
+
+  @override
+  String get catalogEmptyBody =>
+      'Ce que tu ajoutes ici apparaît dans Découvrir.';
+
+  @override
+  String get offerStatusAvailable => 'Disponible';
+
+  @override
+  String get offerStatusOutOfStock => 'Rupture';
+
+  @override
+  String get offerStatusArchived => 'Archivé';
 }

@@ -24,6 +24,7 @@ abstract final class AppRoutes {
   static String shopPath(String id) => '/shops/$id';
   static const statuses = '/profile/statuses';
   static const newOffer = '/offers/new';
+  static const myOffers = '/offers/mine';
   static const offer = '/offers/:id';
   static String offerPath(String id) => '/offers/$id';
 

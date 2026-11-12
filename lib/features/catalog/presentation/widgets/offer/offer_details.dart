@@ -11,6 +11,7 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_s
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/shared/utils/format_price.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_quantity_picker.dart';
 
 /// Carte du bas de la fiche : nom, prix, boutique, taille, retrait.
 class OfferDetails extends ConsumerWidget {
@@ -19,6 +20,8 @@ class OfferDetails extends ConsumerWidget {
     required this.offer,
     required this.size,
     required this.onSize,
+    required this.quantity,
+    required this.onQuantity,
     this.minHeight = 0,
   });
 
@@ -26,6 +29,9 @@ class OfferDetails extends ConsumerWidget {
   final String? size;
   final ValueChanged<String> onSize;
   final double minHeight;
+
+  final int quantity;
+  final ValueChanged<int> onQuantity;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -98,6 +104,10 @@ class OfferDetails extends ConsumerWidget {
               selected: size,
               onChanged: onSize,
             ),
+          ],
+          if (offer.kind != OfferKind.service) ...[
+            const SizedBox(height: 14),
+            OfferQuantityPicker(quantity: quantity, onChanged: onQuantity),
           ],
           if (offer.kind == OfferKind.product) ...[
             const SizedBox(height: 18),

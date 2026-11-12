@@ -25,6 +25,7 @@ class OfferScreen extends ConsumerStatefulWidget {
 
 class _OfferScreenState extends ConsumerState<OfferScreen> {
   String? _size;
+  int _quantity = 1;
 
   void _close() {
     if (context.canPop()) {
@@ -87,7 +88,9 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
   Widget _detail(Offer offer) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final price = formatFcfa(offer.priceFcfa, locale: locale);
+    // Les services n'ont pas de quantité. Le bouton affiche le total.
+    final qty = offer.kind == OfferKind.service ? 1 : _quantity;
+    final price = formatFcfa(offer.priceFcfa * qty, locale: locale);
     final galleryHeight = (MediaQuery.sizeOf(context).height * .48).clamp(
       300.0,
       420.0,
@@ -130,6 +133,8 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                                     ? null
                                     : offer.sizes.first),
                             onSize: (s) => setState(() => _size = s),
+                            quantity: _quantity,
+                            onQuantity: (q) => setState(() => _quantity = q),
                           ),
                         ),
                       ],

@@ -14,6 +14,7 @@ import 'package:playshop_app/features/auth/presentation/screens/sign_in_screen.d
 import 'package:playshop_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:playshop_app/features/bookings/presentation/screens/bookings_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:playshop_app/features/catalog/presentation/screens/my_offers_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
 import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
@@ -148,6 +149,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.offer,
         builder: (_, state) => OfferScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.myOffers,
+        builder: (_, _) => const MyOffersScreen(),
       ),
     ],
   );

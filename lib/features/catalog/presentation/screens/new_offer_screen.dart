@@ -104,9 +104,14 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
             ),
           );
       ref.invalidate(offersProvider);
+      ref.invalidate(myOffersProvider);
       if (!mounted) return;
       _snack(l10n.newOfferSaved);
-      context.go(AppRoutes.shops);
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(AppRoutes.shops);
+      }
     } on StateError {
       if (!mounted) return;
       setState(() => _busy = false);

@@ -97,7 +97,9 @@ class StatusesPage extends ConsumerWidget {
                                       ? l10n.statusCreate
                                       : l10n.statusSoon,
                                   onTap: role == ProfileRole.owner
-                                      ? () => openMyShops(context)
+                                      ? () => roles.contains(role)
+                                            ? context.push(AppRoutes.myOffers)
+                                            : openMyShops(context)
                                       : () => _soon(context),
                                 ),
                                 const SizedBox(height: 12),

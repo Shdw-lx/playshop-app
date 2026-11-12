@@ -62,4 +62,19 @@ class LocalOfferRepository implements OfferRepository {
     o.shopName,
     o.shopCity,
   ].whereType<String>().any((v) => v.toLowerCase().contains(text));
+
+  @override
+  Future<List<Offer>> mine() => _store.read();
+
+  @override
+  Future<Offer> setStatus(String id, OfferStatus status) async {
+    final all = await _store.read();
+    late Offer updated;
+    final next = [
+      for (final o in all)
+        if (o.id == id) updated = o.copyWith(status: status) else o,
+    ];
+    if (!await _store.write(next)) throw StateError('Stockage plein.');
+    return updated;
+  }
 }

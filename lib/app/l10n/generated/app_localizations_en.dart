@@ -819,4 +819,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offerPickupBody =>
       'You inspect the item in store before confirming. PlayShop does not handle any delivery.';
+
+  @override
+  String get offerQuantityLabel => 'Quantity';
+
+  @override
+  String get offerQuantityLess => 'Decrease quantity';
+
+  @override
+  String get offerQuantityMore => 'Increase quantity';
+
+  @override
+  String get catalogTitle => 'Catalogue';
+
+  @override
+  String get catalogAdd => '+ Add';
+
+  @override
+  String get catalogOpenOffer => 'View page';
+
+  @override
+  String get catalogEmptyProducts => 'No products yet';
+
+  @override
+  String get catalogEmptyServices => 'No services yet';
+
+  @override
+  String get catalogEmptyBody => 'What you add here shows up in Discover.';
+
+  @override
+  String get offerStatusAvailable => 'Available';
+
+  @override
+  String get offerStatusOutOfStock => 'Out of stock';
+
+  @override
+  String get offerStatusArchived => 'Archived';
 }

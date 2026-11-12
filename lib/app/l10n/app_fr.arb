@@ -267,6 +267,18 @@
   "offerOrder": "Commander · {price}",
   "@offerOrder": { "placeholders": { "price": { "type": "String" } } },
   "offerPickupTitle": "Retrait en boutique",
-  "offerPickupBody": "Tu inspectes l'article sur place avant de confirmer. PlayShop ne gère aucune livraison."
+  "offerPickupBody": "Tu inspectes l'article sur place avant de confirmer. PlayShop ne gère aucune livraison.",
+  "offerQuantityLabel": "Quantité",
+  "offerQuantityLess": "Diminuer la quantité",
+  "offerQuantityMore": "Augmenter la quantité",
+  "catalogTitle": "Catalogue",
+  "catalogAdd": "+ Ajouter",
+  "catalogOpenOffer": "Voir la fiche",
+  "catalogEmptyProducts": "Aucun produit pour l'instant",
+  "catalogEmptyServices": "Aucun service pour l'instant",
+  "catalogEmptyBody": "Ce que tu ajoutes ici apparaît dans Découvrir.",
+  "offerStatusAvailable": "Disponible",
+  "offerStatusOutOfStock": "Rupture",
+  "offerStatusArchived": "Archivé"
 }
 

@@ -1633,6 +1633,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tu inspectes l\'article sur place avant de confirmer. PlayShop ne gère aucune livraison.'**
   String get offerPickupBody;
+
+  /// No description provided for @offerQuantityLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get offerQuantityLabel;
+
+  /// No description provided for @offerQuantityLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diminuer la quantité'**
+  String get offerQuantityLess;
+
+  /// No description provided for @offerQuantityMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Augmenter la quantité'**
+  String get offerQuantityMore;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter'**
+  String get catalogAdd;
+
+  /// No description provided for @catalogOpenOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la fiche'**
+  String get catalogOpenOffer;
+
+  /// No description provided for @catalogEmptyProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit pour l\'instant'**
+  String get catalogEmptyProducts;
+
+  /// No description provided for @catalogEmptyServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun service pour l\'instant'**
+  String get catalogEmptyServices;
+
+  /// No description provided for @catalogEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que tu ajoutes ici apparaît dans Découvrir.'**
+  String get catalogEmptyBody;
+
+  /// No description provided for @offerStatusAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get offerStatusAvailable;
+
+  /// No description provided for @offerStatusOutOfStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rupture'**
+  String get offerStatusOutOfStock;
+
+  /// No description provided for @offerStatusArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivé'**
+  String get offerStatusArchived;
 }
 
 class _AppLocalizationsDelegate
