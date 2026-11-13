@@ -22,6 +22,11 @@ abstract final class AppRoutes {
   static const createShop = '/shops/new';
   static const shop = '/shops/:id';
   static String shopPath(String id) => '/shops/$id';
+  static const statuses = '/profile/statuses';
+  static const newOffer = '/offers/new';
+  static const myOffers = '/offers/mine';
+  static const offer = '/offers/:id';
+  static String offerPath(String id) => '/offers/$id';
 
   /// Consultation publique sans connexion (cahier §1) : tout ce qui n'est pas
   /// listé ici reste public. Ces routes exigent un compte (actions sociales ou
@@ -35,5 +40,6 @@ abstract final class AppRoutes {
     notifications,
     messaging,
     create,
+    newOffer,
   ];
 }

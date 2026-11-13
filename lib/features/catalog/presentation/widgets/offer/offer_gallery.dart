@@ -1,0 +1,79 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
+
+/// Photos du produit : on glisse, ou on touche un point (utile sur ordinateur).
+class OfferGallery extends StatefulWidget {
+  const OfferGallery({super.key, required this.photos});
+
+  final List<Uint8List> photos;
+
+  @override
+  State<OfferGallery> createState() => _OfferGalleryState();
+}
+
+class _OfferGalleryState extends State<OfferGallery> {
+  final _controller = PageController();
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final photos = widget.photos;
+    if (photos.isEmpty) {
+      return PsMediaFrame(gradient: PsBrand.fallbackMedia, radius: 0);
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        PageView.builder(
+          controller: _controller,
+          itemCount: photos.length,
+          onPageChanged: (i) => setState(() => _page = i),
+          itemBuilder: (_, i) =>
+              Image.memory(photos[i], fit: BoxFit.cover, gaplessPlayback: true),
+        ),
+        // Voile en haut pour garder les boutons lisibles.
+        if (photos.length > 1)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 44,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < photos.length; i++)
+                  InkResponse(
+                    onTap: () => _controller.animateToPage(
+                      i,
+                      duration: PsDurations.screen,
+                      curve: Curves.easeOut,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: AnimatedContainer(
+                        duration: PsDurations.panel,
+                        width: i == _page ? 18 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          color: i == _page ? Colors.white : Colors.white54,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

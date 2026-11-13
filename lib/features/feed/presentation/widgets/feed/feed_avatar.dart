@@ -31,9 +31,15 @@ class FeedAvatar extends StatelessWidget {
       width: size,
       height: size,
       padding: const EdgeInsets.all(2),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: PsBrand.vivid,
+        boxShadow: [
+          BoxShadow(
+            color: PsBrand.violet.withValues(alpha: .45),
+            blurRadius: 10,
+          ),
+        ],
       ),
       child: ClipOval(
         child: PsMediaFrame(

@@ -7,6 +7,7 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
+import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
 
 /// « Quoi de neuf ? » + trois raccourcis (maquette 08).
 class FeedComposer extends ConsumerWidget {
@@ -18,13 +19,8 @@ class FeedComposer extends ConsumerWidget {
     final profile = ref.watch(myProfileProvider).value;
     void create() => context.push(AppRoutes.create);
 
-    return Container(
+    return PsGlowCard(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: PsBrand.fieldFill,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: PsBrand.fieldBorder),
-      ),
       child: Column(
         children: [
           Row(
@@ -48,14 +44,13 @@ class FeedComposer extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: PsBrand.fieldBorder),
                       ),
                       child: ExcludeSemantics(
                         child: Text(
                           l10n.feedComposerHint,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14.5,
-                            color: PsBrand.fieldHint,
+                            color: PsBrand.fieldFill.withValues(alpha: .6),
                           ),
                         ),
                       ),
@@ -83,7 +78,7 @@ class FeedComposer extends ConsumerWidget {
               _Shortcut(
                 icon: PsIconName.marketBag,
                 label: l10n.feedComposerProduct,
-                onTap: create,
+                onTap: () => context.push(AppRoutes.newOffer),
               ),
             ],
           ),

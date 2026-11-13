@@ -41,7 +41,7 @@ class FeedPostsSliver extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 14),
               sliver: SliverList.separated(
                 itemCount: posts.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 14),
+                separatorBuilder: (_, _) => const SizedBox(height: 16),
                 itemBuilder: (_, i) =>
                     PostCard(key: ValueKey(posts[i].id), post: posts[i]),
               ),
