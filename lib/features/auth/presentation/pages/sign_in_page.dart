@@ -13,6 +13,7 @@ import 'package:playshop_app/shared/utils/validators.dart';
 import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 import 'package:playshop_app/shared/widgets/ps_waving_hand.dart';
+import 'package:playshop_app/app/router/auth_navigation.dart';
 
 /// Connexion (maquette 05). Sans Facebook ni Apple : seul Google est proposé.
 class SignInPage extends ConsumerStatefulWidget {
@@ -45,6 +46,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
       _loading = true;
       _error = null;
     });
+    final target = afterAuthTarget(context);
     try {
       final tokens = await ref
           .read(authRepositoryProvider)
@@ -60,8 +62,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
             refreshToken: tokens.refreshToken,
           );
       TextInput.finishAutofillContext();
-      // La redirection du routeur (connecté => accueil ou page demandée)
-      // se déclenche toute seule.
+      if (mounted) context.go(target);
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() => _error = _messageFor(e.code, l10n));

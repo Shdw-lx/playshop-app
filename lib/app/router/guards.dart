@@ -12,9 +12,13 @@ String? authRedirect({required SessionStatus session, required Uri location}) {
   }
   if ((path == AppRoutes.signIn || path == AppRoutes.signUp) &&
       session == SessionStatus.signedIn) {
-    // Retour vers la page demandée ; on n'accepte que des chemins internes.
-    final from = location.queryParameters['from'];
-    return (from != null && from.startsWith('/')) ? from : AppRoutes.feed;
+    return safeFromPath(location.queryParameters['from']);
   }
   return null;
 }
+
+/// N'accepte que des chemins internes ; sinon l'accueil.
+String safeFromPath(String? from) =>
+    (from != null && from.startsWith('/') && !from.startsWith('//'))
+    ? from
+    : AppRoutes.feed;

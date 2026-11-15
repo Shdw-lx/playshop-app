@@ -74,10 +74,15 @@ class _PsMediaFrameState extends State<PsMediaFrame>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_initialized) return;
+    final reduce = A11y.reduceMotion(context);
+    if (_initialized && reduce == _reduceMotion) return;
     _initialized = true;
-    _reduceMotion = A11y.reduceMotion(context);
-    if (!_reduceMotion) _ambient.repeat();
+    _reduceMotion = reduce;
+    if (reduce || _imageReady) {
+      _ambient.stop();
+    } else {
+      _ambient.repeat();
+    }
   }
 
   @override
