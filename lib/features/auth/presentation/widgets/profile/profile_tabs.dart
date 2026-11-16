@@ -14,10 +14,12 @@ class ProfileTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
+    spacing: 24,
     children: [
       for (var i = 0; i < labels.length; i++)
-        Padding(
-          padding: const EdgeInsets.only(right: 24),
+        // Flexible : sur un écran très étroit, l'onglet rétrécit et son
+        // texte est tronqué au lieu de faire déborder la ligne.
+        Flexible(
           child: Semantics(
             button: true,
             selected: selected == i,
@@ -42,7 +44,11 @@ class ProfileTabs extends StatelessWidget {
                               ? Colors.white
                               : PsBrand.fieldHint,
                         ),
-                        child: Text(labels[i]),
+                        child: Text(
+                          labels[i],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       AnimatedOpacity(

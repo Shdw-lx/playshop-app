@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/core/a11y/a11y.dart';
 
 /// Fond sombre avec de petites poches de lumière qui dérivent lentement.
 class PsGlowBackground extends StatefulWidget {
@@ -22,8 +23,12 @@ class _PsGlowBackgroundState extends State<PsGlowBackground>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.stop();
+    if (A11y.reduceMotion(context)) {
+      // Version statique : les lueurs restent bien réparties, au milieu
+      // de leur trajet, plutôt que collées aux coins.
+      _c
+        ..stop()
+        ..value = 0.5;
     } else if (!_c.isAnimating) {
       _c.repeat(reverse: true);
     }
