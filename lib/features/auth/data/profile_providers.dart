@@ -37,11 +37,11 @@ class ProfileLocalStore {
     'memberSince': DateTime.now().toIso8601String(),
   });
 
-  /// Connexion : si rien n'est connu sur cet appareil, profil vide.
-  Future<void> ensureOnSignIn() async {
+  /// Connexion : si rien n'est connu sur cet appareil, profil minimal.
+  Future<void> ensureOnSignIn([String displayName = '']) async {
     if (read() != null) return;
     await write({
-      'displayName': '',
+      'displayName': displayName,
       'memberSince': DateTime.now().toIso8601String(),
     });
   }

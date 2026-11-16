@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PlayShop (web)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "web-server",
+      "args": [
+        "--web-port=9667",
+        "--web-hostname=localhost",
+        "--dart-define-from-file=env/dev.json"
+      ]
+    }
+  ]
+}
