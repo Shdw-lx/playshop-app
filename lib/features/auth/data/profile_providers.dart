@@ -1,137 +1,133 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:playshop_app/core/config/app_config.dart';
+import 'package:playshop_app/core/network/api_endpoints.dart';
+import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/core/network/error_mapper.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
-import 'package:playshop_app/core/storage/display_cache.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 
-/// Données de profil saisies par l'utilisateur, gardées sur l'appareil
-/// EN ATTENDANT l'API (contenu public du profil seulement : jamais de jeton,
-/// de pièce d'identité ni de donnée financière).
-class ProfileLocalStore {
-  ProfileLocalStore(this._cache);
-  final DisplayCache _cache;
-
-  static const _key = 'profile.me';
-
-  Map<String, dynamic>? read() {
-    final raw = _cache.read(_key);
-    if (raw == null) return null;
-    try {
-      return jsonDecode(raw) as Map<String, dynamic>;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  Future<void> write(Map<String, dynamic> value) =>
-      _cache.write(_key, jsonEncode(value));
-
-  Future<void> clear() => _cache.remove(_key);
-
-  /// Inscription : on retient le nom saisi.
-  Future<void> saveOnSignUp(String fullName) => write({
-    'displayName': fullName,
-    'memberSince': DateTime.now().toIso8601String(),
-  });
-
-  /// Connexion : si rien n'est connu sur cet appareil, profil vide.
-  Future<void> ensureOnSignIn() async {
-    if (read() != null) return;
-    await write({
-      'displayName': '',
-      'memberSince': DateTime.now().toIso8601String(),
-    });
-  }
-}
-
-final profileLocalStoreProvider = Provider<ProfileLocalStore>(
-  (ref) => ProfileLocalStore(ref.watch(displayCacheProvider)),
-);
-
-String? _nonEmpty(Object? v) {
-  if (v is! String) return null;
-  final t = v.trim();
-  return t.isEmpty ? null : t;
-}
-
-Uint8List? _decodeImage(Object? v) {
-  if (v is! String || v.isEmpty) return null;
-  try {
-    return base64Decode(v);
-  } catch (_) {
-    return null;
-  }
-}
-
-/// Implémentation locale (sans serveur) : AUCUNE donnée inventée. Les
-/// publications et compteurs viendront de l'API ; pour un compte neuf ils
-/// sont réellement vides.
-class LocalProfileRepository implements ProfileRepository {
-  LocalProfileRepository(this._store);
-  final ProfileLocalStore _store;
+class RemoteProfileRepository implements ProfileRepository {
+  RemoteProfileRepository(this._dio);
+  final Dio _dio;
 
   @override
-  Future<UserProfile> me() async {
-    final m = _store.read() ?? const <String, dynamic>{};
-    return UserProfile(
-      id: 'local',
-      displayName: _nonEmpty(m['displayName']) ?? '',
-      handle: _nonEmpty(m['handle']),
-      country: _nonEmpty(m['country']),
-      bio: _nonEmpty(m['bio']),
-      postCount: 0,
-      followerCount: 0,
-      followingCount: 0,
-      roles: const {ProfileRole.client},
-      memberSince:
-          DateTime.tryParse((m['memberSince'] as String?) ?? '') ??
-          DateTime.now(),
-      avatarBytes: _decodeImage(m['avatar']),
-      bannerBytes: _decodeImage(m['banner']),
-    );
-  }
+  Future<UserProfile> me() => _guard(() async {
+    final res = await _dio.get<Map<String, dynamic>>(ApiEndpoints.me);
+    return _fromJson(res.data!);
+  });
 
+  // No posts module on the backend yet: genuinely empty, nothing invented.
   @override
   Future<List<ProfilePost>> myPosts() async => const [];
 
   @override
-  Future<UserProfile> updateMe(ProfileUpdate u) async {
-    final m = Map<String, dynamic>.from(_store.read() ?? const {});
-    void put(String key, String value) {
-      final t = value.trim();
-      if (t.isEmpty) {
-        m.remove(key);
-      } else {
-        m[key] = t;
+  Future<UserProfile> updateMe(ProfileUpdate u) => _guard(() async {
+    var res = await _dio.put<Map<String, dynamic>>(
+      ApiEndpoints.me,
+      data: {
+        'publicName': u.displayName.trim(),
+        'username': u.handle.trim(), // @NotBlank server-side
+        'bio': u.bio.trim(),
+        'country': u.country.trim(),
+      },
+    );
+    if (u.avatarBytes != null) {
+      res = await _upload(ApiEndpoints.meAvatar, u.avatarBytes!, 'avatar');
+    }
+    if (u.bannerBytes != null) {
+      res = await _upload(ApiEndpoints.meCover, u.bannerBytes!, 'cover');
+    }
+    return _fromJson(res.data!);
+  });
+
+  Future<Response<Map<String, dynamic>>> _upload(
+      String path,
+      Uint8List bytes,
+      String name,
+      ) {
+    final (ext, mime) = _sniff(bytes);
+    final form = FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: '$name.$ext',
+        contentType: DioMediaType.parse(mime), // Dio >= 5.8
+      ),
+    });
+    return _dio.post<Map<String, dynamic>>(path, data: form);
+  }
+
+  (String, String) _sniff(Uint8List b) {
+    if (b.length > 3 && b[0] == 0x89 && b[1] == 0x50) return ('png', 'image/png');
+    if (b.length > 11 && b[0] == 0x52 && b[1] == 0x49 && b[8] == 0x57 && b[9] == 0x45) {
+      return ('webp', 'image/webp');
+    }
+    return ('jpg', 'image/jpeg');
+  }
+
+  Future<T> _guard<T>(Future<T> Function() run) async {
+    try {
+      return await run();
+    } on DioException catch (e) {
+      throw mapDioException(e);
+    }
+  }
+
+  UserProfile _fromJson(Map<String, dynamic> j) {
+    final stats = (j['stats'] as Map?)?.cast<String, dynamic>() ?? const {};
+    return UserProfile(
+      id: j['id'] as String,
+      displayName: _nonEmpty(j['publicName']) ?? '',
+      handle: _nonEmpty(j['username']),
+      country: _nonEmpty(j['country']),
+      bio: _nonEmpty(j['bio']),
+      postCount: (stats['posts'] as num?)?.toInt() ?? 0,
+      followerCount: (stats['followers'] as num?)?.toInt() ?? 0,
+      followingCount: (stats['following'] as num?)?.toInt() ?? 0,
+      roles: _roles(j['roles']),
+      // TODO: remove the fallback once the backend sends memberSince.
+      memberSince:
+      DateTime.tryParse((j['memberSince'] as String?) ?? '') ?? DateTime.now(),
+      avatarUrl: _abs(j['avatarUrl']),
+      bannerUrl: _abs(j['coverUrl']),
+    );
+  }
+
+  String? _abs(Object? v) {
+    final s = _nonEmpty(v);
+    if (s == null) return null;
+    if (s.startsWith('http')) return s;
+    return Uri.parse(_dio.options.baseUrl).resolve(s).toString();
+  }
+
+  Set<ProfileRole> _roles(Object? raw) {
+    final out = <ProfileRole>{ProfileRole.client}; // every account is a Client
+    if (raw is List) {
+      for (final r in raw) {
+        switch (r.toString().toLowerCase()) {
+          case 'creator': out.add(ProfileRole.creator);
+          case 'influencer': out.add(ProfileRole.influencer);
+          case 'ambassador': out.add(ProfileRole.ambassador);
+          case 'owner' || 'shop_owner': out.add(ProfileRole.owner);
+        }
       }
     }
+    return out;
+  }
 
-    put('displayName', u.displayName);
-    put('handle', u.handle);
-    put('bio', u.bio);
-    put('country', u.country);
-    if (u.avatarBytes != null) m['avatar'] = base64Encode(u.avatarBytes!);
-    if (u.bannerBytes != null) m['banner'] = base64Encode(u.bannerBytes!);
-    m.putIfAbsent('memberSince', () => DateTime.now().toIso8601String());
-    await _store.write(m);
-    return me();
+  String? _nonEmpty(Object? v) {
+    if (v is! String) return null;
+    final t = v.trim();
+    return t.isEmpty ? null : t;
   }
 }
 
-final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
-  // L'implémentation locale ne doit JAMAIS partir en production.
-  if (ref.read(appConfigProvider).isProd) {
-    throw UnimplementedError(
-      'ProfileRepository réel à brancher avant la prod.',
-    );
-  }
-  return LocalProfileRepository(ref.watch(profileLocalStoreProvider));
-});
+final profileRepositoryProvider = Provider<ProfileRepository>(
+      (ref) => RemoteProfileRepository(ref.watch(dioProvider)),
+);
 
-// Dépendent de la session : déconnexion => les données sont jetées.
+// Depend on the session: sign-out => data dropped, sign-in => loads /profiles/me.
 final myProfileProvider = FutureProvider.autoDispose<UserProfile>((ref) {
   ref.watch(sessionControllerProvider);
   return ref.watch(profileRepositoryProvider).me();

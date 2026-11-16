@@ -27,7 +27,7 @@ abstract interface class AuthRepository {
   Future<AuthTokens> signUp({
     required String fullName,
     required String email,
-    required String password,
+    required String password, required bool acceptTerms,
   });
 
   /// Doit répondre pareil que le compte existe ou non (pas d'énumération).

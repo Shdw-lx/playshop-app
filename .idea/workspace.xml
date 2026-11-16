@@ -5,19 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a94fc64-2c15-4a15-af06-fe79b5348d96" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/env/dev.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/env/prod.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/env/staging.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/config/env_config.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/constants/app_constants.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/network/api_endpoints.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web_dev_config.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/env/dev.example.json" beforeDir="false" afterPath="$PROJECT_DIR$/env/dev.example.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/core/config/app_config.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/config/app_config.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/core/network/auth_interceptor.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/network/auth_interceptor.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/core/network/dio_client.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/network/dio_client.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/playshop_app.iml" beforeDir="false" afterPath="$PROJECT_DIR$/playshop_app.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/core/network/api_endpoints.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/network/api_endpoints.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/auth_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/data/auth_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/profile_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/data/profile_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/domain/auth_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/domain/auth_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/profile_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/pages/profile_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_up_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_up_page.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,24 +63,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "web__config",
-    "io.flutter.project.isFirstOpen": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/shdw_mnrch/Desktop/playshop_app",
-    "show.migrate.to.gradle.popup": "false"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;api__connexion&quot;,
+    &quot;io.flutter.project.isFirstOpen&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/shdw_mnrch/Desktop/playshop_app&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="9a94fc64-2c15-4a15-af06-fe79b5348d96" name="Changes" comment="" />

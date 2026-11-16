@@ -1,4 +1,3 @@
-/// Paths are relative to EnvConfig.apiBaseUrl (which already ends with /v1).
 class ApiEndpoints {
   const ApiEndpoints._();
 
@@ -8,10 +7,15 @@ class ApiEndpoints {
   static const refresh = '/auth/refresh';
   static const google = '/auth/google';
   static const logout = '/auth/logout';
-  static const forgotPassword = '/auth/forgot-password';
+  static const logoutAll = '/auth/logout-all';
+  static const forgotPassword = '/auth/forgot-password'; // not on the backend yet
 
   // Profile
-  static const me = '/users/me';
+  static const me = '/profiles/me';
+  static const meAvatar = '/profiles/me/avatar';
+  static const meCover = '/profiles/me/cover';
+  static const usernameAvailable = '/profiles/username-available';
+  static String publicProfile(String username) => '/profiles/$username';
 
   // Shops (examples, align with the OpenAPI contract when it exists)
   static const shops = '/shops';

@@ -33,7 +33,7 @@ class AppConfig {
     flavor: Flavor.dev,
     apiBaseUrl: String.fromEnvironment(
       'API_BASE_URL',
-      defaultValue: 'http://localhost:8080/v1/',
+      defaultValue: 'http://localhost:6997/v1/',
     ),
     enableNetworkLogs: true,
   );

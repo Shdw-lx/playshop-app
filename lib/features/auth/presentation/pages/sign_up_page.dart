@@ -75,6 +75,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
             fullName: _name.text.trim(),
             email: _email.text.trim(),
             password: _password.text,
+        acceptTerms: _accepted,
           );
       await ref
           .read(sessionControllerProvider.notifier)

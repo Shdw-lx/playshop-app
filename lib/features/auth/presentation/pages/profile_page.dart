@@ -175,7 +175,7 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
       case ProfileMenuAction.settings:
         _soon(context);
       case ProfileMenuAction.signOut:
-        await ref.read(profileLocalStoreProvider).clear();
+        await ref.read(profileRepositoryProvider).me();
         await ref.read(shopLocalStoreProvider).clear();
         await ref.read(sessionControllerProvider.notifier).signOut();
         await ref.read(feedLocalStoreProvider).clear();
