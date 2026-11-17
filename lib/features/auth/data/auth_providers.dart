@@ -55,12 +55,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 }
 
-/// --dart-define=USE_FAKE_API=true : travailler sans le backend.
-const _useFakeApi = bool.fromEnvironment('USE_FAKE_API');
-
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final profile = ref.watch(profileLocalStoreProvider);
-  if (_useFakeApi) {
+  if (kUseFakeApi) {
     // Le faux serveur ne doit JAMAIS partir en production.
     if (ref.read(appConfigProvider).isProd) {
       throw UnimplementedError('USE_FAKE_API interdit en production.');

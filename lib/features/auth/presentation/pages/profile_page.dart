@@ -6,18 +6,17 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
+import 'package:playshop_app/features/auth/data/sign_out_provider.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_details.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_posts.dart';
-import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
-import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Onglet « Profil » : visiteur => invitation à se connecter ;
 /// connecté => son profil (bannière, avatar, compteurs, publications).
@@ -38,11 +37,7 @@ class ProfilePage extends ConsumerWidget {
 }
 
 void _soon(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..clearSnackBars()
-    ..showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-    );
+  PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
 }
 
 void _goBack(BuildContext context) {
@@ -175,13 +170,7 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
       case ProfileMenuAction.settings:
         _soon(context);
       case ProfileMenuAction.signOut:
-        await ref.read(profileLocalStoreProvider).clear();
-        await ref.read(shopLocalStoreProvider).clear();
-        await ref.read(sessionControllerProvider.notifier).signOut();
-        await ref.read(feedLocalStoreProvider).clear();
-        ref.invalidate(feedControllerProvider);
-        await ref.read(offerLocalStoreProvider).clear();
-        ref.invalidate(offersProvider);
+        await ref.read(signOutProvider)();
     }
   }
 
@@ -213,7 +202,6 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
             profile: profile,
             onBack: () => _goBack(context),
             onShare: () => _soon(context),
-            onEditPhoto: () => _soon(context),
             onEditProfile: _edit,
             onMenu: _onMenu,
           ),

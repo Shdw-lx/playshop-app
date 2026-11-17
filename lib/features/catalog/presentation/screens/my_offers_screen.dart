@@ -12,6 +12,7 @@ import 'package:playshop_app/features/catalog/presentation/widgets/catalog/offer
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Maquette 58 : gestion du catalogue (Produits / Services).
 class MyOffersScreen extends ConsumerStatefulWidget {
@@ -42,9 +43,7 @@ class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
       ref.invalidate(offersProvider);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.newOfferError)));
+      PsToast.error(context, l10n.newOfferError);
     }
   }
 

@@ -14,7 +14,9 @@ import 'package:playshop_app/features/feed/presentation/widgets/create/post_tool
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Création d'une publication : texte et/ou photo.
 class CreatePostScreen extends ConsumerStatefulWidget {
@@ -44,12 +46,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     super.dispose();
   }
 
-  void _snack(String message) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
   void _close() {
     if (context.canPop()) {
       context.pop();
@@ -64,7 +60,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       final bytes = await pickPostImage();
       if (bytes != null && mounted) setState(() => _image = bytes);
     } catch (_) {
-      if (mounted) _snack(l10n.createPostPhotoError);
+      if (mounted) PsToast.error(context, l10n.createPostPhotoError);
     }
   }
 
@@ -77,12 +73,12 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           .read(feedControllerProvider.notifier)
           .publish(PostDraft(text: _text.text, imageBytes: _image));
       if (!mounted) return;
-      _snack(l10n.createPostPublished);
+      PsToast.success(context, l10n.createPostPublished);
       context.go(AppRoutes.feed);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      _snack(l10n.createPostError);
+      PsToast.error(context, l10n.createPostError);
     }
   }
 
@@ -181,7 +177,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                       const SizedBox(height: 16),
                       PostToolbar(
                         onPhoto: _pickPhoto,
-                        onSoon: () => _snack(l10n.commonComingSoon),
+                        onSoon: () => showComingSoon(context),
                       ),
                     ],
                   ),

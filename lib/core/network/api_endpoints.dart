@@ -11,7 +11,10 @@ class ApiEndpoints {
   static const forgotPassword = '/auth/forgot-password';
 
   // Profile
-  static const me = '/users/me';
+  static const profileMe = '/profiles/me';
+  static const profileAvatar = '/profiles/me/avatar';
+  static const profileCover = '/profiles/me/cover';
+  static const authMe = '/auth/me';
 
   // Shops (examples, align with the OpenAPI contract when it exists)
   static const shops = '/shops';

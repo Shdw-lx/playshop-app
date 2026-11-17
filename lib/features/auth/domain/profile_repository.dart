@@ -10,7 +10,7 @@ class UserProfile {
     required this.followerCount,
     required this.followingCount,
     required this.roles,
-    required this.memberSince,
+    this.memberSince,
     this.handle,
     this.country,
     this.bio,
@@ -31,7 +31,7 @@ class UserProfile {
   final int followerCount;
   final int followingCount;
   final Set<ProfileRole> roles;
-  final DateTime memberSince;
+  final DateTime? memberSince;
   final String? avatarUrl;
   final String? bannerUrl;
   final Uint8List? avatarBytes;
@@ -73,4 +73,14 @@ abstract interface class ProfileRepository {
   Future<UserProfile> me();
   Future<List<ProfilePost>> myPosts();
   Future<UserProfile> updateMe(ProfileUpdate update);
+}
+
+enum ProfileErrorCode { usernameTaken, network, unknown }
+
+class ProfileException implements Exception {
+  const ProfileException(this.code);
+  final ProfileErrorCode code;
+
+  @override
+  String toString() => 'ProfileException(${code.name})';
 }

@@ -64,10 +64,11 @@ class ProfileAbout extends StatelessWidget {
         children: [
           if (p.bio != null) row(l10n.profileAboutBio, p.bio!),
           if (p.country != null) row(l10n.profileAboutCountry, p.country!),
-          row(
-            l10n.profileAboutMember,
-            DateFormat.yMMMM(locale).format(p.memberSince),
-          ),
+          if (p.memberSince != null)
+            row(
+              l10n.profileAboutMember,
+              DateFormat.yMMMM(locale).format(p.memberSince!),
+            ),
           if (!hasInfo) ...[
             const SizedBox(height: 4),
             Text(

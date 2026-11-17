@@ -1705,6 +1705,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Archivé'**
   String get offerStatusArchived;
+
+  /// No description provided for @commonComingSoonBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette fonctionnalité sera disponible très bientôt.'**
+  String get commonComingSoonBody;
+
+  /// No description provided for @commonGotIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get commonGotIt;
+
+  /// No description provided for @editHandleTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet identifiant est déjà pris'**
+  String get editHandleTaken;
 }
 
 class _AppLocalizationsDelegate

@@ -3,8 +3,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/config/app_config.dart';
+import 'package:playshop_app/core/network/dio_client.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/core/storage/display_cache.dart';
+import 'package:playshop_app/features/auth/data/dio_profile_repository.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 
 /// Données de profil saisies par l'utilisateur, gardées sur l'appareil
@@ -122,13 +124,14 @@ class LocalProfileRepository implements ProfileRepository {
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
-  // L'implémentation locale ne doit JAMAIS partir en production.
-  if (ref.read(appConfigProvider).isProd) {
-    throw UnimplementedError(
-      'ProfileRepository réel à brancher avant la prod.',
-    );
+  if (kUseFakeApi) {
+    // L'implémentation locale ne doit JAMAIS partir en production.
+    if (ref.read(appConfigProvider).isProd) {
+      throw UnimplementedError('USE_FAKE_API interdit en production.');
+    }
+    return LocalProfileRepository(ref.watch(profileLocalStoreProvider));
   }
-  return LocalProfileRepository(ref.watch(profileLocalStoreProvider));
+  return DioProfileRepository(ref.watch(dioProvider));
 });
 
 // Dépendent de la session : déconnexion => les données sont jetées.

@@ -8,14 +8,13 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_fields.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_form.dart';
 import 'package:playshop_app/shared/utils/pick_image.dart';
-import 'package:playshop_app/shared/utils/validators.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
-import 'package:playshop_app/shared/widgets/ps_text_field.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-/// Modifier le profil : champs de la maquette d'origine (nom public,
-/// identifiant, biographie, pays, bannière) avec le style des nouveaux écrans.
+/// Modifier le profil : l'état et les actions ; le formulaire est dans
+/// [ProfileEditForm].
 class EditProfilePage extends ConsumerStatefulWidget {
   const EditProfilePage({super.key});
 
@@ -24,8 +23,6 @@ class EditProfilePage extends ConsumerStatefulWidget {
 }
 
 class _EditProfilePageState extends ConsumerState<EditProfilePage> {
-  static final _handleRe = RegExp(r'^[a-z0-9._]{3,30}$');
-
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _handle = TextEditingController();
@@ -100,14 +97,21 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
           );
       ref.invalidate(myProfileProvider);
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.profileSaved)));
+      PsToast.success(context, l10n.profileSaved);
       if (context.canPop()) {
         context.pop();
       } else {
         context.go(AppRoutes.profile);
       }
+    } on ProfileException catch (e) {
+      if (!mounted) return;
+      setState(
+        () => _error = switch (e.code) {
+          ProfileErrorCode.usernameTaken => l10n.editHandleTaken,
+          ProfileErrorCode.network => l10n.authErrorNetwork,
+          _ => l10n.authErrorGeneric,
+        },
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = l10n.authErrorGeneric);
@@ -150,116 +154,24 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
             ],
           ),
         ),
-        data: (profile) {
-          _init(profile);
-          return _formView(l10n, profile);
-        },
-      ),
-    );
-  }
-
-  Widget _formView(AppLocalizations l10n, UserProfile profile) {
-    return Form(
-      key: _form,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.editProfileTitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          ProfileEditBanner(
-            profile: profile,
-            displayName: _name.text,
+        data: (data) {
+          _init(data);
+          return ProfileEditForm(
+            formKey: _form,
+            profile: data,
+            name: _name,
+            handle: _handle,
+            bio: _bio,
+            country: _country,
+            saving: _saving,
+            error: _error,
             avatarBytes: _avatarBytes,
             bannerBytes: _bannerBytes,
-            onChangeBanner: () => _pick(ProfileImageKind.banner),
-            onChangeAvatar: () => _pick(ProfileImageKind.avatar),
-          ),
-          const SizedBox(height: 18),
-          ProfileLabeledField(
-            label: l10n.editNameLabel,
-            field: PsTextField(
-              controller: _name,
-              hint: l10n.fieldFullNameHint,
-              icon: Icons.person_outline_rounded,
-              keyboardType: TextInputType.name,
-              textInputAction: TextInputAction.next,
-              textCapitalization: TextCapitalization.words,
-              maxLength: 60,
-              enabled: !_saving,
-              validator: (value) => Validators.required(value)?.message(l10n),
-            ),
-          ),
-          const SizedBox(height: 10),
-          ProfileLabeledField(
-            label: l10n.editHandleLabel,
-            field: PsTextField(
-              controller: _handle,
-              hint: 'sofia.martin',
-              icon: Icons.alternate_email_rounded,
-              textInputAction: TextInputAction.next,
-              maxLength: 30,
-              enabled: !_saving,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9._]')),
-              ],
-              validator: (value) {
-                final handle = (value ?? '').trim().toLowerCase();
-                if (handle.isEmpty) return null;
-                return _handleRe.hasMatch(handle)
-                    ? null
-                    : l10n.fieldHandleInvalid;
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          ProfileLabeledField(
-            label: l10n.editBioLabel,
-            field: PsTextField(
-              controller: _bio,
-              hint: l10n.editBioLabel,
-              icon: Icons.notes_rounded,
-              maxLines: 4,
-              minLines: 3,
-              maxLength: 160,
-              textCapitalization: TextCapitalization.sentences,
-              enabled: !_saving,
-            ),
-          ),
-          const SizedBox(height: 10),
-          ProfileLabeledField(
-            label: l10n.editCountryLabel,
-            field: PsTextField(
-              controller: _country,
-              hint: l10n.editCountryLabel,
-              icon: Icons.location_on_outlined,
-              textInputAction: TextInputAction.done,
-              textCapitalization: TextCapitalization.words,
-              maxLength: 60,
-              enabled: !_saving,
-              onSubmitted: (_) => _save(),
-            ),
-          ),
-          AuthErrorBanner(message: _error),
-          const SizedBox(height: 10),
-          AuthSubmitButton(
-            label: l10n.editSave,
-            onPressed: _save,
-            loading: _saving,
-            showArrow: false,
-          ),
-        ],
+            onPickAvatar: () => _pick(ProfileImageKind.avatar),
+            onPickBanner: () => _pick(ProfileImageKind.banner),
+            onSave: _save,
+          );
+        },
       ),
     );
   }

@@ -855,4 +855,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offerStatusArchived => 'Archived';
+
+  @override
+  String get commonComingSoonBody =>
+      'This feature will be available very soon.';
+
+  @override
+  String get commonGotIt => 'Got it';
+
+  @override
+  String get editHandleTaken => 'This username is already taken';
 }
