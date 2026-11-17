@@ -279,6 +279,9 @@
   "catalogEmptyBody": "Ce que tu ajoutes ici apparaît dans Découvrir.",
   "offerStatusAvailable": "Disponible",
   "offerStatusOutOfStock": "Rupture",
-  "offerStatusArchived": "Archivé"
+  "offerStatusArchived": "Archivé",
+  "commonComingSoonBody": "Cette fonctionnalité sera disponible très bientôt.",
+  "commonGotIt": "Compris",
+  "editHandleTaken": "Cet identifiant est déjà pris"
 }
 

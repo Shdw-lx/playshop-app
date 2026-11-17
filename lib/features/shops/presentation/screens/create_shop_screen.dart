@@ -10,6 +10,7 @@ import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_header.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_steps.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Créer une boutique, en 3 étapes : type, présentation, lieu.
 class CreateShopScreen extends ConsumerStatefulWidget {
@@ -100,9 +101,7 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
           );
       ref.invalidate(myShopsProvider);
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.createShopDone)));
+      PsToast.success(context, l10n.createShopDone);
       // Le profil dessous, la vitrine dessus : le retour revient au profil.
       final router = GoRouter.of(context);
       router

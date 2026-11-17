@@ -279,5 +279,8 @@
   "catalogEmptyBody": "What you add here shows up in Discover.",
   "offerStatusAvailable": "Available",
   "offerStatusOutOfStock": "Out of stock",
-  "offerStatusArchived": "Archived"
+  "offerStatusArchived": "Archived",
+  "commonComingSoonBody": "This feature will be available very soon.",
+  "commonGotIt": "Got it",
+  "editHandleTaken": "This username is already taken"
 }

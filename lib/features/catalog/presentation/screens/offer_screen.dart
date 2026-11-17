@@ -12,6 +12,7 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_g
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_top_bar.dart';
 import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Maquette 09 : fiche d'une offre.
 class OfferScreen extends ConsumerStatefulWidget {
@@ -36,11 +37,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
   }
 
   void _soon() {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
   }
 
   @override

@@ -12,6 +12,7 @@ import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Maquette 13 : les statuts du compte et celui qu'on peut viser.
 class StatusesPage extends ConsumerWidget {
@@ -26,11 +27,7 @@ class StatusesPage extends ConsumerWidget {
   }
 
   void _soon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
   }
 
   @override

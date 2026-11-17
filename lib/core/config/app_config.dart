@@ -55,5 +55,8 @@ class AppConfig {
 }
 
 final appConfigProvider = Provider<AppConfig>(
-      (ref) => throw UnimplementedError('appConfigProvider must be overridden'),
+  (ref) => throw UnimplementedError('appConfigProvider must be overridden'),
 );
+
+/// --dart-define=USE_FAKE_API=true : travailler sans le backend.
+const kUseFakeApi = bool.fromEnvironment('USE_FAKE_API');

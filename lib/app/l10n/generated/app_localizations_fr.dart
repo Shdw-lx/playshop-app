@@ -864,4 +864,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offerStatusArchived => 'Archivé';
+
+  @override
+  String get commonComingSoonBody =>
+      'Cette fonctionnalité sera disponible très bientôt.';
+
+  @override
+  String get commonGotIt => 'Compris';
+
+  @override
+  String get editHandleTaken => 'Cet identifiant est déjà pris';
 }

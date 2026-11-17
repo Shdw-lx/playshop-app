@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 class FeedHeader extends StatelessWidget {
@@ -36,9 +37,7 @@ class FeedHeader extends StatelessWidget {
           _HeaderAction(
             icon: PsIconName.notifications,
             label: l10n.feedNotifications,
-            onTap: () => ScaffoldMessenger.of(context)
-              ..clearSnackBars()
-              ..showSnackBar(SnackBar(content: Text(l10n.commonComingSoon))),
+            onTap: () => showComingSoon(context),
           ),
         ],
       ),

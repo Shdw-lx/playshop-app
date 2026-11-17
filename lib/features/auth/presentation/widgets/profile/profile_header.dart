@@ -18,7 +18,6 @@ class ProfileHeader extends StatelessWidget {
     required this.profile,
     required this.onBack,
     required this.onShare,
-    required this.onEditPhoto,
     required this.onEditProfile,
     required this.onMenu,
   });
@@ -27,7 +26,6 @@ class ProfileHeader extends StatelessWidget {
   final UserProfile? profile;
   final VoidCallback onBack;
   final VoidCallback onShare;
-  final VoidCallback onEditPhoto;
   final VoidCallback onEditProfile;
   final ValueChanged<ProfileMenuAction> onMenu;
 
@@ -121,7 +119,7 @@ class ProfileHeader extends StatelessWidget {
               imageBytes: profile?.avatarBytes,
               size: _avatarSize,
               editLabel: l10n.profileChangePhoto,
-              onEdit: onEditPhoto,
+              onEdit: onEditProfile,
             ),
           ),
           Positioned(

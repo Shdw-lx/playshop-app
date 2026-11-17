@@ -12,6 +12,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dar
 import 'package:playshop_app/shared/utils/validators.dart';
 import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/ps_waving_hand.dart';
 import 'package:playshop_app/app/router/auth_navigation.dart';
 
@@ -82,11 +83,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
       };
 
   void _soon() {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
   }
 
   @override

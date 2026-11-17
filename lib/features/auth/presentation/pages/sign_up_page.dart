@@ -12,6 +12,7 @@ import 'package:playshop_app/features/auth/domain/auth_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/sign_up_form.dart';
 import 'package:playshop_app/app/router/auth_navigation.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Inscription (maquette 06), sans « confirmer le mot de passe ».
 class SignUpPage extends ConsumerStatefulWidget {
@@ -42,11 +43,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
   // Pages légales pas encore construites.
   void _soon() {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
   }
 
   void _onAcceptedChanged(bool accepted) {

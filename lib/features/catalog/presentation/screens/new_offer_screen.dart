@@ -16,6 +16,7 @@ import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Maquette 59 : création d'un produit dans la boutique de l'utilisateur.
 class NewOfferScreen extends ConsumerStatefulWidget {
@@ -46,12 +47,6 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
     super.dispose();
   }
 
-  void _snack(String message) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
   void _close() {
     if (context.canPop()) {
       context.pop();
@@ -72,7 +67,7 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
         });
       }
     } catch (_) {
-      if (mounted) _snack(l10n.createPostPhotoError);
+      if (mounted) PsToast.error(context, l10n.createPostPhotoError);
     }
   }
 
@@ -106,7 +101,7 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
       ref.invalidate(offersProvider);
       ref.invalidate(myOffersProvider);
       if (!mounted) return;
-      _snack(l10n.newOfferSaved);
+      PsToast.success(context, l10n.newOfferSaved);
       if (context.canPop()) {
         context.pop();
       } else {
@@ -115,11 +110,11 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
     } on StateError {
       if (!mounted) return;
       setState(() => _busy = false);
-      _snack(l10n.newOfferStorageFull);
+      PsToast.warning(context, l10n.newOfferStorageFull);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      _snack(l10n.newOfferError);
+      PsToast.error(context, l10n.newOfferError);
     }
   }
 

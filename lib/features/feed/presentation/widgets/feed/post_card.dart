@@ -6,6 +6,7 @@ import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_actions.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_header.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Publication : auteur, texte, photo pleine largeur, actions.
 class PostCard extends ConsumerWidget {
@@ -14,11 +15,7 @@ class PostCard extends ConsumerWidget {
   final Post post;
 
   void _soon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
   }
 
   @override
