@@ -13,6 +13,7 @@ import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
 
 /// Maquette 58 : gestion du catalogue (Produits / Services).
 class MyOffersScreen extends ConsumerStatefulWidget {
@@ -41,6 +42,24 @@ class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
       await ref.read(offerRepositoryProvider).setStatus(offer.id, status);
       ref.invalidate(myOffersProvider);
       ref.invalidate(offersProvider);
+    } catch (_) {
+      if (!mounted) return;
+      PsToast.error(context, l10n.newOfferError);
+    }
+  }
+
+  Future<void> _delete(Offer offer) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirmDestructive(
+      context,
+      title: l10n.offerDeleteConfirm,
+      confirmLabel: l10n.postDelete,
+    );
+    if (!ok || !mounted) return;
+    try {
+      await ref.read(deleteOfferProvider)(offer.id);
+      if (!mounted) return;
+      PsToast.success(context, l10n.offerDeleted);
     } catch (_) {
       if (!mounted) return;
       PsToast.error(context, l10n.newOfferError);
@@ -147,6 +166,7 @@ class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
                               context,
                               offer: list[i],
                               onStatus: (s) => _setStatus(list[i], s),
+                              onDelete: () => _delete(list[i]),
                               onOpen: () =>
                                   context.push(AppRoutes.offerPath(list[i].id)),
                             ),

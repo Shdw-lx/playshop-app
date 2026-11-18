@@ -19,10 +19,16 @@ abstract final class AppRoutes {
   static const signUp = '/auth/sign-up';
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
+  static const settings = '/profile/settings';
+  static const statuses = '/profile/statuses';
+
+  // Boutiques : les chemins précis (/shops/new) AVANT le chemin à paramètre
+  // (/shops/:id) quand on les déclare dans le routeur.
   static const createShop = '/shops/new';
   static const shop = '/shops/:id';
   static String shopPath(String id) => '/shops/$id';
-  static const statuses = '/profile/statuses';
+
+  // Offres : même règle (/offers/new et /offers/mine avant /offers/:id).
   static const newOffer = '/offers/new';
   static const myOffers = '/offers/mine';
   static const offer = '/offers/:id';
@@ -41,5 +47,9 @@ abstract final class AppRoutes {
     messaging,
     create,
     newOffer,
+    myOffers,
+    createShop,
+    profileEdit,
+    statuses,
   ];
 }

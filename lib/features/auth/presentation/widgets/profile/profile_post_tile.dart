@@ -3,34 +3,7 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/shared/utils/count_format.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
-
-/// Vignette à un seul coin coupé (haut droit), façon étiquette.
-class _CutCornerClipper extends CustomClipper<Path> {
-  const _CutCornerClipper();
-
-  static const double _cut = 24;
-  static const double _radius = 14;
-
-  @override
-  Path getClip(Size s) {
-    final w = s.width;
-    final h = s.height;
-    return Path()
-      ..moveTo(_radius, 0)
-      ..lineTo(w - _cut, 0)
-      ..lineTo(w, _cut)
-      ..lineTo(w, h - _radius)
-      ..quadraticBezierTo(w, h, w - _radius, h)
-      ..lineTo(_radius, h)
-      ..quadraticBezierTo(0, h, 0, h - _radius)
-      ..lineTo(0, _radius)
-      ..quadraticBezierTo(0, 0, _radius, 0)
-      ..close();
-  }
-
-  @override
-  bool shouldReclip(_CutCornerClipper old) => false;
-}
+import 'package:playshop_app/shared/widgets/ps_cut_corner_clipper.dart';
 
 /// Vignette d'une publication dans la grille du profil.
 /// Sans [post], affiche un emplacement de chargement.
@@ -53,7 +26,7 @@ class ProfilePostTile extends StatelessWidget {
     final item = post;
 
     return ClipPath(
-      clipper: const _CutCornerClipper(),
+      clipper: const PsCutCornerClipper(),
       child: InkWell(
         onTap: onTap,
         child: PsMediaFrame(

@@ -30,6 +30,7 @@ import 'package:playshop_app/features/shops/presentation/screens/create_shop_scr
 import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
+import 'package:playshop_app/features/auth/presentation/pages/settings_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluate redirects when the session changes.
@@ -131,9 +132,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const EditProfileScreen(),
       ),
       GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
         path: AppRoutes.statuses,
         builder: (_, _) => const StatusesPage(),
       ),
+      // Boutiques : le chemin précis (/shops/new) AVANT celui à paramètre.
       GoRoute(
         path: AppRoutes.createShop,
         builder: (_, _) => const CreateShopScreen(),
@@ -142,17 +148,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.shop,
         builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
       ),
+      // Offres : /offers/new et /offers/mine AVANT /offers/:id, sinon
+      // « mine » serait pris pour l'identifiant d'une offre.
       GoRoute(
         path: AppRoutes.newOffer,
         builder: (_, _) => const NewOfferScreen(),
       ),
       GoRoute(
-        path: AppRoutes.offer,
-        builder: (_, state) => OfferScreen(id: state.pathParameters['id']!),
-      ),
-      GoRoute(
         path: AppRoutes.myOffers,
         builder: (_, _) => const MyOffersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.offer,
+        builder: (_, state) => OfferScreen(id: state.pathParameters['id']!),
       ),
     ],
   );

@@ -5,9 +5,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
-import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
+import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// « Quoi de neuf ? » + trois raccourcis (maquette 08).
 class FeedComposer extends ConsumerWidget {
@@ -44,13 +44,14 @@ class FeedComposer extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: PsBrand.fieldBorder),
                       ),
                       child: ExcludeSemantics(
                         child: Text(
                           l10n.feedComposerHint,
                           style: TextStyle(
                             fontSize: 14.5,
-                            color: PsBrand.fieldFill.withValues(alpha: .6),
+                            color: PsBrand.fieldHint,
                           ),
                         ),
                       ),

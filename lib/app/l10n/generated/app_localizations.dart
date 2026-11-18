@@ -1723,6 +1723,294 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cet identifiant est déjà pris'**
   String get editHandleTaken;
+
+  /// No description provided for @feedOfferView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le produit'**
+  String get feedOfferView;
+
+  /// No description provided for @feedOfferNoteProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait en boutique'**
+  String get feedOfferNoteProduct;
+
+  /// No description provided for @feedOfferNoteService.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur réservation'**
+  String get feedOfferNoteService;
+
+  /// No description provided for @feedOfferNoteGastronomy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur commande'**
+  String get feedOfferNoteGastronomy;
+
+  /// No description provided for @offerRelatedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres articles de {shop}'**
+  String offerRelatedTitle(String shop);
+
+  /// No description provided for @feedOfferReserve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get feedOfferReserve;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsFeedLayoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage du fil'**
+  String get settingsFeedLayoutTitle;
+
+  /// No description provided for @settingsFeedLayoutHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis comment tu veux parcourir les publications et les offres.'**
+  String get settingsFeedLayoutHelp;
+
+  /// No description provided for @settingsFeedLayoutList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get settingsFeedLayoutList;
+
+  /// No description provided for @settingsFeedLayoutListBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les publications une par une, avec leurs actions, comme sur un réseau social classique.'**
+  String get settingsFeedLayoutListBody;
+
+  /// No description provided for @settingsFeedLayoutImmersive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Immersif'**
+  String get settingsFeedLayoutImmersive;
+
+  /// No description provided for @settingsFeedLayoutImmersiveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plein écran : glisse vers le haut pour passer au contenu suivant.'**
+  String get settingsFeedLayoutImmersiveBody;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get settingsSectionAccount;
+
+  /// No description provided for @settingsSectionPreferences.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préférences'**
+  String get settingsSectionPreferences;
+
+  /// No description provided for @settingsSectionPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confidentialité et sécurité'**
+  String get settingsSectionPrivacy;
+
+  /// No description provided for @settingsSectionHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide'**
+  String get settingsSectionHelp;
+
+  /// No description provided for @settingsEditProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier mon profil'**
+  String get settingsEditProfile;
+
+  /// No description provided for @settingsStatuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes statuts'**
+  String get settingsStatuses;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get settingsLanguageName;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confidentialité'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sessions et sécurité'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centre d\'aide'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsCloseAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer mon compte'**
+  String get settingsCloseAccount;
+
+  /// No description provided for @immersiveFollow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre'**
+  String get immersiveFollow;
+
+  /// No description provided for @immersiveSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder'**
+  String get immersiveSave;
+
+  /// No description provided for @immersiveWhy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi cette publication ?'**
+  String get immersiveWhy;
+
+  /// No description provided for @immersiveWhyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les raisons'**
+  String get immersiveWhyBody;
+
+  /// No description provided for @immersiveOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options'**
+  String get immersiveOptions;
+
+  /// No description provided for @immersiveNotInterested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas intéressé'**
+  String get immersiveNotInterested;
+
+  /// No description provided for @immersiveNotInterestedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir moins de ce type'**
+  String get immersiveNotInterestedBody;
+
+  /// No description provided for @immersiveMuteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne plus recommander ce compte'**
+  String get immersiveMuteAccount;
+
+  /// No description provided for @immersiveReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler la publication'**
+  String get immersiveReport;
+
+  /// No description provided for @immersiveReportBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu inapproprié ou trompeur'**
+  String get immersiveReportBody;
+
+  /// No description provided for @immersiveMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get immersiveMore;
+
+  /// No description provided for @offerDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette offre ?'**
+  String get offerDeleteConfirm;
+
+  /// No description provided for @offerDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre supprimée.'**
+  String get offerDeleted;
+
+  /// No description provided for @postDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette publication ?'**
+  String get postDeleteConfirm;
+
+  /// No description provided for @commentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Commentaires} =1{1 commentaire} other{{count} commentaires}}'**
+  String commentsTitle(int count);
+
+  /// No description provided for @commentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun commentaire pour l\'instant. Écris le premier !'**
+  String get commentsEmpty;
+
+  /// No description provided for @commentsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un commentaire'**
+  String get commentsHint;
+
+  /// No description provided for @commentsSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get commentsSend;
+
+  /// No description provided for @commentsDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon commentaire'**
+  String get commentsDelete;
+
+  /// No description provided for @commentsError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'envoyer le commentaire.'**
+  String get commentsError;
 }
 
 class _AppLocalizationsDelegate

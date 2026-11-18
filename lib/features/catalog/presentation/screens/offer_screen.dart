@@ -13,6 +13,8 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_t
 import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_related.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_thumb_strip.dart';
 
 /// Maquette 09 : fiche d'une offre.
 class OfferScreen extends ConsumerStatefulWidget {
@@ -27,6 +29,15 @@ class OfferScreen extends ConsumerStatefulWidget {
 class _OfferScreenState extends ConsumerState<OfferScreen> {
   String? _size;
   int _quantity = 1;
+
+  final _gallery = PageController();
+  int _photo = 0;
+
+  @override
+  void dispose() {
+    _gallery.dispose();
+    super.dispose();
+  }
 
   void _close() {
     if (context.canPop()) {
@@ -117,7 +128,11 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                           left: 0,
                           right: 0,
                           height: galleryHeight,
-                          child: OfferGallery(photos: offer.photos),
+                          child: OfferGallery(
+                            photos: offer.photos,
+                            controller: _gallery,
+                            onPage: (i) => setState(() => _photo = i),
+                          ),
                         ),
                         Padding(
                           padding: EdgeInsets.only(top: galleryHeight - 28),
@@ -132,6 +147,16 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                             onSize: (s) => setState(() => _size = s),
                             quantity: _quantity,
                             onQuantity: (q) => setState(() => _quantity = q),
+                            header: OfferThumbStrip(
+                              photos: offer.photos,
+                              selected: _photo,
+                              onSelect: (i) => _gallery.animateToPage(
+                                i,
+                                duration: PsDurations.screen,
+                                curve: Curves.easeOut,
+                              ),
+                            ),
+                            footer: OfferRelated(offer: offer),
                           ),
                         ),
                       ],

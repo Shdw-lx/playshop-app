@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/feed/data/feed_items_provider.dart';
+import 'package:playshop_app/features/feed/domain/feed_item.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_empty.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_offer_card.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_card.dart';
 
-/// Liste des publications (chargement, erreur, vide, données).
+/// Fil : publications et offres (chargement, erreur, vide, données).
 class FeedPostsSliver extends ConsumerWidget {
   const FeedPostsSliver({super.key});
 
@@ -14,7 +16,7 @@ class FeedPostsSliver extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return ref
-        .watch(feedControllerProvider)
+        .watch(feedItemsProvider)
         .when(
           loading: () => const SliverToBoxAdapter(
             child: Padding(
@@ -28,8 +30,8 @@ class FeedPostsSliver extends ConsumerWidget {
               body: l10n.feedErrorBody,
             ),
           ),
-          data: (posts) {
-            if (posts.isEmpty) {
+          data: (items) {
+            if (items.isEmpty) {
               return SliverToBoxAdapter(
                 child: FeedEmpty(
                   title: l10n.feedEmptyTitle,
@@ -40,10 +42,18 @@ class FeedPostsSliver extends ConsumerWidget {
             return SliverPadding(
               padding: const EdgeInsets.only(top: 14),
               sliver: SliverList.separated(
-                itemCount: posts.length,
+                itemCount: items.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 16),
-                itemBuilder: (_, i) =>
-                    PostCard(key: ValueKey(posts[i].id), post: posts[i]),
+                itemBuilder: (_, i) => switch (items[i]) {
+                  PostItem(:final post) => PostCard(
+                    key: ValueKey('post-${post.id}'),
+                    post: post,
+                  ),
+                  OfferItem(:final offer) => FeedOfferCard(
+                    key: ValueKey('offer-${offer.id}'),
+                    offer: offer,
+                  ),
+                },
               ),
             );
           },

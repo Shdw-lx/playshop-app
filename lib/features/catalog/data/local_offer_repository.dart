@@ -77,4 +77,13 @@ class LocalOfferRepository implements OfferRepository {
     if (!await _store.write(next)) throw StateError('Stockage plein.');
     return updated;
   }
+
+  @override
+  Future<void> delete(String id) async {
+    final next = [
+      for (final o in await _store.read())
+        if (o.id != id) o,
+    ];
+    if (!await _store.write(next)) throw StateError('Stockage plein.');
+  }
 }

@@ -98,6 +98,7 @@ abstract class OfferRepository {
   Future<List<Offer>> search(OfferQuery query);
   Future<Offer?> byId(String id);
   Future<Offer> create(OfferDraft draft);
+  Future<void> delete(String id);
 
   /// Toutes les offres de l'utilisateur, archivées comprises.
   Future<List<Offer>> mine();

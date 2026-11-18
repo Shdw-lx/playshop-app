@@ -177,6 +177,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                       const SizedBox(height: 16),
                       PostToolbar(
                         onPhoto: _pickPhoto,
+                        onProduct: () => context.push(AppRoutes.newOffer),
                         onSoon: () => showComingSoon(context),
                       ),
                     ],

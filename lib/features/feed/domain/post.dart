@@ -26,7 +26,7 @@ class Post {
   final bool likedByMe;
   final bool isMine;
 
-  Post copyWith({int? likeCount, bool? likedByMe}) => Post(
+  Post copyWith({int? likeCount, bool? likedByMe, int? commentCount}) => Post(
     id: id,
     authorName: authorName,
     authorHandle: authorHandle,
@@ -34,7 +34,7 @@ class Post {
     createdAt: createdAt,
     imageBytes: imageBytes,
     likeCount: likeCount ?? this.likeCount,
-    commentCount: commentCount,
+    commentCount: commentCount ?? this.commentCount,
     likedByMe: likedByMe ?? this.likedByMe,
     isMine: isMine,
   );
