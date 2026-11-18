@@ -168,7 +168,7 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
   Future<void> _onMenu(ProfileMenuAction action) async {
     switch (action) {
       case ProfileMenuAction.settings:
-        _soon(context);
+        context.push(AppRoutes.settings);
       case ProfileMenuAction.signOut:
         await ref.read(signOutProvider)();
     }

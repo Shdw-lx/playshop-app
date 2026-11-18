@@ -874,4 +874,163 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editHandleTaken => 'Cet identifiant est déjà pris';
+
+  @override
+  String get feedOfferView => 'Voir le produit';
+
+  @override
+  String get feedOfferNoteProduct => 'Retrait en boutique';
+
+  @override
+  String get feedOfferNoteService => 'Sur réservation';
+
+  @override
+  String get feedOfferNoteGastronomy => 'Sur commande';
+
+  @override
+  String offerRelatedTitle(String shop) {
+    return 'Autres articles de $shop';
+  }
+
+  @override
+  String get feedOfferReserve => 'Réserver';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsFeedLayoutTitle => 'Affichage du fil';
+
+  @override
+  String get settingsFeedLayoutHelp =>
+      'Choisis comment tu veux parcourir les publications et les offres.';
+
+  @override
+  String get settingsFeedLayoutList => 'Liste';
+
+  @override
+  String get settingsFeedLayoutListBody =>
+      'Les publications une par une, avec leurs actions, comme sur un réseau social classique.';
+
+  @override
+  String get settingsFeedLayoutImmersive => 'Immersif';
+
+  @override
+  String get settingsFeedLayoutImmersiveBody =>
+      'Plein écran : glisse vers le haut pour passer au contenu suivant.';
+
+  @override
+  String get settingsSectionAccount => 'Compte';
+
+  @override
+  String get settingsSectionPreferences => 'Préférences';
+
+  @override
+  String get settingsSectionPrivacy => 'Confidentialité et sécurité';
+
+  @override
+  String get settingsSectionHelp => 'Aide';
+
+  @override
+  String get settingsEditProfile => 'Modifier mon profil';
+
+  @override
+  String get settingsStatuses => 'Mes statuts';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get settingsLanguageName => 'Français';
+
+  @override
+  String get settingsTheme => 'Thème';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsPrivacy => 'Confidentialité';
+
+  @override
+  String get settingsSecurity => 'Sessions et sécurité';
+
+  @override
+  String get settingsHelp => 'Centre d\'aide';
+
+  @override
+  String get settingsTerms => 'Conditions d\'utilisation';
+
+  @override
+  String get settingsCloseAccount => 'Fermer mon compte';
+
+  @override
+  String get immersiveFollow => 'Suivre';
+
+  @override
+  String get immersiveSave => 'Garder';
+
+  @override
+  String get immersiveWhy => 'Pourquoi cette publication ?';
+
+  @override
+  String get immersiveWhyBody => 'Voir les raisons';
+
+  @override
+  String get immersiveOptions => 'Options';
+
+  @override
+  String get immersiveNotInterested => 'Pas intéressé';
+
+  @override
+  String get immersiveNotInterestedBody => 'Voir moins de ce type';
+
+  @override
+  String get immersiveMuteAccount => 'Ne plus recommander ce compte';
+
+  @override
+  String get immersiveReport => 'Signaler la publication';
+
+  @override
+  String get immersiveReportBody => 'Contenu inapproprié ou trompeur';
+
+  @override
+  String get immersiveMore => 'Plus d\'options';
+
+  @override
+  String get offerDeleteConfirm => 'Supprimer cette offre ?';
+
+  @override
+  String get offerDeleted => 'Offre supprimée.';
+
+  @override
+  String get postDeleteConfirm => 'Supprimer cette publication ?';
+
+  @override
+  String commentsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commentaires',
+      one: '1 commentaire',
+      zero: 'Commentaires',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commentsEmpty =>
+      'Aucun commentaire pour l\'instant. Écris le premier !';
+
+  @override
+  String get commentsHint => 'Ajouter un commentaire';
+
+  @override
+  String get commentsSend => 'Envoyer';
+
+  @override
+  String get commentsDelete => 'Supprimer mon commentaire';
+
+  @override
+  String get commentsError => 'Impossible d\'envoyer le commentaire.';
 }

@@ -6,23 +6,23 @@ import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Photos du produit : on glisse, ou on touche un point (utile sur ordinateur).
 class OfferGallery extends StatefulWidget {
-  const OfferGallery({super.key, required this.photos});
+  const OfferGallery({
+    super.key,
+    required this.photos,
+    required this.controller,
+    this.onPage,
+  });
 
   final List<Uint8List> photos;
+  final PageController controller;
+  final ValueChanged<int>? onPage;
 
   @override
   State<OfferGallery> createState() => _OfferGalleryState();
 }
 
 class _OfferGalleryState extends State<OfferGallery> {
-  final _controller = PageController();
   int _page = 0;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,13 +35,17 @@ class _OfferGalleryState extends State<OfferGallery> {
       fit: StackFit.expand,
       children: [
         PageView.builder(
-          controller: _controller,
+          controller: widget.controller,
           itemCount: photos.length,
-          onPageChanged: (i) => setState(() => _page = i),
+          onPageChanged: (i) {
+            setState(() => _page = i);
+            widget.onPage?.call(i);
+          },
           itemBuilder: (_, i) =>
               Image.memory(photos[i], fit: BoxFit.cover, gaplessPlayback: true),
         ),
         // Voile en haut pour garder les boutons lisibles.
+
         if (photos.length > 1)
           Positioned(
             left: 0,
@@ -52,7 +56,7 @@ class _OfferGalleryState extends State<OfferGallery> {
               children: [
                 for (var i = 0; i < photos.length; i++)
                   InkResponse(
-                    onTap: () => _controller.animateToPage(
+                    onTap: () => widget.controller.animateToPage(
                       i,
                       duration: PsDurations.screen,
                       curve: Curves.easeOut,

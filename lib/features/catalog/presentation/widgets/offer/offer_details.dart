@@ -6,14 +6,16 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_pickup_note.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_quantity_picker.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_shop_card.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_size_picker.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/shared/utils/format_price.dart';
-import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_quantity_picker.dart';
 
 /// Carte du bas de la fiche : nom, prix, boutique, taille, retrait.
+/// [header] s'affiche tout en haut (miniatures), [footer] tout en bas
+/// (autres articles de la boutique).
 class OfferDetails extends ConsumerWidget {
   const OfferDetails({
     super.key,
@@ -23,15 +25,18 @@ class OfferDetails extends ConsumerWidget {
     required this.quantity,
     required this.onQuantity,
     this.minHeight = 0,
+    this.header,
+    this.footer,
   });
 
   final Offer offer;
   final String? size;
   final ValueChanged<String> onSize;
   final double minHeight;
-
   final int quantity;
   final ValueChanged<int> onQuantity;
+  final Widget? header;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,6 +68,7 @@ class OfferDetails extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          ?header,
           Semantics(
             header: true,
             child: Text(
@@ -113,6 +119,7 @@ class OfferDetails extends ConsumerWidget {
             const SizedBox(height: 18),
             const OfferPickupNote(),
           ],
+          ?footer,
         ],
       ),
     );

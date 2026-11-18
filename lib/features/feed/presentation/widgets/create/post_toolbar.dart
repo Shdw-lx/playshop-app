@@ -4,10 +4,17 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Ajouter une photo (actif), une vidéo ou un produit (bientôt).
+/// Ajouter une photo ou un produit (actifs), une vidéo (bientôt).
 class PostToolbar extends StatelessWidget {
-  const PostToolbar({super.key, required this.onPhoto, required this.onSoon});
+  const PostToolbar({
+    super.key,
+    required this.onPhoto,
+    required this.onProduct,
+    required this.onSoon,
+  });
 
   final VoidCallback onPhoto;
+  final VoidCallback onProduct;
   final VoidCallback onSoon;
 
   @override
@@ -19,7 +26,7 @@ class PostToolbar extends StatelessWidget {
         const SizedBox(width: 8),
         _Tool(PsIconName.video, l10n.feedComposerVideo, onSoon),
         const SizedBox(width: 8),
-        _Tool(PsIconName.marketBag, l10n.feedComposerProduct, onSoon),
+        _Tool(PsIconName.marketBag, l10n.feedComposerProduct, onProduct),
       ],
     );
   }

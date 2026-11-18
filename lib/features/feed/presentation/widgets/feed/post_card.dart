@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
@@ -7,6 +9,8 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/post_action
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_header.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/feed/data/comment_providers.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_sheet.dart';
 
 /// Publication : auteur, texte, photo pleine largeur, actions.
 class PostCard extends ConsumerWidget {
@@ -22,6 +26,12 @@ class PostCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final controller = ref.read(feedControllerProvider.notifier);
+    final shown = post.copyWith(
+      commentCount: max(
+        post.commentCount,
+        ref.watch(commentCountProvider(post.id)),
+      ),
+    );
 
     return PsGlowCard(
       child: Column(
@@ -63,9 +73,9 @@ class PostCard extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: PostActions(
-              post: post,
+              post: shown,
               onLike: () => controller.toggleLike(post.id),
-              onComment: () => _soon(context),
+              onComment: () => showCommentsSheet(context, post.id),
               onShare: () => _soon(context),
             ),
           ),

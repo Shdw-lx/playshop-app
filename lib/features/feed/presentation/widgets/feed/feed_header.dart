@@ -6,7 +6,9 @@ import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 class FeedHeader extends StatelessWidget {
-  const FeedHeader({super.key});
+  const FeedHeader({super.key, this.showName = true});
+
+  final bool showName;
 
   @override
   Widget build(BuildContext context) {
@@ -15,19 +17,25 @@ class FeedHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 4),
       child: Row(
         children: [
-          const PsIcon(PsIconName.playshopMark, size: 30),
-          const SizedBox(width: 10),
           Semantics(
-            header: true,
-            child: Text(
-              l10n.appName,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
+            label: showName ? null : l10n.appName,
+            header: !showName,
+            child: const PsIcon(PsIconName.playshopMark, size: 30),
+          ),
+          if (showName) ...[
+            const SizedBox(width: 10),
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.appName,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
               ),
             ),
-          ),
+          ],
           const Spacer(),
           _HeaderAction(
             icon: PsIconName.search,

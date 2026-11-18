@@ -15,6 +15,7 @@ Future<void> showOfferStatusSheet(
   required Offer offer,
   required ValueChanged<OfferStatus> onStatus,
   required VoidCallback onOpen,
+  required VoidCallback onDelete,
 }) {
   final l10n = AppLocalizations.of(context);
   return showModalBottomSheet<void>(
@@ -66,6 +67,16 @@ Future<void> showOfferStatusSheet(
               onTap: () {
                 Navigator.of(ctx).pop();
                 onOpen();
+              },
+            ),
+            ListTile(
+              title: Text(
+                l10n.postDelete,
+                style: const TextStyle(color: PsBrand.error),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                onDelete();
               },
             ),
           ],
