@@ -4,6 +4,7 @@ import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 
 /// Déconnexion complète : efface ce qui est gardé sur l'appareil (profil,
 /// publications, offres, boutiques) pour qu'un autre compte sur le même
@@ -18,6 +19,7 @@ final signOutProvider = Provider<Future<void> Function()>((ref) {
       ref.read(feedLocalStoreProvider).clear(),
       ref.read(offerLocalStoreProvider).clear(),
       ref.read(shopLocalStoreProvider).clear(),
+      ref.read(favoritesProvider.notifier).clear(),
     ]);
 
     ref

@@ -74,6 +74,11 @@ class SettingsPage extends ConsumerWidget {
                         label: l10n.settingsStatuses,
                         onTap: () => context.push(AppRoutes.statuses),
                       ),
+                      SettingsRow(
+                        icon: Icons.bookmark_border_rounded,
+                        label: l10n.favoritesTitle,
+                        onTap: () => context.push(AppRoutes.favorites),
+                      ),
                     ],
                   ),
                   SettingsSection(

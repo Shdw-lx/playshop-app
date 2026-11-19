@@ -333,5 +333,16 @@
   "commentsHint": "Add a comment",
   "commentsSend": "Send",
   "commentsDelete": "Delete my comment",
-  "commentsError": "Could not send the comment."
+  "commentsError": "Could not send the comment.",
+  "favoritesTitle": "My favorites",
+  "favoritesPrivate": "Private",
+  "favoritesEmpty": "Nothing saved yet. Tap “Save” on an offer or a post to find it here.",
+  "favoriteAdded": "Added to your favorites.",
+  "favoriteRemoved": "Removed from your favorites.",
+  "shareTitle": "Share",
+  "shareLink": "Link",
+  "shareMessage": "Message",
+  "shareOthers": "Others",
+  "shareLinkCopied": "Link copied.",
+  "postNotFound": "Post not found."
 }

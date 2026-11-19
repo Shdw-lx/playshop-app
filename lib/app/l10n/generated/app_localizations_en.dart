@@ -1023,4 +1023,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsError => 'Could not send the comment.';
+
+  @override
+  String get favoritesTitle => 'My favorites';
+
+  @override
+  String get favoritesPrivate => 'Private';
+
+  @override
+  String get favoritesEmpty =>
+      'Nothing saved yet. Tap “Save” on an offer or a post to find it here.';
+
+  @override
+  String get favoriteAdded => 'Added to your favorites.';
+
+  @override
+  String get favoriteRemoved => 'Removed from your favorites.';
+
+  @override
+  String get shareTitle => 'Share';
+
+  @override
+  String get shareLink => 'Link';
+
+  @override
+  String get shareMessage => 'Message';
+
+  @override
+  String get shareOthers => 'Others';
+
+  @override
+  String get shareLinkCopied => 'Link copied.';
+
+  @override
+  String get postNotFound => 'Post not found.';
 }

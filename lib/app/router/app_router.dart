@@ -17,6 +17,8 @@ import 'package:playshop_app/features/catalog/presentation/screens/catalog_scree
 import 'package:playshop_app/features/catalog/presentation/screens/my_offers_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
+import 'package:playshop_app/features/favorites/presentation/pages/favorites_page.dart';
+import 'package:playshop_app/features/feed/presentation/pages/post_detail_page.dart';
 import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
 import 'package:playshop_app/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:playshop_app/features/notifications/presentation/screens/notifications_screen.dart';
@@ -130,6 +132,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.profileEdit,
         builder: (_, _) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.favorites,
+        builder: (context, state) => const FavoritesPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.post,
+        builder: (context, state) =>
+            PostDetailPage(id: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.settings,

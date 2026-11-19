@@ -333,6 +333,17 @@
   "commentsHint": "Ajouter un commentaire",
   "commentsSend": "Envoyer",
   "commentsDelete": "Supprimer mon commentaire",
-  "commentsError": "Impossible d'envoyer le commentaire."
+  "commentsError": "Impossible d'envoyer le commentaire.",
+  "favoritesTitle": "Mes favoris",
+  "favoritesPrivate": "Privés",
+  "favoritesEmpty": "Rien de gardé pour l'instant. Touche « Garder » sur une offre ou une publication pour la retrouver ici.",
+  "favoriteAdded": "Ajouté à tes favoris.",
+  "favoriteRemoved": "Retiré de tes favoris.",
+  "shareTitle": "Partager",
+  "shareLink": "Lien",
+  "shareMessage": "Message",
+  "shareOthers": "Autres",
+  "shareLinkCopied": "Lien copié.",
+  "postNotFound": "Publication introuvable."
 }
 
