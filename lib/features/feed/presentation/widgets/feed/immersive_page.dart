@@ -23,6 +23,10 @@ import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/feed/data/comment_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_sheet.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
+import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
+import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
+import 'package:playshop_app/features/favorites/presentation/widgets/share_sheet.dart';
 
 /// Une page plein écran du fil immersif : publication ou offre.
 class ImmersivePage extends StatelessWidget {
@@ -40,13 +44,17 @@ class ImmersivePage extends StatelessWidget {
 }
 
 /// Cœur, commentaires, garder, partager (ordre de la maquette 08).
+/// Cœur, commentaires, garder, partager (ordre de la maquette 08).
 ImmersiveRail _rail(
   BuildContext context, {
   required VoidCallback? onLike,
-  VoidCallback? onComment,
+  required bool saved,
+  required VoidCallback onSave,
+  required VoidCallback onShare,
   bool liked = false,
   int likes = 0,
   int comments = 0,
+  VoidCallback? onComment,
 }) {
   final l10n = AppLocalizations.of(context);
   void soon() => showComingSoon(context);
@@ -66,16 +74,16 @@ ImmersiveRail _rail(
       ),
       RailButton(
         label: l10n.immersiveSave,
-        onTap: soon,
-        icon: const Icon(
-          Icons.bookmark_border_rounded,
+        onTap: onSave,
+        icon: Icon(
+          saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
           size: 30,
           color: Colors.white,
         ),
       ),
       RailButton(
         label: l10n.postShare,
-        onTap: soon,
+        onTap: onShare,
         icon: const PsIcon(PsIconName.share, outlined: true, size: 30),
       ),
     ],
@@ -100,6 +108,8 @@ class _PostPage extends ConsumerWidget {
       post.commentCount,
       ref.watch(commentCountProvider(post.id)),
     );
+    final item = FavoriteRef.post(post.id);
+    final saved = ref.watch(isFavoriteProvider(item.key));
 
     void like() => controller.toggleLike(post.id);
     Future<void> deletePost() async {
@@ -152,6 +162,13 @@ class _PostPage extends ConsumerWidget {
         likes: post.likeCount,
         comments: comments,
         onComment: () => showCommentsSheet(context, post.id),
+        saved: saved,
+        onSave: () => toggleFavorite(context, ref, item),
+        onShare: () => showShareSheet(
+          context,
+          path: AppRoutes.postPath(post.id),
+          item: item,
+        ),
       ),
       caption: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,6 +209,8 @@ class _OfferPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     // Mon offre : « Supprimer » visible, et je ne me suis pas « Suivre ».
     final mine = ref.watch(isMyShopProvider(offer.shopId));
+    final item = FavoriteRef.offer(offer.id);
+    final saved = ref.watch(isFavoriteProvider(item.key));
 
     Future<void> deleteOffer() async {
       final ok = await confirmDestructive(
@@ -217,7 +236,17 @@ class _OfferPage extends ConsumerWidget {
           bytes: offer.photos.isEmpty ? null : offer.photos.first,
         ),
       ),
-      rail: _rail(context, onLike: null),
+      rail: _rail(
+        context,
+        onLike: null,
+        saved: saved,
+        onSave: () => toggleFavorite(context, ref, item),
+        onShare: () => showShareSheet(
+          context,
+          path: AppRoutes.offerPath(offer.id),
+          item: item,
+        ),
+      ),
       caption: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

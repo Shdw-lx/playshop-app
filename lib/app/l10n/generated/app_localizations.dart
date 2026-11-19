@@ -2011,6 +2011,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible d\'envoyer le commentaire.'**
   String get commentsError;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privés'**
+  String get favoritesPrivate;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de gardé pour l\'instant. Touche « Garder » sur une offre ou une publication pour la retrouver ici.'**
+  String get favoritesEmpty;
+
+  /// No description provided for @favoriteAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à tes favoris.'**
+  String get favoriteAdded;
+
+  /// No description provided for @favoriteRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré de tes favoris.'**
+  String get favoriteRemoved;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get shareTitle;
+
+  /// No description provided for @shareLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien'**
+  String get shareLink;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message'**
+  String get shareMessage;
+
+  /// No description provided for @shareOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres'**
+  String get shareOthers;
+
+  /// No description provided for @shareLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié.'**
+  String get shareLinkCopied;
+
+  /// No description provided for @postNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication introuvable.'**
+  String get postNotFound;
 }
 
 class _AppLocalizationsDelegate

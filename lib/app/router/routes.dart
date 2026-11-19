@@ -19,6 +19,9 @@ abstract final class AppRoutes {
   static const signUp = '/auth/sign-up';
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
+  static const favorites = '/profile/favorites';
+  static const post = '/posts/:id';
+  static String postPath(String id) => '/posts/$id';
   static const settings = '/profile/settings';
   static const statuses = '/profile/statuses';
 
@@ -51,5 +54,6 @@ abstract final class AppRoutes {
     createShop,
     profileEdit,
     statuses,
+    favorites,
   ];
 }

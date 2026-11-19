@@ -8,19 +8,17 @@ import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_actions.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_header.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/feed/data/comment_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_sheet.dart';
+import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
+import 'package:playshop_app/features/favorites/presentation/widgets/share_sheet.dart';
 
 /// Publication : auteur, texte, photo pleine largeur, actions.
 class PostCard extends ConsumerWidget {
   const PostCard({super.key, required this.post});
 
   final Post post;
-
-  void _soon(BuildContext context) {
-    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -76,7 +74,11 @@ class PostCard extends ConsumerWidget {
               post: shown,
               onLike: () => controller.toggleLike(post.id),
               onComment: () => showCommentsSheet(context, post.id),
-              onShare: () => _soon(context),
+              onShare: () => showShareSheet(
+                context,
+                path: AppRoutes.postPath(post.id),
+                item: FavoriteRef.post(post.id),
+              ),
             ),
           ),
         ],

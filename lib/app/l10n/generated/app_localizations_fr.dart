@@ -1033,4 +1033,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commentsError => 'Impossible d\'envoyer le commentaire.';
+
+  @override
+  String get favoritesTitle => 'Mes favoris';
+
+  @override
+  String get favoritesPrivate => 'Privés';
+
+  @override
+  String get favoritesEmpty =>
+      'Rien de gardé pour l\'instant. Touche « Garder » sur une offre ou une publication pour la retrouver ici.';
+
+  @override
+  String get favoriteAdded => 'Ajouté à tes favoris.';
+
+  @override
+  String get favoriteRemoved => 'Retiré de tes favoris.';
+
+  @override
+  String get shareTitle => 'Partager';
+
+  @override
+  String get shareLink => 'Lien';
+
+  @override
+  String get shareMessage => 'Message';
+
+  @override
+  String get shareOthers => 'Autres';
+
+  @override
+  String get shareLinkCopied => 'Lien copié.';
+
+  @override
+  String get postNotFound => 'Publication introuvable.';
 }

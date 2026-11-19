@@ -15,6 +15,8 @@ import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_related.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_thumb_strip.dart';
+import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
+import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
 
 /// Maquette 09 : fiche d'une offre.
 class OfferScreen extends ConsumerStatefulWidget {
@@ -176,7 +178,11 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
             bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 8, 12, 0),
-              child: OfferTopBar(onBack: _close, onFavorite: _soon),
+              child: OfferTopBar(
+                onBack: _close,
+                onFavorite: () =>
+                    toggleFavorite(context, ref, FavoriteRef.offer(widget.id)),
+              ),
             ),
           ),
         ),
