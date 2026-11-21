@@ -1067,4 +1067,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get postNotFound => 'Publication introuvable.';
+
+  @override
+  String get shopCategoryRequired => 'Choisis l\'activité de ta boutique.';
+
+  @override
+  String get shopCategoriesError => 'Impossible de charger les activités.';
+
+  @override
+  String get shopCategoriesRetry => 'Réessayer';
+
+  @override
+  String get shopStatusDraft => 'Brouillon : la création n\'est pas terminée.';
+
+  @override
+  String get shopStatusPending => 'Vérification en cours.';
+
+  @override
+  String get shopStatusRestricted => 'Boutique restreinte.';
+
+  @override
+  String get shopStatusSuspended => 'Boutique suspendue.';
+
+  @override
+  String get shopStatusClosed => 'Boutique fermée.';
+
+  @override
+  String get shopErrorLimit => 'Tu as atteint le nombre maximum de boutiques.';
+
+  @override
+  String get editShopTitle => 'Modifier la boutique';
+
+  @override
+  String get shopCoverLabel => 'Couverture';
+
+  @override
+  String get shopLogoLabel => 'Logo';
+
+  @override
+  String get shopImageChange => 'Changer';
+
+  @override
+  String get shopImageRemove => 'Retirer';
+
+  @override
+  String get shopSaved => 'Boutique mise à jour.';
+
+  @override
+  String get shopErrorNotEditable =>
+      'Cette boutique ne peut pas être modifiée pour le moment.';
+
+  @override
+  String get errorImageTooLarge => 'Image trop lourde (5 Mo maximum).';
+
+  @override
+  String get errorImageInvalid => 'Format d\'image non accepté.';
+
+  @override
+  String get offerStatusUnavailable => 'Indisponible';
+
+  @override
+  String get newOfferStockQuantityLabel => 'Quantité en stock';
+
+  @override
+  String get offerStockInvalid => 'Entre une quantité valide.';
+
+  @override
+  String get offerErrorKind =>
+      'Ce type d\'offre n\'est pas permis pour ta boutique.';
+
+  @override
+  String get offerErrorDerivedStatus =>
+      'Cet état dépend du stock : modifie la quantité.';
+
+  @override
+  String get postDeleteError => 'Impossible de supprimer la publication.';
+
+  @override
+  String get profileFollow => 'S\'abonner';
+
+  @override
+  String get profileNotFound => 'Ce profil n\'existe pas.';
+
+  @override
+  String get profileEmptyPostsPublic => 'Aucune publication pour l\'instant.';
 }

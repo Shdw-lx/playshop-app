@@ -8,15 +8,13 @@ import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/auth/data/sign_out_provider.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_details.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_posts.dart';
-import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
-import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_guest_view.dart';
+import 'package:playshop_app/features/feed/data/feed_providers.dart';
 
 /// Onglet « Profil » : visiteur => invitation à se connecter ;
 /// connecté => son profil (bannière, avatar, compteurs, publications).
@@ -28,7 +26,7 @@ class ProfilePage extends ConsumerWidget {
     final session = ref.watch(sessionControllerProvider);
     return switch (session) {
       SessionStatus.signedIn => const _SignedInProfile(),
-      SessionStatus.signedOut => const _GuestProfile(),
+      SessionStatus.signedOut => const ProfileGuestView(),
       SessionStatus.unknown => const Scaffold(
         backgroundColor: PsBrand.welcomeBackgroundMid,
       ),
@@ -45,92 +43,6 @@ void _goBack(BuildContext context) {
     context.pop();
   } else {
     context.go(AppRoutes.feed);
-  }
-}
-
-class _GuestProfile extends StatelessWidget {
-  const _GuestProfile();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    String withFrom(String path) => Uri(
-      path: path,
-      queryParameters: {'from': AppRoutes.profile},
-    ).toString();
-
-    return Scaffold(
-      backgroundColor: PsBrand.welcomeBackgroundMid,
-      body: PsAuthBackground(
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Positioned(
-                top: 8,
-                left: 12,
-                child: AuthBackButton(label: l10n.actionGoBack),
-              ),
-              Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 320),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Center(child: PsBrandHeader(logoHeight: 84)),
-                        const SizedBox(height: 28),
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.profileGuestTitle,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          l10n.profileGuestBody,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 14.5,
-                            height: 1.45,
-                            color: PsBrand.bodyText,
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        PsGradientButton(
-                          label: l10n.authSignInSubmit,
-                          onPressed: () =>
-                              context.push(withFrom(AppRoutes.signIn)),
-                          expanded: true,
-                          gradient: PsBrand.vivid,
-                          pill: true,
-                          trailingIcon: Icons.arrow_forward_rounded,
-                        ),
-                        const SizedBox(height: 6),
-                        Center(
-                          child: AuthLink(
-                            label: l10n.actionCreateAccount,
-                            onPressed: () =>
-                                context.push(withFrom(AppRoutes.signUp)),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -237,8 +149,9 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
         ),
         if (_tab == 0)
           ProfilePostsSlivers(
-            onPostTap: () => _soon(context),
-            onRetry: () => ref.invalidate(myPostsProvider),
+            userId: profile?.id,
+            onPostTap: (p) => context.push(AppRoutes.postPath(p.id)),
+            onRetry: () => ref.invalidate(userPostsProvider),
           )
         else
           SliverToBoxAdapter(

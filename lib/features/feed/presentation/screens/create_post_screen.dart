@@ -9,6 +9,7 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
+import 'package:playshop_app/features/feed/presentation/post_errors.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_image_preview.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_toolbar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
@@ -58,7 +59,12 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     final l10n = AppLocalizations.of(context);
     try {
       final bytes = await pickPostImage();
-      if (bytes != null && mounted) setState(() => _image = bytes);
+      if (bytes == null || !mounted) return;
+      if (bytes.lengthInBytes > 5 * 1024 * 1024) {
+        PsToast.error(context, l10n.errorImageTooLarge);
+        return;
+      }
+      setState(() => _image = bytes);
     } catch (_) {
       if (mounted) PsToast.error(context, l10n.createPostPhotoError);
     }
@@ -75,10 +81,10 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       if (!mounted) return;
       PsToast.success(context, l10n.createPostPublished);
       context.go(AppRoutes.feed);
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      PsToast.error(context, l10n.createPostError);
+      PsToast.error(context, postErrorMessage(e, l10n));
     }
   }
 

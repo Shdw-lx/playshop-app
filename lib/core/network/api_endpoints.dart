@@ -16,8 +16,33 @@ class ApiEndpoints {
   static const profileCover = '/profiles/me/cover';
   static const authMe = '/auth/me';
 
-  // Shops (examples, align with the OpenAPI contract when it exists)
+  // Shops
   static const shops = '/shops';
+  static const myShops = '/shops/me';
+  static const shopCategories = '/shop-categories';
   static String shop(String id) => '/shops/$id';
-  static String submitShop(String id) => '/shops/$id/submit';
+  static String shopLogo(String id) => '/shops/$id/logo';
+  static String shopCover(String id) => '/shops/$id/cover';
+
+  // Offres et médias
+  static const products = '/products';
+  static String product(String id) => '/products/$id';
+  static String shopProducts(String shopId) => '/shops/$shopId/products';
+  static const discoverOffers = '/discover/offers';
+
+  // Publications
+  static const feed = '/feed';
+  static const posts = '/posts';
+  static String post(String id) => '/posts/$id';
+  static String postLike(String id) => '/posts/$id/like';
+  static String postSave(String id) => '/posts/$id/save';
+  static String postComments(String id) => '/posts/$id/comments';
+  static String postComment(String postId, String id) =>
+      '/posts/$postId/comments/$id';
+
+  static String userPosts(String userId) => '/users/$userId/posts';
+  static String shopPosts(String shopId) => '/shops/$shopId/posts';
+
+  static String profileByUsername(String username) => '/profiles/$username';
+  static const usernameAvailable = '/profiles/username-available';
 }

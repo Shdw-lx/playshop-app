@@ -6,6 +6,7 @@ import 'package:playshop_app/app/router/guards.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/affiliates/presentation/screens/affiliates_screen.dart';
+import 'package:playshop_app/features/auth/presentation/pages/public_profile_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/statuses_page.dart';
 import 'package:playshop_app/features/auth/presentation/screens/edit_profile_screen.dart';
 import 'package:playshop_app/features/auth/presentation/screens/forgot_password_screen.dart';
@@ -29,6 +30,7 @@ import 'package:playshop_app/features/payments/presentation/screens/payments_scr
 import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/discover_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/edit_shop_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
@@ -159,11 +161,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.shop,
         builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
       ),
+      GoRoute(
+        path: AppRoutes.editShop,
+        builder: (context, state) =>
+            EditShopScreen(shopId: state.pathParameters['id']!),
+      ),
       // Offres : /offers/new et /offers/mine AVANT /offers/:id, sinon
       // « mine » serait pris pour l'identifiant d'une offre.
       GoRoute(
         path: AppRoutes.newOffer,
         builder: (_, _) => const NewOfferScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.publicProfile,
+        builder: (_, state) => PublicProfilePage(
+          username: state.pathParameters['username']!,
+          userId: state.uri.queryParameters['uid'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.myOffers,

@@ -3,7 +3,6 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/catalog/offer_status_sheet.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Une ligne du catalogue : photo, nom, prix et état.
@@ -17,13 +16,14 @@ class CatalogOfferRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final price = formatFcfa(offer.priceFcfa, locale: locale);
+    final price = offer.priceLabel(locale);
     final status = offerStatusLabel(offer.status, l10n);
     final archived = offer.status == OfferStatus.archived;
     final statusColor = switch (offer.status) {
       OfferStatus.available => Colors.white,
       OfferStatus.outOfStock => PsBrand.amber,
       OfferStatus.archived => PsBrand.fieldHint,
+      OfferStatus.temporarilyUnavailable => PsBrand.amber,
     };
 
     return Semantics(
@@ -49,9 +49,7 @@ class CatalogOfferRow extends StatelessWidget {
                   height: 56,
                   child: PsMediaFrame(
                     gradient: PsBrand.mediaGradients[0],
-                    imageBytes: offer.photos.isEmpty
-                        ? null
-                        : offer.photos.first,
+                    imageUrl: offer.photoUrls.firstOrNull,
                     radius: 14,
                   ),
                 ),

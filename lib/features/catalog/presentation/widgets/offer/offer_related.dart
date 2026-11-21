@@ -6,7 +6,6 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// « Autres articles de la boutique » : mêmes boutique, prix différents.
@@ -76,9 +75,11 @@ class _Tile extends StatelessWidget {
               aspectRatio: 1,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: offer.photos.isEmpty
-                    ? PsMediaFrame(gradient: PsBrand.fallbackMedia, radius: 0)
-                    : Image.memory(offer.photos.first, fit: BoxFit.cover),
+                child: PsMediaFrame(
+                  gradient: PsBrand.fallbackMedia,
+                  imageUrl: offer.photoUrls.firstOrNull,
+                  radius: 0,
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -93,7 +94,7 @@ class _Tile extends StatelessWidget {
               ),
             ),
             Text(
-              formatFcfa(offer.priceFcfa, locale: locale),
+              offer.priceLabel(locale),
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,

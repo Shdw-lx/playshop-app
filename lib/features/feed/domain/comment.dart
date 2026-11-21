@@ -7,6 +7,7 @@ class Comment {
     required this.text,
     required this.createdAt,
     this.authorHandle,
+    this.authorAvatarUrl,
     this.isMine = false,
   });
 
@@ -14,19 +15,14 @@ class Comment {
   final String postId;
   final String authorName;
   final String? authorHandle;
+  final String? authorAvatarUrl;
   final String text;
   final DateTime createdAt;
   final bool isMine;
 }
 
-/// Contrat des commentaires. L'API réelle remplacera la version locale.
 abstract class CommentRepository {
   Future<List<Comment>> list(String postId);
-  Future<Comment> add(
-    String postId, {
-    required String text,
-    required String authorName,
-    String? authorHandle,
-  });
+  Future<void> add(String postId, String text);
   Future<void> delete(String postId, String id);
 }

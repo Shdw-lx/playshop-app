@@ -1,0 +1,54 @@
+import 'package:dio/dio.dart';
+import 'package:playshop_app/core/network/absolute_url.dart';
+import 'package:playshop_app/features/feed/domain/post.dart';
+
+String? _str(Object? v) {
+  if (v is! String) return null;
+  final t = v.trim();
+  return t.isEmpty ? null : t;
+}
+
+/// PostResponse du serveur → Post.
+Post postFromJson(Map<String, dynamic> m, Dio dio) {
+  final author = m['author'] is Map
+      ? Map<String, dynamic>.from(m['author'] as Map)
+      : const <String, dynamic>{};
+  final avatar = _str(author['avatarUrl']);
+  final product = m['product'];
+  final media = m['media'];
+  return Post(
+    id: m['id'] as String,
+    authorId: _str(author['id']),
+    authorName: _str(author['name']) ?? '',
+    authorHandle: _str(author['handle']),
+    authorAvatarUrl: avatar == null ? null : absoluteUrl(dio, avatar),
+    text: _str(m['text']) ?? '',
+    createdAt:
+        DateTime.tryParse(_str(m['createdAt']) ?? '')?.toLocal() ??
+        DateTime.fromMillisecondsSinceEpoch(0),
+    imageUrls: [
+      if (media is List)
+        for (final x in media)
+          if (x is Map &&
+              _str(x['url']) != null &&
+              x['kind']?.toString().toUpperCase() != 'VIDEO')
+            absoluteUrl(dio, _str(x['url'])!),
+    ],
+    product: product is Map ? _product(Map.from(product), dio) : null,
+    likeCount: (m['likeCount'] as num?)?.toInt() ?? 0,
+    commentCount: (m['commentCount'] as num?)?.toInt() ?? 0,
+    likedByMe: m['likedByMe'] as bool? ?? false,
+    isMine: m['mine'] as bool? ?? false,
+  );
+}
+
+PostProduct _product(Map<dynamic, dynamic> p, Dio dio) {
+  final thumb = _str(p['thumbnailUrl']);
+  return PostProduct(
+    id: p['id'] as String,
+    name: _str(p['name']) ?? '',
+    price: (p['price'] as num?)?.toInt() ?? 0,
+    currencyCode: _str(p['currency']) ?? 'XAF',
+    thumbnailUrl: thumb == null ? null : absoluteUrl(dio, thumb),
+  );
+}

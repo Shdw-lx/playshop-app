@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_bits.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/shared/utils/count_format.dart';
 
-class ProfileStats extends ConsumerWidget {
+class ProfileStats extends StatelessWidget {
   const ProfileStats({
     super.key,
     required this.profile,
@@ -19,13 +17,10 @@ class ProfileStats extends ConsumerWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = profile;
-    // Les publications viennent du fil de l'utilisateur.
-    final postCount = p == null
-        ? null
-        : (ref.watch(feedControllerProvider).value?.length ?? p.postCount);
+    final postCount = p?.postCount;
 
     Widget card(int? value, String label) => Expanded(
       child: Semantics(

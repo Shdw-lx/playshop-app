@@ -11,7 +11,6 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_s
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_size_picker.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 
 /// Carte du bas de la fiche : nom, prix, boutique, taille, retrait.
 /// [header] s'affiche tout en haut (miniatures), [footer] tout en bas
@@ -90,7 +89,7 @@ class OfferDetails extends ConsumerWidget {
           ],
           const SizedBox(height: 8),
           Text(
-            formatFcfa(offer.priceFcfa, locale: locale),
+            offer.priceLabel(locale),
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,

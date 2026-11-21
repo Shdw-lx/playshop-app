@@ -3,8 +3,10 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
+import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Une case de « Mes favoris » : photo, titre et prix éventuel.
+/// `url` pour une offre (serveur), `bytes` pour une publication (locale).
 class FavoriteTile extends StatelessWidget {
   const FavoriteTile({
     super.key,
@@ -12,6 +14,7 @@ class FavoriteTile extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.bytes,
+    this.url,
     this.subtitle,
   });
 
@@ -19,7 +22,18 @@ class FavoriteTile extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Uint8List? bytes;
+  final String? url;
   final VoidCallback onTap;
+
+  Widget _media() {
+    if (url == null) return ImmersiveMedia(id: seed, bytes: bytes);
+    final gradients = PsBrand.mediaGradients;
+    return PsMediaFrame(
+      gradient: gradients[seed.hashCode.abs() % gradients.length],
+      imageUrl: url,
+      radius: 0,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +46,7 @@ class FavoriteTile extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            ImmersiveMedia(id: seed, bytes: bytes),
+            _media(),
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

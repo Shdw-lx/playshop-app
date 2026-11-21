@@ -11,8 +11,8 @@ class ProfileAvatar extends StatelessWidget {
     super.key,
     required this.name,
     required this.size,
-    required this.editLabel,
-    required this.onEdit,
+    this.editLabel,
+    this.onEdit,
     this.imageUrl,
     this.imageBytes,
   });
@@ -21,8 +21,8 @@ class ProfileAvatar extends StatelessWidget {
   final String? imageUrl;
   final Uint8List? imageBytes;
   final double size;
-  final String editLabel;
-  final VoidCallback onEdit;
+  final String? editLabel;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -86,35 +86,36 @@ class ProfileAvatar extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            right: 0,
-            bottom: 2,
-            child: Semantics(
-              button: true,
-              label: editLabel,
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onEdit,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: PsBrand.vivid,
-                    border: Border.all(
-                      color: PsBrand.welcomeBackgroundMid,
-                      width: 2.5,
+          if (onEdit != null)
+            Positioned(
+              right: 0,
+              bottom: 2,
+              child: Semantics(
+                button: true,
+                label: editLabel ?? '',
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: onEdit,
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: PsBrand.vivid,
+                      border: Border.all(
+                        color: PsBrand.welcomeBackgroundMid,
+                        width: 2.5,
+                      ),
                     ),
-                  ),
-                  child: const Icon(
-                    Icons.edit_rounded,
-                    size: 15,
-                    color: Colors.white,
+                    child: const Icon(
+                      Icons.edit_rounded,
+                      size: 15,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );

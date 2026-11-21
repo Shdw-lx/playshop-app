@@ -3,34 +3,24 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
+import 'package:playshop_app/features/feed/domain/post.dart';
+import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
-/// Carte de l'offre en bas d'une page immersive (maquette 08), sur fond
-/// violet : barre d'accent, miniature, nom, prix, retrait, puis l'action.
-class ImmersiveOfferCard extends StatelessWidget {
-  const ImmersiveOfferCard({super.key, required this.offer});
+/// L'offre annoncée par une publication : miniature, nom, prix, action.
+class PostProductStrip extends StatelessWidget {
+  const PostProductStrip({super.key, required this.product});
 
-  final Offer offer;
+  final PostProduct product;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final price = formatFcfa(offer.priceFcfa, locale: locale);
-    final note = switch (offer.kind) {
-      OfferKind.product => l10n.feedOfferNoteProduct,
-      OfferKind.service => l10n.feedOfferNoteService,
-      OfferKind.gastronomy => l10n.feedOfferNoteGastronomy,
-    };
-    final cta = offer.kind == OfferKind.service
-        ? l10n.feedOfferReserve
-        : l10n.feedOfferView;
+    final price = product.priceLabel(locale);
 
     return Semantics(
       button: true,
-      label: '${offer.name}, $price, $cta',
+      label: '${product.name}, $price, ${l10n.feedOfferView}',
       excludeSemantics: true,
       child: Material(
         color: const Color(0xEB1B1240),
@@ -40,7 +30,7 @@ class ImmersiveOfferCard extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => context.push(AppRoutes.offerPath(offer.id)),
+          onTap: () => context.push(AppRoutes.offerPath(product.id)),
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,11 +47,10 @@ class ImmersiveOfferCard extends StatelessWidget {
                           height: 56,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(12),
-                            child: ImmersiveMedia(
-                              id: offer.id,
-                              bytes: offer.photos.isEmpty
-                                  ? null
-                                  : offer.photos.first,
+                            child: PsMediaFrame(
+                              gradient: PsBrand.fallbackMedia,
+                              imageUrl: product.thumbnailUrl,
+                              radius: 0,
                             ),
                           ),
                         ),
@@ -71,7 +60,7 @@ class ImmersiveOfferCard extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                offer.name,
+                                product.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -86,15 +75,6 @@ class ImmersiveOfferCard extends StatelessWidget {
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                   color: PsBrand.amber,
-                                ),
-                              ),
-                              Text(
-                                note,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.white70,
                                 ),
                               ),
                             ],
@@ -115,7 +95,7 @@ class ImmersiveOfferCard extends StatelessWidget {
                   width: 78,
                   child: Center(
                     child: Text(
-                      cta,
+                      l10n.feedOfferView,
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       style: const TextStyle(

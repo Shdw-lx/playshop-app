@@ -35,9 +35,19 @@ class DioProfileRepository implements ProfileRepository {
     }
   }
 
-  /// Pas encore de route côté serveur : les publications viennent du fil.
   @override
-  Future<List<ProfilePost>> myPosts() async => const [];
+  Future<UserProfile?> byUsername(String username) async {
+    try {
+      final res = await _dio.get<Map<String, dynamic>>(
+        ApiEndpoints.profileByUsername(username),
+      );
+      final data = res.data;
+      return data == null ? null : _toProfile(data, const {});
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
+      throw _toException(e);
+    }
+  }
 
   @override
   Future<UserProfile> updateMe(ProfileUpdate u) async {
@@ -78,7 +88,7 @@ class DioProfileRepository implements ProfileRepository {
   UserProfile _toProfile(Map<String, dynamic> p, Map<String, dynamic> u) {
     final stats = p['stats'] is Map ? p['stats'] as Map : const {};
     return UserProfile(
-      id: _str(p['id']) ?? _str(u['id']) ?? '',
+      id: _str(u['id']) ?? _str(p['id']) ?? '',
       displayName: _str(p['publicName']) ?? _str(u['fullName']) ?? '',
       handle: _str(p['username']),
       country: _str(p['country']),

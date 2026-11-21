@@ -24,11 +24,14 @@ extension ShopKindUi on ShopKind {
 }
 
 extension ShopCategoryUi on ShopCategory {
-  String label(AppLocalizations l) => switch (this) {
-    ShopCategory.fashion => l.shopCategoryFashion,
-    ShopCategory.tech => l.shopCategoryTech,
-    ShopCategory.beauty => l.shopCategoryBeauty,
-    ShopCategory.home => l.shopCategoryHome,
-    ShopCategory.other => l.shopCategoryOther,
+  /// Nom traduit d'après le slug ; une catégorie inconnue garde le nom
+  /// envoyé par le serveur.
+  String label(AppLocalizations l) => switch (slug) {
+    'fashion' => l.shopCategoryFashion,
+    'tech' => l.shopCategoryTech,
+    'beauty' => l.shopCategoryBeauty,
+    'home' => l.shopCategoryHome,
+    'other' => l.shopCategoryOther,
+    _ => name,
   };
 }

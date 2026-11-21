@@ -23,6 +23,7 @@ class OfferFormFields extends StatelessWidget {
     required this.onAddPhoto,
     required this.onRemovePhoto,
     required this.photoError,
+    required this.stock,
   });
 
   final TextEditingController name;
@@ -37,6 +38,7 @@ class OfferFormFields extends StatelessWidget {
   final VoidCallback onAddPhoto;
   final ValueChanged<int> onRemovePhoto;
   final bool photoError;
+  final TextEditingController stock;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +50,8 @@ class OfferFormFields extends StatelessWidget {
       return (n == null || n <= 0) ? l10n.offerPriceInvalid : null;
     }
 
+    String? validStock(String? v) =>
+        int.tryParse((v ?? '').trim()) == null ? l10n.offerStockInvalid : null;
     const gap = SizedBox(height: 16);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,6 +69,7 @@ class OfferFormFields extends StatelessWidget {
           label: l10n.newOfferCategoryLabel,
           hint: l10n.newOfferCategoryHint,
           controller: category,
+          validator: required,
         ),
         gap,
         OfferTextField(
@@ -127,6 +132,20 @@ class OfferFormFields extends StatelessWidget {
             ],
           ),
         ),
+        if (trackStock) ...[
+          gap,
+          OfferTextField(
+            label: l10n.newOfferStockQuantityLabel,
+            hint: '10',
+            controller: stock,
+            validator: validStock,
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(6),
+            ],
+          ),
+        ],
         gap,
         OfferPhotosField(
           photos: photos,

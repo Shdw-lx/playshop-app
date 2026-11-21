@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
@@ -13,7 +11,7 @@ class OfferGallery extends StatefulWidget {
     this.onPage,
   });
 
-  final List<Uint8List> photos;
+  final List<String> photos;
   final PageController controller;
   final ValueChanged<int>? onPage;
 
@@ -41,8 +39,11 @@ class _OfferGalleryState extends State<OfferGallery> {
             setState(() => _page = i);
             widget.onPage?.call(i);
           },
-          itemBuilder: (_, i) =>
-              Image.memory(photos[i], fit: BoxFit.cover, gaplessPlayback: true),
+          itemBuilder: (_, i) => PsMediaFrame(
+            gradient: PsBrand.fallbackMedia,
+            imageUrl: photos[i],
+            radius: 0,
+          ),
         ),
         // Voile en haut pour garder les boutons lisibles.
 

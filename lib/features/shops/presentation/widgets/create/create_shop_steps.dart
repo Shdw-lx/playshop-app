@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/create/shop_category_picker.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/shop_illustration.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/shop_kind_picker.dart';
-import 'package:playshop_app/features/shops/presentation/widgets/shop_labels.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
+import 'package:playshop_app/shared/widgets/ps_country_field.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 
 class _Heading extends StatelessWidget {
@@ -95,7 +96,7 @@ class ShopDetailsStep extends StatelessWidget {
   final TextEditingController name;
   final TextEditingController description;
   final ShopCategory? category;
-  final ValueChanged<ShopCategory?> onCategory;
+  final ValueChanged<ShopCategory> onCategory;
   final bool enabled;
 
   @override
@@ -134,84 +135,12 @@ class ShopDetailsStep extends StatelessWidget {
             enabled: enabled,
           ),
           const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.only(left: 6, bottom: 8),
-            child: Text(
-              l10n.shopCategoryTitle,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: PsBrand.fieldHint,
-              ),
-            ),
-          ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final c in ShopCategory.values)
-                _CategoryPill(
-                  label: c.label(l10n),
-                  selected: c == category,
-                  onTap: enabled
-                      ? () => onCategory(c == category ? null : c)
-                      : null,
-                ),
-            ],
+          ShopCategoryPicker(
+            selected: category,
+            onChanged: onCategory,
+            enabled: enabled,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _CategoryPill extends StatelessWidget {
-  const _CategoryPill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(999),
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: PsDurations.panel,
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: selected ? PsBrand.vivid : null,
-              color: selected ? null : PsBrand.fieldFill,
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(
-                color: selected ? Colors.transparent : PsBrand.fieldBorder,
-              ),
-            ),
-            child: ExcludeSemantics(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -226,7 +155,7 @@ class ShopPlaceStep extends StatelessWidget {
     required this.area,
     required this.country,
     required this.enabled,
-    required this.onSubmit,
+    required this.onCountry,
   });
 
   final GlobalKey<FormState> formKey;
@@ -234,7 +163,7 @@ class ShopPlaceStep extends StatelessWidget {
   final TextEditingController area;
   final TextEditingController country;
   final bool enabled;
-  final VoidCallback onSubmit;
+  final ValueChanged<String> onCountry;
 
   @override
   Widget build(BuildContext context) {
@@ -271,15 +200,12 @@ class ShopPlaceStep extends StatelessWidget {
             enabled: enabled,
           ),
           const SizedBox(height: 10),
-          PsTextField(
+          PsCountryField(
             controller: country,
             hint: l10n.shopCountryHint,
-            icon: Icons.public_rounded,
-            textInputAction: TextInputAction.done,
-            textCapitalization: TextCapitalization.words,
-            maxLength: 60,
             enabled: enabled,
-            onSubmitted: (_) => onSubmit(),
+            onPicked: onCountry,
+            validator: (v) => Validators.required(v)?.message(l10n),
           ),
         ],
       ),

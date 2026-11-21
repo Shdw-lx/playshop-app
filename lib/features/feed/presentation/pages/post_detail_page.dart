@@ -5,6 +5,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_card.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
@@ -26,7 +27,15 @@ class PostDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final posts = ref.watch(feedControllerProvider);
+    final inFeed = ref
+        .watch(feedControllerProvider)
+        .value
+        ?.where((p) => p.id == id)
+        .firstOrNull;
+    // Lien partagé : si la publication n'est pas dans le fil, on la demande.
+    final AsyncValue<Post?> post = inFeed != null
+        ? AsyncData(inFeed)
+        : ref.watch(postProvider(id));
 
     Widget message(String text) => Center(
       child: Text(
@@ -56,16 +65,15 @@ class PostDetailPage extends ConsumerWidget {
                     ),
                   ),
                   Expanded(
-                    child: posts.when(
+                    child: post.when(
                       loading: () =>
                           const Center(child: CircularProgressIndicator()),
                       error: (_, _) => message(l10n.feedErrorTitle),
-                      data: (list) {
-                        final found = list.where((p) => p.id == id);
-                        if (found.isEmpty) return message(l10n.postNotFound);
+                      data: (p) {
+                        if (p == null) return message(l10n.postNotFound);
                         return ListView(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                          children: [PostCard(post: found.first)],
+                          children: [PostCard(post: p)],
                         );
                       },
                     ),

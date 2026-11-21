@@ -4,6 +4,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/shop_labels.dart';
+import 'package:playshop_app/shared/utils/country_name.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Onglet vide (aucun produit, aucun service, aucun avis pour l'instant).
@@ -43,8 +44,8 @@ class ShopAboutTab extends StatelessWidget {
     final location = [
       shop.area,
       shop.city,
-      shop.country,
-    ].whereType<String>().join(', ');
+      if (shop.country != null) countryName(context, shop.country),
+    ].whereType<String>().where((s) => s.isNotEmpty).join(', ');
 
     Widget row(String label, String value) => Container(
       width: double.infinity,
@@ -84,10 +85,11 @@ class ShopAboutTab extends StatelessWidget {
           if (shop.category != null)
             row(l10n.shopAboutActivity, shop.category!.label(l10n)),
           if (location.isNotEmpty) row(l10n.shopAboutLocation, location),
-          row(
-            l10n.shopAboutSince,
-            DateFormat.yMMMM(locale).format(shop.createdAt),
-          ),
+          if (shop.createdAt != null)
+            row(
+              l10n.shopAboutSince,
+              DateFormat.yMMMM(locale).format(shop.createdAt!),
+            ),
         ],
       ),
     );

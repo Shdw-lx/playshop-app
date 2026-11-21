@@ -1,7 +1,6 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Bande de miniatures (3 maximum) sous la photo principale.
 class OfferThumbStrip extends StatelessWidget {
@@ -12,7 +11,7 @@ class OfferThumbStrip extends StatelessWidget {
     required this.onSelect,
   });
 
-  final List<Uint8List> photos;
+  final List<String> photos;
   final int selected;
   final ValueChanged<int> onSelect;
 
@@ -43,10 +42,10 @@ class OfferThumbStrip extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.memory(
-                      photos[i],
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
+                    child: PsMediaFrame(
+                      gradient: PsBrand.fallbackMedia,
+                      imageUrl: photos[i],
+                      radius: 0,
                     ),
                   ),
                 ),

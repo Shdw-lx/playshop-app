@@ -7,6 +7,7 @@ String offerStatusLabel(OfferStatus s, AppLocalizations l10n) => switch (s) {
   OfferStatus.available => l10n.offerStatusAvailable,
   OfferStatus.outOfStock => l10n.offerStatusOutOfStock,
   OfferStatus.archived => l10n.offerStatusArchived,
+  OfferStatus.temporarilyUnavailable => l10n.offerStatusUnavailable,
 };
 
 /// Petit menu d'une offre : changer son état ou ouvrir sa fiche.

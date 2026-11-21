@@ -10,10 +10,16 @@ import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Auteur, @pseudo, date et menu (supprimer) d'une publication.
 class PostHeader extends ConsumerWidget {
-  const PostHeader({super.key, required this.post, required this.onDelete});
+  const PostHeader({
+    super.key,
+    required this.post,
+    required this.onDelete,
+    required this.onOpen,
+  });
 
   final Post post;
   final VoidCallback onDelete;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,37 +35,47 @@ class PostHeader extends ConsumerWidget {
 
     return Row(
       children: [
-        FeedAvatar(
-          name: name,
-          bytes: me?.avatarBytes,
-          url: me?.avatarUrl,
-          size: 42,
-        ),
-        const SizedBox(width: 10),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onOpen,
+            child: Row(
+              children: [
+                FeedAvatar(
+                  name: name,
+                  bytes: me?.avatarBytes,
+                  url: me?.avatarUrl ?? post.authorAvatarUrl,
+                  size: 42,
                 ),
-              ),
-              Text(
-                handle == null ? time : '$handle · $time',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  color: PsBrand.fieldHint,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Text(
+                        handle == null ? time : '$handle · $time',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: PsBrand.fieldHint,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         if (post.isMine)

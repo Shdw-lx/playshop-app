@@ -7,10 +7,18 @@ import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Bannière (grillage animé tant qu'il n'y a pas d'image), retour, logo.
 class ShopHeader extends StatelessWidget {
-  const ShopHeader({super.key, required this.shop, required this.onBack});
+  const ShopHeader({
+    super.key,
+    required this.shop,
+    required this.onBack,
+    this.onEdit,
+  });
 
   final Shop shop;
   final VoidCallback onBack;
+
+  /// Seulement pour le propriétaire.
+  final VoidCallback? onEdit;
 
   static const _banner = 150.0;
   static const _logo = 92.0;
@@ -69,6 +77,33 @@ class ShopHeader extends StatelessWidget {
               circled: true,
             ),
           ),
+          if (onEdit != null)
+            Positioned(
+              top: top + 6,
+              right: 8,
+              child: Semantics(
+                button: true,
+                label: l10n.editShopTitle,
+                excludeSemantics: true,
+                child: Material(
+                  color: Colors.black.withValues(alpha: .35),
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: onEdit,
+                    child: const SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Icon(
+                        Icons.edit_outlined,
+                        color: Colors.white,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             left: 20,
             top: bannerHeight - _logo / 2,

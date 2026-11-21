@@ -11,7 +11,7 @@ import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_tile.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
+
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
@@ -57,9 +57,9 @@ class FavoritesPage extends ConsumerWidget {
           FavoriteTile(
             key: ValueKey(key),
             seed: o.id,
-            bytes: o.photos.isEmpty ? null : o.photos.first,
+            url: o.photoUrls.firstOrNull,
             title: o.name,
-            subtitle: formatFcfa(o.priceFcfa, locale: locale),
+            subtitle: o.priceLabel(locale),
             onTap: () => context.push(AppRoutes.offerPath(o.id)),
           ),
         );
@@ -70,7 +70,7 @@ class FavoritesPage extends ConsumerWidget {
           FavoriteTile(
             key: ValueKey(key),
             seed: p.id,
-            bytes: p.imageBytes,
+            url: p.imageUrls.firstOrNull,
             title: p.text.isEmpty ? p.authorName : p.text,
             onTap: () => context.push(AppRoutes.postPath(p.id)),
           ),

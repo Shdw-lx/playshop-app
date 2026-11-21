@@ -1,3 +1,4 @@
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
@@ -14,8 +15,11 @@ class PlayShopApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system, // clair / sombre / automatique (cahier §16)
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      themeMode: ThemeMode.system,
+      localizationsDelegates: [
+        ...AppLocalizations.localizationsDelegates,
+        CountryLocalizations.delegate,
+      ], // clair / sombre / automatique (cahier §16)
       supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
     );

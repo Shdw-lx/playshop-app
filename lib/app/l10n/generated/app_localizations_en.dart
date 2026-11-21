@@ -1057,4 +1057,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postNotFound => 'Post not found.';
+
+  @override
+  String get shopCategoryRequired => 'Choose your shop\'s activity.';
+
+  @override
+  String get shopCategoriesError => 'Couldn\'t load the activities.';
+
+  @override
+  String get shopCategoriesRetry => 'Try again';
+
+  @override
+  String get shopStatusDraft => 'Draft: setup isn\'t finished.';
+
+  @override
+  String get shopStatusPending => 'Verification in progress.';
+
+  @override
+  String get shopStatusRestricted => 'Shop restricted.';
+
+  @override
+  String get shopStatusSuspended => 'Shop suspended.';
+
+  @override
+  String get shopStatusClosed => 'Shop closed.';
+
+  @override
+  String get shopErrorLimit => 'You\'ve reached the maximum number of shops.';
+
+  @override
+  String get editShopTitle => 'Edit shop';
+
+  @override
+  String get shopCoverLabel => 'Cover';
+
+  @override
+  String get shopLogoLabel => 'Logo';
+
+  @override
+  String get shopImageChange => 'Change';
+
+  @override
+  String get shopImageRemove => 'Remove';
+
+  @override
+  String get shopSaved => 'Shop updated.';
+
+  @override
+  String get shopErrorNotEditable => 'This shop can\'t be edited right now.';
+
+  @override
+  String get errorImageTooLarge => 'Image too large (5 MB max).';
+
+  @override
+  String get errorImageInvalid => 'Image format not accepted.';
+
+  @override
+  String get offerStatusUnavailable => 'Unavailable';
+
+  @override
+  String get newOfferStockQuantityLabel => 'Stock quantity';
+
+  @override
+  String get offerStockInvalid => 'Enter a valid quantity.';
+
+  @override
+  String get offerErrorKind =>
+      'This type of offer isn\'t allowed for your shop.';
+
+  @override
+  String get offerErrorDerivedStatus =>
+      'This status depends on stock: change the quantity.';
+
+  @override
+  String get postDeleteError => 'Couldn\'t delete the post.';
+
+  @override
+  String get profileFollow => 'Follow';
+
+  @override
+  String get profileNotFound => 'This profile doesn\'t exist.';
+
+  @override
+  String get profileEmptyPostsPublic => 'No posts yet.';
 }

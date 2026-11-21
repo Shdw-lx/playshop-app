@@ -31,13 +31,13 @@ class ProfilePostTile extends StatelessWidget {
         onTap: onTap,
         child: PsMediaFrame(
           gradient: gradients[index % gradients.length],
-          imageBytes: item?.imageBytes,
+          imageUrl: item?.imageUrls.firstOrNull,
           radius: 0,
           child: item == null
               ? null
               : Stack(
                   children: [
-                    if (item.imageBytes == null && item.text.isNotEmpty)
+                    if (item.imageUrls.isEmpty && item.text.isNotEmpty)
                       Positioned.fill(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(10, 20, 10, 28),

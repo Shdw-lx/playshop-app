@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Carte d'une offre : photo, nom et prix en FCFA.
@@ -21,7 +20,7 @@ class DiscoverOfferTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).languageCode;
     final gradients = PsBrand.mediaGradients;
-    final price = formatFcfa(offer.priceFcfa, locale: locale);
+    final price = offer.priceLabel(locale);
 
     return Semantics(
       button: true,
@@ -33,7 +32,7 @@ class DiscoverOfferTile extends StatelessWidget {
           onTap: onTap,
           child: PsMediaFrame(
             gradient: gradients[index % gradients.length],
-            imageBytes: offer.photos.isEmpty ? null : offer.photos.first,
+            imageUrl: offer.photoUrls.firstOrNull,
             radius: 0,
             child: Stack(
               children: [

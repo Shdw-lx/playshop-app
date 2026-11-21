@@ -1,13 +1,36 @@
+import 'dart:typed_data';
+
 enum ShopKind { products, services, mixed }
 
-enum ShopCategory { fashion, tech, beauty, home, other }
+enum ShopStatus {
+  draft,
+  pendingVerification,
+  active,
+  restricted,
+  suspended,
+  closed,
+}
+
+/// Catégorie fournie par le serveur (`/shop-categories`).
+class ShopCategory {
+  const ShopCategory({
+    required this.id,
+    required this.name,
+    required this.slug,
+  });
+
+  final String id;
+  final String name;
+  final String slug;
+}
 
 class Shop {
   const Shop({
     required this.id,
     required this.name,
     required this.kind,
-    required this.createdAt,
+    this.status = ShopStatus.draft,
+    this.createdAt,
     this.category,
     this.description,
     this.city,
@@ -25,7 +48,10 @@ class Shop {
   final String id;
   final String name;
   final ShopKind kind;
-  final DateTime createdAt;
+  final ShopStatus status;
+
+  /// Le serveur ne l'envoie pas encore.
+  final DateTime? createdAt;
   final ShopCategory? category;
   final String? description;
   final String? city;
@@ -40,6 +66,12 @@ class Shop {
 
   /// Note moyenne des avis vérifiés ; null tant qu'il n'y en a pas.
   final double? rating;
+
+  /// Le cahier (3.4) cite la modification pour un brouillon. On la propose
+  /// tant que la boutique n'est ni suspendue ni fermée ; le serveur a le
+  /// dernier mot (SHOP_NOT_EDITABLE).
+  bool get isEditable =>
+      isMine && status != ShopStatus.suspended && status != ShopStatus.closed;
 }
 
 /// Ce que l'utilisateur saisit pour créer sa boutique.
@@ -48,19 +80,19 @@ class ShopDraft {
     required this.kind,
     required this.name,
     required this.city,
-    this.category,
+    required this.country,
+    required this.category,
     this.description = '',
     this.area = '',
-    this.country = '',
   });
 
   final ShopKind kind;
   final String name;
   final String city;
-  final ShopCategory? category;
+  final String country;
+  final ShopCategory category;
   final String description;
   final String area;
-  final String country;
 }
 
 /// Contrat de la feature « boutiques ». Le serveur reste seul juge des
@@ -69,4 +101,12 @@ abstract interface class ShopRepository {
   Future<List<Shop>> myShops();
   Future<Shop?> byId(String id);
   Future<Shop> create(ShopDraft draft);
+  Future<List<ShopCategory>> categories();
+
+  /// Le type d'une boutique ne se modifie pas : `draft.kind` est ignoré.
+  Future<Shop> update(String id, ShopDraft draft);
+  Future<Shop> uploadLogo(String id, Uint8List bytes);
+  Future<Shop> deleteLogo(String id);
+  Future<Shop> uploadCover(String id, Uint8List bytes);
+  Future<Shop> deleteCover(String id);
 }

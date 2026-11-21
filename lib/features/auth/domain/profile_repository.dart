@@ -71,7 +71,9 @@ class ProfilePost {
 /// et de l'unicité de l'identifiant.
 abstract interface class ProfileRepository {
   Future<UserProfile> me();
-  Future<List<ProfilePost>> myPosts();
+
+  /// Profil public d'un autre utilisateur ; null s'il n'existe pas.
+  Future<UserProfile?> byUsername(String username);
   Future<UserProfile> updateMe(ProfileUpdate update);
 }
 

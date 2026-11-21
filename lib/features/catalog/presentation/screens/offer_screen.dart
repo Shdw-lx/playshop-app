@@ -10,7 +10,6 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_b
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_details.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_gallery.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_top_bar.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_related.dart';
@@ -100,7 +99,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
     final locale = Localizations.localeOf(context).languageCode;
     // Les services n'ont pas de quantité. Le bouton affiche le total.
     final qty = offer.kind == OfferKind.service ? 1 : _quantity;
-    final price = formatFcfa(offer.priceFcfa * qty, locale: locale);
+    final price = offer.priceLabel(locale, quantity: qty);
     final galleryHeight = (MediaQuery.sizeOf(context).height * .48).clamp(
       300.0,
       420.0,
@@ -131,7 +130,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                           right: 0,
                           height: galleryHeight,
                           child: OfferGallery(
-                            photos: offer.photos,
+                            photos: offer.photoUrls,
                             controller: _gallery,
                             onPage: (i) => setState(() => _photo = i),
                           ),
@@ -150,7 +149,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                             quantity: _quantity,
                             onQuantity: (q) => setState(() => _quantity = q),
                             header: OfferThumbStrip(
-                              photos: offer.photos,
+                              photos: offer.photoUrls,
                               selected: _photo,
                               onSelect: (i) => _gallery.animateToPage(
                                 i,

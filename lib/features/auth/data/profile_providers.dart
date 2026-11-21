@@ -97,7 +97,7 @@ class LocalProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<List<ProfilePost>> myPosts() async => const [];
+  Future<UserProfile?> byUsername(String username) async => null;
 
   @override
   Future<UserProfile> updateMe(ProfileUpdate u) async {
@@ -140,7 +140,9 @@ final myProfileProvider = FutureProvider.autoDispose<UserProfile>((ref) {
   return ref.watch(profileRepositoryProvider).me();
 });
 
-final myPostsProvider = FutureProvider.autoDispose<List<ProfilePost>>((ref) {
-  ref.watch(sessionControllerProvider);
-  return ref.watch(profileRepositoryProvider).myPosts();
-});
+/// Profil public d'un autre utilisateur, par son @pseudo.
+final publicProfileProvider = FutureProvider.autoDispose
+    .family<UserProfile?, String>(
+      (ref, username) =>
+          ref.watch(profileRepositoryProvider).byUsername(username),
+    );

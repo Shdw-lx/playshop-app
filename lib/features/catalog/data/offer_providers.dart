@@ -1,25 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:playshop_app/core/config/app_config.dart';
-import 'package:playshop_app/features/catalog/data/local_offer_repository.dart';
-import 'package:playshop_app/features/catalog/data/offer_local_store.dart';
+import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/features/catalog/data/dio_offer_repository.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
+import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 
-// TODO: copie ici l'import de appConfigProvider (voir shop_providers.dart)
-
-final offerLocalStoreProvider = Provider<OfferLocalStore>((ref) {
-  return OfferLocalStore();
-});
-
-final offerRepositoryProvider = Provider<OfferRepository>((ref) {
-  if (ref.watch(appConfigProvider).isProd) {
-    throw UnimplementedError('OfferRepository : API pas encore branchée.');
-  }
-  return LocalOfferRepository(ref.watch(offerLocalStoreProvider), () async {
-    final shops = await ref.read(myShopsProvider.future);
-    return shops.isEmpty ? null : shops.first;
-  });
-});
+final offerRepositoryProvider = Provider<OfferRepository>(
+  (ref) => DioOfferRepository(
+    ref.watch(dioProvider),
+    ref.watch(mediaRepositoryProvider),
+    ref.watch(shopRepositoryProvider),
+  ),
+);
 
 /// Offres correspondant à une recherche. `ref.invalidate(offersProvider)`
 /// les recharge toutes (après une création, par exemple).
@@ -33,20 +25,28 @@ final offerProvider = FutureProvider.autoDispose.family<Offer?, String>(
   (ref, id) => ref.watch(offerRepositoryProvider).byId(id),
 );
 
+/// Les offres d'une boutique (vitrine, « Autres articles »).
+final shopOffersProvider = FutureProvider.autoDispose
+    .family<List<Offer>, String>(
+      (ref, shopId) => ref.watch(offerRepositoryProvider).byShop(shopId),
+    );
+
 /// Toutes mes offres (archivées comprises), pour l'écran Catalogue.
 final myOffersProvider = FutureProvider.autoDispose<List<Offer>>(
   (ref) => ref.watch(offerRepositoryProvider).mine(),
 );
 
-/// Supprime une offre puis recharge les listes. C'est une fonction fournie
-/// par un provider : elle continue de s'exécuter même si l'écran qui l'a
-/// lancée disparaît (la page du fil se retire une fois l'offre supprimée).
+/// Supprime (archive) une offre puis recharge les listes. C'est une fonction
+/// fournie par un provider : elle continue de s'exécuter même si l'écran qui
+/// l'a lancée disparaît (la page du fil se retire une fois l'offre supprimée).
 final deleteOfferProvider = Provider<Future<void> Function(String id)>((ref) {
   return (id) async {
     await ref.read(offerRepositoryProvider).delete(id);
-    ref.invalidate(offersProvider);
-    ref.invalidate(offerProvider);
-    ref.invalidate(myOffersProvider);
+    ref
+      ..invalidate(offersProvider)
+      ..invalidate(offerProvider)
+      ..invalidate(shopOffersProvider)
+      ..invalidate(myOffersProvider);
   };
 });
 
@@ -66,11 +66,11 @@ final relatedOffersProvider = FutureProvider.autoDispose
     .family<List<Offer>, String>((ref, id) async {
       final current = await ref.watch(offerProvider(id).future);
       if (current == null) return const [];
-      final all = await ref.watch(offersProvider(const OfferQuery()).future);
+      final all = await ref.watch(shopOffersProvider(current.shopId).future);
       final others =
           [
             for (final o in all)
-              if (o.id != id && o.shopId == current.shopId) o,
+              if (o.id != id && o.status == OfferStatus.available) o,
           ]..sort((a, b) {
             final sameA = a.category == current.category ? 0 : 1;
             final sameB = b.category == current.category ? 0 : 1;

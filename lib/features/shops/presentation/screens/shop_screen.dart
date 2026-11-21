@@ -8,6 +8,7 @@ import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_header.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_identity.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_status_banner.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_tab_bodies.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_tabs.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
@@ -82,7 +83,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: ShopHeader(shop: shop, onBack: _goBack),
+          child: ShopHeader(
+            shop: shop,
+            onBack: _goBack,
+            onEdit: shop.isEditable
+                ? () => context.push(AppRoutes.editShopPath(shop.id))
+                : null,
+          ),
         ),
         SliverToBoxAdapter(
           child: Padding(
@@ -91,6 +98,10 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ShopIdentity(shop: shop),
+                if (shop.isMine && shop.status != ShopStatus.active) ...[
+                  const SizedBox(height: 14),
+                  ShopStatusBanner(status: shop.status),
+                ],
                 const SizedBox(height: 18),
                 ShopStats(shop: shop),
                 const SizedBox(height: 18),

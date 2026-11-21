@@ -2077,6 +2077,168 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Publication introuvable.'**
   String get postNotFound;
+
+  /// No description provided for @shopCategoryRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis l\'activité de ta boutique.'**
+  String get shopCategoryRequired;
+
+  /// No description provided for @shopCategoriesError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les activités.'**
+  String get shopCategoriesError;
+
+  /// No description provided for @shopCategoriesRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get shopCategoriesRetry;
+
+  /// No description provided for @shopStatusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon : la création n\'est pas terminée.'**
+  String get shopStatusDraft;
+
+  /// No description provided for @shopStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification en cours.'**
+  String get shopStatusPending;
+
+  /// No description provided for @shopStatusRestricted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique restreinte.'**
+  String get shopStatusRestricted;
+
+  /// No description provided for @shopStatusSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique suspendue.'**
+  String get shopStatusSuspended;
+
+  /// No description provided for @shopStatusClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique fermée.'**
+  String get shopStatusClosed;
+
+  /// No description provided for @shopErrorLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as atteint le nombre maximum de boutiques.'**
+  String get shopErrorLimit;
+
+  /// No description provided for @editShopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la boutique'**
+  String get editShopTitle;
+
+  /// No description provided for @shopCoverLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couverture'**
+  String get shopCoverLabel;
+
+  /// No description provided for @shopLogoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logo'**
+  String get shopLogoLabel;
+
+  /// No description provided for @shopImageChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get shopImageChange;
+
+  /// No description provided for @shopImageRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get shopImageRemove;
+
+  /// No description provided for @shopSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique mise à jour.'**
+  String get shopSaved;
+
+  /// No description provided for @shopErrorNotEditable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette boutique ne peut pas être modifiée pour le moment.'**
+  String get shopErrorNotEditable;
+
+  /// No description provided for @errorImageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image trop lourde (5 Mo maximum).'**
+  String get errorImageTooLarge;
+
+  /// No description provided for @errorImageInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format d\'image non accepté.'**
+  String get errorImageInvalid;
+
+  /// No description provided for @offerStatusUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indisponible'**
+  String get offerStatusUnavailable;
+
+  /// No description provided for @newOfferStockQuantityLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité en stock'**
+  String get newOfferStockQuantityLabel;
+
+  /// No description provided for @offerStockInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre une quantité valide.'**
+  String get offerStockInvalid;
+
+  /// No description provided for @offerErrorKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce type d\'offre n\'est pas permis pour ta boutique.'**
+  String get offerErrorKind;
+
+  /// No description provided for @offerErrorDerivedStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet état dépend du stock : modifie la quantité.'**
+  String get offerErrorDerivedStatus;
+
+  /// No description provided for @postDeleteError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de supprimer la publication.'**
+  String get postDeleteError;
+
+  /// No description provided for @profileFollow.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'abonner'**
+  String get profileFollow;
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce profil n\'existe pas.'**
+  String get profileNotFound;
+
+  /// No description provided for @profileEmptyPostsPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune publication pour l\'instant.'**
+  String get profileEmptyPostsPublic;
 }
 
 class _AppLocalizationsDelegate

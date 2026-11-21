@@ -24,12 +24,17 @@ abstract final class AppRoutes {
   static String postPath(String id) => '/posts/$id';
   static const settings = '/profile/settings';
   static const statuses = '/profile/statuses';
+  static const publicProfile = '/u/:username';
+  static String publicProfilePath(String username, {String? userId}) =>
+      userId == null ? '/u/$username' : '/u/$username?uid=$userId';
 
   // Boutiques : les chemins précis (/shops/new) AVANT le chemin à paramètre
   // (/shops/:id) quand on les déclare dans le routeur.
   static const createShop = '/shops/new';
   static const shop = '/shops/:id';
   static String shopPath(String id) => '/shops/$id';
+  static const editShop = '/shops/:id/edit';
+  static String editShopPath(String id) => '/shops/$id/edit';
 
   // Offres : même règle (/offers/new et /offers/mine avant /offers/:id).
   static const newOffer = '/offers/new';

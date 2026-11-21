@@ -27,7 +27,7 @@ class CommentTile extends ConsumerWidget {
         FeedAvatar(
           name: name,
           bytes: me?.avatarBytes,
-          url: me?.avatarUrl,
+          url: me?.avatarUrl ?? comment.authorAvatarUrl,
           size: 36,
         ),
         Expanded(

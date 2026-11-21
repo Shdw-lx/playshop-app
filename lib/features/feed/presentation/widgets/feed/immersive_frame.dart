@@ -63,17 +63,20 @@ class ImmersiveFrame extends StatelessWidget {
 /// Photo en plein cadre. Pas de fond animé derrière une vraie photo : ça
 /// évite tout clignotement quand la page se reconstruit.
 class ImmersiveMedia extends StatelessWidget {
-  const ImmersiveMedia({super.key, required this.id, this.bytes});
+  const ImmersiveMedia({super.key, required this.id, this.bytes, this.url});
 
   final String id;
   final Uint8List? bytes;
+  final String? url;
 
   @override
   Widget build(BuildContext context) {
     final gradients = PsBrand.mediaGradients;
     final gradient = gradients[id.hashCode.abs() % gradients.length];
     final data = bytes;
-    if (data == null) return PsMediaFrame(gradient: gradient, radius: 0);
+    if (data == null) {
+      return PsMediaFrame(gradient: gradient, imageUrl: url, radius: 0);
+    }
     return Stack(
       fit: StackFit.expand,
       children: [

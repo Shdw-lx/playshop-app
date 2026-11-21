@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/feed/data/feed_items_provider.dart';
-import 'package:playshop_app/features/feed/domain/feed_item.dart';
+import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_empty.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_page.dart';
 
@@ -86,7 +85,7 @@ class _FeedImmersiveViewState extends ConsumerState<FeedImmersiveView> {
     );
 
     return ref
-        .watch(feedItemsProvider)
+        .watch(feedControllerProvider)
         .when(
           // Après un j'aime, on garde la vue affichée au lieu de la refaire.
           skipLoadingOnReload: true,
@@ -116,13 +115,15 @@ class _FeedImmersiveViewState extends ConsumerState<FeedImmersiveView> {
                   itemBuilder: (_, i) => Listener(
                     onPointerSignal: _onWheel,
                     child: ImmersivePage(
-                      key: ValueKey(switch (items[i]) {
-                        PostItem(:final post) => 'post-${post.id}',
-                        OfferItem(:final offer) => 'offer-${offer.id}',
-                      }),
-                      item: items[i],
+                      key: ValueKey('post-${items[i].id}'),
+                      post: items[i],
                     ),
                   ),
+                  onPageChanged: (i) {
+                    if (i >= items.length - 3) {
+                      ref.read(feedControllerProvider.notifier).loadMore();
+                    }
+                  },
                 ),
               ),
             );
