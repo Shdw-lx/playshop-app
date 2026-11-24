@@ -75,9 +75,19 @@ abstract interface class ProfileRepository {
   /// Profil public d'un autre utilisateur ; null s'il n'existe pas.
   Future<UserProfile?> byUsername(String username);
   Future<UserProfile> updateMe(ProfileUpdate update);
+  Future<UsernameStatus> checkUsername(String username);
 }
 
-enum ProfileErrorCode { usernameTaken, network, unknown }
+/// Réponse du serveur à « ce pseudo est-il libre ? ».
+enum UsernameStatus { available, taken, reserved, invalid }
+
+enum ProfileErrorCode {
+  usernameTaken,
+  usernameReserved,
+  usernameInvalid,
+  network,
+  unknown,
+}
 
 class ProfileException implements Exception {
   const ProfileException(this.code);

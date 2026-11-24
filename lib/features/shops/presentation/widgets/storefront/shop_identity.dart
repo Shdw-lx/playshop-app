@@ -99,8 +99,11 @@ class _Chip extends StatelessWidget {
 
 /// Abonnés, offres, note. Une note absente s'affiche « — » (pas d'avis).
 class ShopStats extends StatelessWidget {
-  const ShopStats({super.key, required this.shop});
+  const ShopStats({super.key, required this.shop, this.offers});
   final Shop shop;
+
+  /// Nombre d'offres réellement chargées ; à défaut, celui du serveur.
+  final int? offers;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +119,7 @@ class ShopStats extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         _StatCard(
-          value: formatCount(shop.offerCount, locale: locale),
+          value: formatCount(offers ?? shop.offerCount, locale: locale),
           label: l10n.shopStatOffers,
         ),
         const SizedBox(width: 10),

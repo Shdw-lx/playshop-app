@@ -16,9 +16,26 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
   final avatar = _str(author['avatarUrl']);
   final product = m['product'];
   final media = m['media'];
+  // Une vidéo : on garde son adresse, et son aperçu sert d'image.
+  final images = <String>[];
+  String? videoUrl;
+  if (media is List) {
+    for (final x in media) {
+      if (x is! Map) continue;
+      final url = _str(x['url']);
+      if (x['kind']?.toString().toUpperCase() == 'VIDEO') {
+        if (url != null) videoUrl ??= absoluteUrl(dio, url);
+        final thumb = _str(x['thumbnailUrl']);
+        if (thumb != null) images.add(absoluteUrl(dio, thumb));
+      } else if (url != null) {
+        images.add(absoluteUrl(dio, url));
+      }
+    }
+  }
   return Post(
     id: m['id'] as String,
     authorId: _str(author['id']),
+    authorIsShop: _str(author['type']) == 'SHOP',
     authorName: _str(author['name']) ?? '',
     authorHandle: _str(author['handle']),
     authorAvatarUrl: avatar == null ? null : absoluteUrl(dio, avatar),
@@ -26,14 +43,8 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
     createdAt:
         DateTime.tryParse(_str(m['createdAt']) ?? '')?.toLocal() ??
         DateTime.fromMillisecondsSinceEpoch(0),
-    imageUrls: [
-      if (media is List)
-        for (final x in media)
-          if (x is Map &&
-              _str(x['url']) != null &&
-              x['kind']?.toString().toUpperCase() != 'VIDEO')
-            absoluteUrl(dio, _str(x['url'])!),
-    ],
+    imageUrls: images,
+    videoUrl: videoUrl,
     product: product is Map ? _product(Map.from(product), dio) : null,
     likeCount: (m['likeCount'] as num?)?.toInt() ?? 0,
     commentCount: (m['commentCount'] as num?)?.toInt() ?? 0,

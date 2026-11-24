@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/features/auth/data/handle_checker.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_fields.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_handle_status.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
+import 'package:playshop_app/shared/widgets/ps_country_field.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 
 /// Formulaire « Modifier le profil » : champs de la maquette d'origine.
@@ -24,6 +27,9 @@ class ProfileEditForm extends StatelessWidget {
     required this.onPickAvatar,
     required this.onPickBanner,
     required this.onSave,
+    required this.countryCode,
+    required this.onCountry,
+    required this.handleChecker,
   });
 
   final GlobalKey<FormState> formKey;
@@ -39,6 +45,9 @@ class ProfileEditForm extends StatelessWidget {
   final VoidCallback onPickAvatar;
   final VoidCallback onPickBanner;
   final VoidCallback onSave;
+  final String? countryCode;
+  final ValueChanged<String> onCountry;
+  final HandleChecker handleChecker;
 
   // Mêmes règles que le serveur : 3 à 30 caractères, sans « . » ni « _ »
   // au début ou à la fin.
@@ -90,6 +99,7 @@ class ProfileEditForm extends StatelessWidget {
               validator: (value) => Validators.required(value)?.message(l10n),
             ),
           ),
+          HandleStatusLine(checker: handleChecker),
           const SizedBox(height: 10),
           ProfileLabeledField(
             label: l10n.editHandleLabel,
@@ -131,15 +141,15 @@ class ProfileEditForm extends StatelessWidget {
           const SizedBox(height: 10),
           ProfileLabeledField(
             label: l10n.editCountryLabel,
-            field: PsTextField(
+            field: PsCountryField(
               controller: country,
               hint: l10n.editCountryLabel,
-              icon: Icons.location_on_outlined,
-              textInputAction: TextInputAction.done,
-              textCapitalization: TextCapitalization.words,
-              maxLength: 60,
               enabled: !saving,
-              onSubmitted: (_) => onSave(),
+              onPicked: onCountry,
+              // Un ancien texte libre n'est pas un pays : à re-choisir.
+              validator: (v) => (v ?? '').isEmpty || countryCode != null
+                  ? null
+                  : l10n.editCountryPick,
             ),
           ),
           AuthErrorBanner(message: error),

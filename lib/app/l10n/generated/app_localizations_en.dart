@@ -1140,4 +1140,199 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileEmptyPostsPublic => 'No posts yet.';
+
+  @override
+  String get editHandleChecking => 'Checking…';
+
+  @override
+  String get editHandleAvailable => 'Username available';
+
+  @override
+  String get editHandleReserved => 'This username is reserved.';
+
+  @override
+  String get editCountryPick => 'Pick a country from the list.';
+
+  @override
+  String get offerAnnounce => 'Announce in the feed';
+
+  @override
+  String get offerAnnounceHint => 'Add a note (optional)';
+
+  @override
+  String get offerAnnounceNote =>
+      'Others will see it once your shop is verified.';
+
+  @override
+  String get offerAnnouncePublish => 'Publish announcement';
+
+  @override
+  String get offerAnnounced => 'Announcement posted to the feed';
+
+  @override
+  String get createPostChooseTitle => 'What do you want to post?';
+
+  @override
+  String get createPostDetailsTitle => 'Details';
+
+  @override
+  String get createPostKindVideo => 'Video';
+
+  @override
+  String get createPostKindPhoto => 'Photo';
+
+  @override
+  String get createPostKindCarousel => 'Carousel';
+
+  @override
+  String get createPostKindText => 'Text';
+
+  @override
+  String get createPostChoose => 'Choose';
+
+  @override
+  String get createPostDrafts => 'Drafts';
+
+  @override
+  String get createPostSoon => 'Coming soon';
+
+  @override
+  String get createPostLinkedOffer => 'Linked offer';
+
+  @override
+  String get createPostLinkOffer => 'Link an offer';
+
+  @override
+  String get createPostNoOffer => 'Create an offer in your shop first.';
+
+  @override
+  String get createPostUnlinkOffer => 'Remove the offer';
+
+  @override
+  String get createPostVisibility => 'Visibility: Public';
+
+  @override
+  String get createPostPartnership => 'Paid partnership';
+
+  @override
+  String get createPostPartnershipSub => 'Shows the label on the post';
+
+  @override
+  String get createPostAddPhoto => 'Add a photo';
+
+  @override
+  String get createPostMaxPhotos => '3 photos maximum';
+
+  @override
+  String get createPostVideoPick => 'Choose a video';
+
+  @override
+  String get createPostVideoMax => '45 seconds maximum';
+
+  @override
+  String get createPostVideoTooLong => 'The video is longer than 45 seconds.';
+
+  @override
+  String get createPostVideoTooLarge => 'The video is too large.';
+
+  @override
+  String get createPostVideoError =>
+      'The video could not be processed. Try another file (MP4).';
+
+  @override
+  String get createPostVideoTimeout =>
+      'Video processing is taking too long. Try again shortly.';
+
+  @override
+  String get createPostVideoRemove => 'Remove the video';
+
+  @override
+  String get createPostUploading => 'Uploading… a video can take a moment.';
+
+  @override
+  String get carouselPrevious => 'Previous photo';
+
+  @override
+  String get carouselNext => 'Next photo';
+
+  @override
+  String get videoSoundOn => 'Turn sound on';
+
+  @override
+  String get videoSoundOff => 'Turn sound off';
+
+  @override
+  String get createPostTrimTitle => 'Choose the part to post';
+
+  @override
+  String get createPostTrimHint => 'Your video is over 45 s: keep up to 45 s.';
+
+  @override
+  String get studioAddSound => 'Add a sound';
+
+  @override
+  String get studioText => 'Text';
+
+  @override
+  String get studioVoice => 'Voice';
+
+  @override
+  String get studioFilters => 'Filters';
+
+  @override
+  String get studioSpeed => 'Speed';
+
+  @override
+  String get studioNext => 'Next';
+
+  @override
+  String get studioSequences => 'clip(s)';
+
+  @override
+  String get studioSplit => 'Split here';
+
+  @override
+  String get studioDeleteClip => 'Delete clip';
+
+  @override
+  String get studioTextHint => 'Your text';
+
+  @override
+  String get studioTextOk => 'OK';
+
+  @override
+  String get studioTextDelete => 'Delete';
+
+  @override
+  String get studioCancel => 'Cancel';
+
+  @override
+  String get studioEdit => 'Edit';
+
+  @override
+  String get studioFilterNone => 'None';
+
+  @override
+  String get studioFilterMono => 'Black & white';
+
+  @override
+  String get studioFilterWarm => 'Warm';
+
+  @override
+  String get studioFilterCool => 'Cool';
+
+  @override
+  String get studioFilterVivid => 'Vivid';
+
+  @override
+  String get createPostOffers => 'My offers';
+
+  @override
+  String get createPostOffersSub => 'View or create your products and services';
+
+  @override
+  String get profileMyCatalog => 'My catalog';
+
+  @override
+  String get profileMyCatalogSub => 'Your offers, in one tap';
 }

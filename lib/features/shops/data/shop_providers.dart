@@ -15,6 +15,8 @@ final shopCategoriesProvider = FutureProvider.autoDispose<List<ShopCategory>>(
 
 // Dépend de la session : déconnexion => les données sont jetées.
 final myShopsProvider = FutureProvider.autoDispose<List<Shop>>((ref) {
+  final session = ref.watch(sessionControllerProvider);
+  if (session != SessionStatus.signedIn) return const <Shop>[];
   ref.watch(sessionControllerProvider);
   return ref.watch(shopRepositoryProvider).myShops();
 });

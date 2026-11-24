@@ -92,7 +92,7 @@ class ShopImageSlot extends StatelessWidget {
               ),
             ),
           ),
-          Row(
+          Wrap(
             children: [
               TextButton(
                 onPressed: enabled ? onPick : null,

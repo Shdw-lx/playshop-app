@@ -31,7 +31,7 @@ class ProfilePostTile extends StatelessWidget {
         onTap: onTap,
         child: PsMediaFrame(
           gradient: gradients[index % gradients.length],
-          imageUrl: item?.imageUrls.firstOrNull,
+          imageUrl: item?.imageUrls.firstOrNull ?? item?.product?.thumbnailUrl,
           radius: 0,
           child: item == null
               ? null

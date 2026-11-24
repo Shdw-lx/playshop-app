@@ -121,6 +121,10 @@ class LocalProfileRepository implements ProfileRepository {
     await _store.write(m);
     return me();
   }
+
+  @override
+  Future<UsernameStatus> checkUsername(String username) async =>
+      UsernameStatus.available;
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {

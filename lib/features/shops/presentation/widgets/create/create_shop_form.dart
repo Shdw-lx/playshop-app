@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
+import 'package:playshop_app/shared/utils/country_name.dart';
 
 /// Tout ce que l'utilisateur saisit pour créer sa boutique, avec de quoi le
 /// garder (brouillon) et le reprendre.
@@ -50,6 +51,21 @@ class CreateShopForm {
         name: c['name'] as String,
         slug: c['slug'] as String,
       );
+    }
+  }
+
+  /// Modification : préremplit avec les valeurs actuelles de la boutique.
+  void fillFrom(Shop shop, BuildContext context) {
+    name.text = shop.name;
+    description.text = shop.description ?? '';
+    city.text = shop.city ?? '';
+    area.text = shop.area ?? '';
+    category = shop.category;
+    // Un ancien pays tapé à la main n'est pas un code : on le fait rechoisir.
+    final code = shop.country;
+    if (code != null && code.length == 2) {
+      countryCode = code.toUpperCase();
+      country.text = countryName(context, code);
     }
   }
 

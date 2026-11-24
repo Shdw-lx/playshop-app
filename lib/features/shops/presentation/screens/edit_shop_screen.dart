@@ -6,15 +6,12 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/shop_errors.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_form.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_header.dart';
-import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_steps.dart';
-import 'package:playshop_app/features/shops/presentation/widgets/edit/shop_image_slot.dart';
-import 'package:playshop_app/shared/utils/country_name.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/edit/edit_shop_body.dart';
 import 'package:playshop_app/shared/utils/pick_image.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
@@ -46,24 +43,6 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   void dispose() {
     _form.dispose();
     super.dispose();
-  }
-
-  /// Préremplit une seule fois, avec les valeurs actuelles.
-  void _init(Shop shop) {
-    if (_ready) return;
-    _ready = true;
-    _form
-      ..name.text = shop.name
-      ..description.text = shop.description ?? ''
-      ..city.text = shop.city ?? ''
-      ..area.text = shop.area ?? ''
-      ..category = shop.category;
-    // Un ancien pays tapé à la main n'est pas un code : on le fait rechoisir.
-    final code = shop.country;
-    if (code != null && code.length == 2) {
-      _form.countryCode = code.toUpperCase();
-      _form.country.text = countryName(context, code);
-    }
   }
 
   void _close() {
@@ -102,6 +81,7 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   }
 
   void _remove({required bool logo}) => setState(() {
+    // Image choisie : on l'annule ; sinon on demande la suppression.
     if (logo) {
       _dropLogo = _logo == null;
       _logo = null;
@@ -114,13 +94,15 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   Future<void> _save() async {
     if (_saving) return;
     final l10n = AppLocalizations.of(context);
-    final detailsOk = _form.detailsKey.currentState?.validate() ?? false;
-    final placeOk = _form.placeKey.currentState?.validate() ?? false;
+    final ok = [
+      _form.detailsKey,
+      _form.placeKey,
+    ].map((k) => k.currentState?.validate() ?? false).toList();
     if (_form.category == null) {
       setState(() => _error = l10n.shopCategoryRequired);
       return;
     }
-    if (!detailsOk || !placeOk) return;
+    if (ok.contains(false)) return;
 
     setState(() {
       _saving = true;
@@ -149,75 +131,24 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   }
 
   Widget _content(Shop shop) {
-    _init(shop);
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ShopImageSlot(
-                  label: l10n.shopCoverLabel,
-                  aspectRatio: 16 / 7,
-                  bytes: _cover,
-                  url: _dropCover ? null : shop.bannerUrl,
-                  enabled: !_saving,
-                  onPick: () => _pick(logo: false),
-                  onRemove: () => _remove(logo: false),
-                ),
-                const SizedBox(height: 14),
-                ShopImageSlot(
-                  label: l10n.shopLogoLabel,
-                  aspectRatio: 1,
-                  width: 120,
-                  bytes: _logo,
-                  url: _dropLogo ? null : shop.logoUrl,
-                  enabled: !_saving,
-                  onPick: () => _pick(logo: true),
-                  onRemove: () => _remove(logo: true),
-                ),
-                const SizedBox(height: 24),
-                ShopDetailsStep(
-                  formKey: _form.detailsKey,
-                  name: _form.name,
-                  description: _form.description,
-                  category: _form.category,
-                  onCategory: (c) => setState(() => _form.category = c),
-                  enabled: !_saving,
-                ),
-                const SizedBox(height: 24),
-                ShopPlaceStep(
-                  formKey: _form.placeKey,
-                  city: _form.city,
-                  area: _form.area,
-                  country: _form.country,
-                  enabled: !_saving,
-                  onCountry: (code) => _form.countryCode = code,
-                ),
-              ],
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AuthErrorBanner(message: _error),
-              AuthSubmitButton(
-                label: l10n.editSave,
-                onPressed: _save,
-                loading: _saving,
-                showArrow: false,
-              ),
-            ],
-          ),
-        ),
-      ],
+    // Préremplit une seule fois, avec les valeurs actuelles.
+    if (!_ready) _form.fillFrom(shop, context);
+    _ready = true;
+    return EditShopBody(
+      shop: shop,
+      form: _form,
+      cover: _cover,
+      logo: _logo,
+      dropCover: _dropCover,
+      dropLogo: _dropLogo,
+      saving: _saving,
+      error: _error,
+      onPickCover: () => _pick(logo: false),
+      onPickLogo: () => _pick(logo: true),
+      onRemoveCover: () => _remove(logo: false),
+      onRemoveLogo: () => _remove(logo: true),
+      onCategory: (c) => setState(() => _form.category = c),
+      onSave: _save,
     );
   }
 
@@ -245,9 +176,7 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
                     CreateShopTopBar(
                       title: l10n.editShopTitle,
                       backLabel: l10n.actionGoBack,
-                      onBack: () {
-                        if (!_saving) _close();
-                      },
+                      onBack: () => _saving ? null : _close(),
                     ),
                     Expanded(
                       child: shop.when(

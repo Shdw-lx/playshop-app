@@ -13,6 +13,9 @@ import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_tabs.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/features/catalog/data/offer_providers.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_offers_tab.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_posts_tab.dart';
 
 /// Vitrine d'une boutique.
 class ShopScreen extends ConsumerStatefulWidget {
@@ -65,20 +68,20 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     final index = _tab.clamp(0, tabs.length - 1);
 
     final body = switch (tabs[index]) {
-      ShopTab.products => ShopEmptyTab(
-        icon: PsIconName.package,
-        message: l10n.shopEmptyProducts,
-      ),
-      ShopTab.services => ShopEmptyTab(
-        icon: PsIconName.briefcase,
-        message: l10n.shopEmptyServices,
-      ),
+      ShopTab.products => ShopOffersTab(shopId: shop.id, services: false),
+      ShopTab.services => ShopOffersTab(shopId: shop.id, services: true),
+      ShopTab.posts => ShopPostsTab(shopId: shop.id),
       ShopTab.reviews => ShopEmptyTab(
         icon: PsIconName.star,
         message: l10n.shopEmptyReviews,
       ),
       ShopTab.about => ShopAboutTab(shop: shop),
     };
+    final offerCount = ref
+        .watch(shopOffersProvider(shop.id))
+        .value
+        ?.where(isShownInShop)
+        .length;
 
     return CustomScrollView(
       slivers: [
@@ -103,7 +106,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   ShopStatusBanner(status: shop.status),
                 ],
                 const SizedBox(height: 18),
-                ShopStats(shop: shop),
+                ShopStats(shop: shop, offers: offerCount),
                 const SizedBox(height: 18),
                 ShopTabBar(
                   tabs: tabs,

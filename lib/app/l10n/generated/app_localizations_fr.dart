@@ -1151,4 +1151,202 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileEmptyPostsPublic => 'Aucune publication pour l\'instant.';
+
+  @override
+  String get editHandleChecking => 'Vérification…';
+
+  @override
+  String get editHandleAvailable => 'Pseudo disponible';
+
+  @override
+  String get editHandleReserved => 'Ce pseudo est réservé.';
+
+  @override
+  String get editCountryPick => 'Choisis un pays dans la liste.';
+
+  @override
+  String get offerAnnounce => 'Annoncer dans le fil';
+
+  @override
+  String get offerAnnounceHint => 'Ajoutez un mot (facultatif)';
+
+  @override
+  String get offerAnnounceNote =>
+      'Les autres la verront dès que votre boutique sera vérifiée.';
+
+  @override
+  String get offerAnnouncePublish => 'Publier l\'annonce';
+
+  @override
+  String get offerAnnounced => 'Annonce publiée dans le fil';
+
+  @override
+  String get createPostChooseTitle => 'Que veux-tu publier ?';
+
+  @override
+  String get createPostDetailsTitle => 'Détails';
+
+  @override
+  String get createPostKindVideo => 'Vidéo';
+
+  @override
+  String get createPostKindPhoto => 'Photo';
+
+  @override
+  String get createPostKindCarousel => 'Carrousel';
+
+  @override
+  String get createPostKindText => 'Texte';
+
+  @override
+  String get createPostChoose => 'Choisir';
+
+  @override
+  String get createPostDrafts => 'Brouillons';
+
+  @override
+  String get createPostSoon => 'Bientôt disponible';
+
+  @override
+  String get createPostLinkedOffer => 'Offre liée';
+
+  @override
+  String get createPostLinkOffer => 'Lier une offre';
+
+  @override
+  String get createPostNoOffer => 'Crée d\'abord une offre dans ta boutique.';
+
+  @override
+  String get createPostUnlinkOffer => 'Retirer l\'offre';
+
+  @override
+  String get createPostVisibility => 'Visibilité : Publique';
+
+  @override
+  String get createPostPartnership => 'Partenariat rémunéré';
+
+  @override
+  String get createPostPartnershipSub =>
+      'Affiche la mention sur la publication';
+
+  @override
+  String get createPostAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get createPostMaxPhotos => '3 photos maximum';
+
+  @override
+  String get createPostVideoPick => 'Choisir une vidéo';
+
+  @override
+  String get createPostVideoMax => '45 secondes maximum';
+
+  @override
+  String get createPostVideoTooLong => 'La vidéo dépasse 45 secondes.';
+
+  @override
+  String get createPostVideoTooLarge => 'La vidéo est trop volumineuse.';
+
+  @override
+  String get createPostVideoError =>
+      'La vidéo n\'a pas pu être traitée. Essaie un autre fichier (MP4).';
+
+  @override
+  String get createPostVideoTimeout =>
+      'Le traitement de la vidéo est trop long. Réessaie dans un instant.';
+
+  @override
+  String get createPostVideoRemove => 'Retirer la vidéo';
+
+  @override
+  String get createPostUploading =>
+      'Envoi en cours… une vidéo peut prendre un moment.';
+
+  @override
+  String get carouselPrevious => 'Photo précédente';
+
+  @override
+  String get carouselNext => 'Photo suivante';
+
+  @override
+  String get videoSoundOn => 'Activer le son';
+
+  @override
+  String get videoSoundOff => 'Couper le son';
+
+  @override
+  String get createPostTrimTitle => 'Choisis le passage à publier';
+
+  @override
+  String get createPostTrimHint =>
+      'Ta vidéo dépasse 45 s : garde-en 45 s au maximum.';
+
+  @override
+  String get studioAddSound => 'Ajouter un son';
+
+  @override
+  String get studioText => 'Texte';
+
+  @override
+  String get studioVoice => 'Voix';
+
+  @override
+  String get studioFilters => 'Filtres';
+
+  @override
+  String get studioSpeed => 'Vitesse';
+
+  @override
+  String get studioNext => 'Suivant';
+
+  @override
+  String get studioSequences => 'séquence(s)';
+
+  @override
+  String get studioSplit => 'Diviser ici';
+
+  @override
+  String get studioDeleteClip => 'Supprimer la séquence';
+
+  @override
+  String get studioTextHint => 'Ton texte';
+
+  @override
+  String get studioTextOk => 'OK';
+
+  @override
+  String get studioTextDelete => 'Supprimer';
+
+  @override
+  String get studioCancel => 'Annuler';
+
+  @override
+  String get studioEdit => 'Modifier';
+
+  @override
+  String get studioFilterNone => 'Aucun';
+
+  @override
+  String get studioFilterMono => 'Noir et blanc';
+
+  @override
+  String get studioFilterWarm => 'Chaud';
+
+  @override
+  String get studioFilterCool => 'Froid';
+
+  @override
+  String get studioFilterVivid => 'Vif';
+
+  @override
+  String get createPostOffers => 'Mes offres';
+
+  @override
+  String get createPostOffersSub => 'Voir ou créer tes produits et services';
+
+  @override
+  String get profileMyCatalog => 'Mon catalogue';
+
+  @override
+  String get profileMyCatalogSub => 'Tes offres, en un clic';
 }

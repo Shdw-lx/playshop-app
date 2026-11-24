@@ -12,6 +12,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_posts.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
+import 'package:playshop_app/shared/widgets/ps_shortcut_row.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_guest_view.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
@@ -137,6 +138,13 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
                   onTap: () => context.push(AppRoutes.statuses),
                   onMyShops: () => openMyShops(context),
                 ),
+                const SizedBox(height: 12),
+                PsShortcutRow(
+                  icon: Icons.sell_outlined,
+                  title: l10n.profileMyCatalog,
+                  subtitle: l10n.profileMyCatalogSub,
+                  onTap: () => context.push(AppRoutes.myOffers),
+                ),
                 const SizedBox(height: 18),
                 ProfileTabs(
                   selected: _tab,
@@ -150,7 +158,12 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
         if (_tab == 0)
           ProfilePostsSlivers(
             userId: profile?.id,
-            onPostTap: (p) => context.push(AppRoutes.postPath(p.id)),
+            onPostTap: (post) {
+              final uid = profile?.id;
+              if (uid != null) {
+                context.push(AppRoutes.userPostsPath(uid, start: post.id));
+              }
+            },
             onRetry: () => ref.invalidate(userPostsProvider),
           )
         else

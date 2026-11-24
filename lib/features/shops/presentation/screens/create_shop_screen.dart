@@ -9,6 +9,7 @@ import 'package:playshop_app/features/shops/presentation/shop_errors.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_form.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_layout.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_steps.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/create/shop_place_step.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Créer une boutique, en 3 étapes : type, présentation, lieu.

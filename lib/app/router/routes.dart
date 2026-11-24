@@ -22,6 +22,11 @@ abstract final class AppRoutes {
   static const favorites = '/profile/favorites';
   static const post = '/posts/:id';
   static String postPath(String id) => '/posts/$id';
+  static const postsViewer = '/view/:kind/:id';
+  static String userPostsPath(String userId, {String? start}) =>
+      '/view/user/$userId${start == null ? '' : '?start=$start'}';
+  static String shopPostsPath(String shopId, {String? start}) =>
+      '/view/shop/$shopId${start == null ? '' : '?start=$start'}';
   static const settings = '/profile/settings';
   static const statuses = '/profile/statuses';
   static const publicProfile = '/u/:username';

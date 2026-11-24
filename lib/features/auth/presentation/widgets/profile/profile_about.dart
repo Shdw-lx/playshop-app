@@ -4,6 +4,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_bits.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_country.dart';
 
 class ProfileAbout extends StatelessWidget {
   const ProfileAbout({
@@ -63,7 +64,11 @@ class ProfileAbout extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (p.bio != null) row(l10n.profileAboutBio, p.bio!),
-          if (p.country != null) row(l10n.profileAboutCountry, p.country!),
+          if (p.country != null)
+            row(
+              l10n.profileAboutCountry,
+              profileCountryLabel(context, p.country)!,
+            ),
           if (p.memberSince != null)
             row(
               l10n.profileAboutMember,

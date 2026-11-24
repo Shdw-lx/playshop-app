@@ -25,6 +25,14 @@ final userPostsProvider = FutureProvider.autoDispose.family<List<Post>, String>(
   },
 );
 
+/// Publications d'une boutique (onglet de la vitrine) : première page.
+final shopPostsProvider = FutureProvider.autoDispose.family<List<Post>, String>(
+  (ref, shopId) async {
+    final page = await ref.watch(feedRepositoryProvider).byShop(shopId);
+    return page.items;
+  },
+);
+
 /// Le fil : pages successives + actions (publier, aimer, supprimer).
 class FeedController extends AsyncNotifier<List<Post>> {
   FeedRepository get _repo => ref.read(feedRepositoryProvider);

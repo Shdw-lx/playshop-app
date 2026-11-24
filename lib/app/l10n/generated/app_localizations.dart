@@ -2239,6 +2239,390 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune publication pour l\'instant.'**
   String get profileEmptyPostsPublic;
+
+  /// No description provided for @editHandleChecking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification…'**
+  String get editHandleChecking;
+
+  /// No description provided for @editHandleAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pseudo disponible'**
+  String get editHandleAvailable;
+
+  /// No description provided for @editHandleReserved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce pseudo est réservé.'**
+  String get editHandleReserved;
+
+  /// No description provided for @editCountryPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un pays dans la liste.'**
+  String get editCountryPick;
+
+  /// No description provided for @offerAnnounce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annoncer dans le fil'**
+  String get offerAnnounce;
+
+  /// No description provided for @offerAnnounceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un mot (facultatif)'**
+  String get offerAnnounceHint;
+
+  /// No description provided for @offerAnnounceNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les autres la verront dès que votre boutique sera vérifiée.'**
+  String get offerAnnounceNote;
+
+  /// No description provided for @offerAnnouncePublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier l\'annonce'**
+  String get offerAnnouncePublish;
+
+  /// No description provided for @offerAnnounced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonce publiée dans le fil'**
+  String get offerAnnounced;
+
+  /// No description provided for @createPostChooseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que veux-tu publier ?'**
+  String get createPostChooseTitle;
+
+  /// No description provided for @createPostDetailsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails'**
+  String get createPostDetailsTitle;
+
+  /// No description provided for @createPostKindVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo'**
+  String get createPostKindVideo;
+
+  /// No description provided for @createPostKindPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get createPostKindPhoto;
+
+  /// No description provided for @createPostKindCarousel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carrousel'**
+  String get createPostKindCarousel;
+
+  /// No description provided for @createPostKindText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get createPostKindText;
+
+  /// No description provided for @createPostChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir'**
+  String get createPostChoose;
+
+  /// No description provided for @createPostDrafts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillons'**
+  String get createPostDrafts;
+
+  /// No description provided for @createPostSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get createPostSoon;
+
+  /// No description provided for @createPostLinkedOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre liée'**
+  String get createPostLinkedOffer;
+
+  /// No description provided for @createPostLinkOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier une offre'**
+  String get createPostLinkOffer;
+
+  /// No description provided for @createPostNoOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée d\'abord une offre dans ta boutique.'**
+  String get createPostNoOffer;
+
+  /// No description provided for @createPostUnlinkOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'offre'**
+  String get createPostUnlinkOffer;
+
+  /// No description provided for @createPostVisibility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité : Publique'**
+  String get createPostVisibility;
+
+  /// No description provided for @createPostPartnership.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partenariat rémunéré'**
+  String get createPostPartnership;
+
+  /// No description provided for @createPostPartnershipSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche la mention sur la publication'**
+  String get createPostPartnershipSub;
+
+  /// No description provided for @createPostAddPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get createPostAddPhoto;
+
+  /// No description provided for @createPostMaxPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 photos maximum'**
+  String get createPostMaxPhotos;
+
+  /// No description provided for @createPostVideoPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une vidéo'**
+  String get createPostVideoPick;
+
+  /// No description provided for @createPostVideoMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'45 secondes maximum'**
+  String get createPostVideoMax;
+
+  /// No description provided for @createPostVideoTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'La vidéo dépasse 45 secondes.'**
+  String get createPostVideoTooLong;
+
+  /// No description provided for @createPostVideoTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'La vidéo est trop volumineuse.'**
+  String get createPostVideoTooLarge;
+
+  /// No description provided for @createPostVideoError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La vidéo n\'a pas pu être traitée. Essaie un autre fichier (MP4).'**
+  String get createPostVideoError;
+
+  /// No description provided for @createPostVideoTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le traitement de la vidéo est trop long. Réessaie dans un instant.'**
+  String get createPostVideoTimeout;
+
+  /// No description provided for @createPostVideoRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la vidéo'**
+  String get createPostVideoRemove;
+
+  /// No description provided for @createPostUploading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi en cours… une vidéo peut prendre un moment.'**
+  String get createPostUploading;
+
+  /// No description provided for @carouselPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo précédente'**
+  String get carouselPrevious;
+
+  /// No description provided for @carouselNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo suivante'**
+  String get carouselNext;
+
+  /// No description provided for @videoSoundOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le son'**
+  String get videoSoundOn;
+
+  /// No description provided for @videoSoundOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couper le son'**
+  String get videoSoundOff;
+
+  /// No description provided for @createPostTrimTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis le passage à publier'**
+  String get createPostTrimTitle;
+
+  /// No description provided for @createPostTrimHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta vidéo dépasse 45 s : garde-en 45 s au maximum.'**
+  String get createPostTrimHint;
+
+  /// No description provided for @studioAddSound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un son'**
+  String get studioAddSound;
+
+  /// No description provided for @studioText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get studioText;
+
+  /// No description provided for @studioVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix'**
+  String get studioVoice;
+
+  /// No description provided for @studioFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get studioFilters;
+
+  /// No description provided for @studioSpeed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse'**
+  String get studioSpeed;
+
+  /// No description provided for @studioNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get studioNext;
+
+  /// No description provided for @studioSequences.
+  ///
+  /// In fr, this message translates to:
+  /// **'séquence(s)'**
+  String get studioSequences;
+
+  /// No description provided for @studioSplit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diviser ici'**
+  String get studioSplit;
+
+  /// No description provided for @studioDeleteClip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la séquence'**
+  String get studioDeleteClip;
+
+  /// No description provided for @studioTextHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton texte'**
+  String get studioTextHint;
+
+  /// No description provided for @studioTextOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'OK'**
+  String get studioTextOk;
+
+  /// No description provided for @studioTextDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get studioTextDelete;
+
+  /// No description provided for @studioCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get studioCancel;
+
+  /// No description provided for @studioEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get studioEdit;
+
+  /// No description provided for @studioFilterNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get studioFilterNone;
+
+  /// No description provided for @studioFilterMono.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noir et blanc'**
+  String get studioFilterMono;
+
+  /// No description provided for @studioFilterWarm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaud'**
+  String get studioFilterWarm;
+
+  /// No description provided for @studioFilterCool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Froid'**
+  String get studioFilterCool;
+
+  /// No description provided for @studioFilterVivid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vif'**
+  String get studioFilterVivid;
+
+  /// No description provided for @createPostOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes offres'**
+  String get createPostOffers;
+
+  /// No description provided for @createPostOffersSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ou créer tes produits et services'**
+  String get createPostOffersSub;
+
+  /// No description provided for @profileMyCatalog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon catalogue'**
+  String get profileMyCatalog;
+
+  /// No description provided for @profileMyCatalogSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes offres, en un clic'**
+  String get profileMyCatalogSub;
 }
 
 class _AppLocalizationsDelegate

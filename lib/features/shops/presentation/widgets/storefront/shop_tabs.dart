@@ -3,13 +3,14 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 
-enum ShopTab { products, services, reviews, about }
+enum ShopTab { products, services, posts, reviews, about }
 
 /// Les onglets dépendent du type : pas de « Services » pour une boutique de
 /// produits, pas de « Produits » pour une boutique de services.
 List<ShopTab> tabsFor(ShopKind kind) => [
   if (kind != ShopKind.services) ShopTab.products,
   if (kind != ShopKind.products) ShopTab.services,
+  ShopTab.posts,
   ShopTab.reviews,
   ShopTab.about,
 ];
@@ -18,6 +19,7 @@ extension ShopTabUi on ShopTab {
   String label(AppLocalizations l) => switch (this) {
     ShopTab.products => l.shopTabProducts,
     ShopTab.services => l.shopTabServices,
+    ShopTab.posts => l.profilePosts,
     ShopTab.reviews => l.shopTabReviews,
     ShopTab.about => l.shopTabAbout,
   };

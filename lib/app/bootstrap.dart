@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +33,12 @@ Future<void> bootstrap(AppConfig config) async {
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: const PlayShopApp(),
+        retry: (count, error) {
+          if (error is DioException && error.response == null && count < 3) {
+            return Duration(seconds: 1 << count);
+          }
+          return null;
+        },
       ),
     );
   }, (error, stack) => _report(error, stack, config));

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:playshop_app/core/network/api_endpoints.dart';
 import 'package:playshop_app/features/feed/data/post_mapper.dart';
@@ -19,6 +21,10 @@ class DioFeedRepository implements FeedRepository {
   @override
   Future<FeedPage> byUser(String userId, {String? cursor}) =>
       _page(ApiEndpoints.userPosts(userId), cursor);
+
+  @override
+  Future<FeedPage> byShop(String shopId, {String? cursor}) =>
+      _page(ApiEndpoints.shopPosts(shopId), cursor);
 
   Future<FeedPage> _page(String path, String? cursor) async {
     final res = await _dio.get<Map<String, dynamic>>(
@@ -47,14 +53,36 @@ class DioFeedRepository implements FeedRepository {
 
   @override
   Future<Post> create(PostDraft draft) async {
-    final bytes = draft.imageBytes;
-    final mediaIds = bytes == null
+    final video = draft.video;
+    final mediaIds = video != null
+        ? [
+            (await _media.uploadVideo(
+              bytes: video.bytes,
+              name: video.name,
+              mime: video.mime,
+              start: video.edit == null
+                  ? null
+                  : video.edit!.clips.first.start.inMilliseconds / 1000,
+              end: video.edit == null
+                  ? null
+                  : video.edit!.clips.first.end.inMilliseconds / 1000,
+              edit: video.edit != null && !video.edit!.isSimple
+                  ? jsonEncode(video.edit!.toJson())
+                  : null,
+            )).id,
+          ]
+        : draft.images.isEmpty
         ? const <String>[]
-        : await _media.uploadImages([bytes]);
+        : await _media.uploadImages(draft.images);
     final text = draft.text.trim();
     final res = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.posts,
-      data: {if (text.isNotEmpty) 'text': text, 'mediaIds': mediaIds},
+      data: {
+        if (text.isNotEmpty) 'text': text,
+        'mediaIds': mediaIds,
+        'shopId': ?draft.shopId,
+        'productId': ?draft.productId,
+      },
     );
     return postFromJson(res.data ?? const {}, _dio);
   }

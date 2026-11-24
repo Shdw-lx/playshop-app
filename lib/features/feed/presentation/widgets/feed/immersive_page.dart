@@ -7,13 +7,13 @@ import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/share_sheet.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/open_author.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_sheet.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_caption.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_gallery.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_options_sheet.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_rail.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_product_strip.dart';
@@ -24,23 +24,32 @@ import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Une page plein écran du fil immersif (maquette 08).
 class ImmersivePage extends ConsumerWidget {
-  const ImmersivePage({super.key, required this.post});
+  const ImmersivePage({
+    super.key,
+    required this.post,
+    required this.onLike,
+    required this.onRemove,
+    required this.active,
+  });
 
   final Post post;
+  final VoidCallback onLike;
+  final Future<bool> Function() onRemove;
+  final bool active;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(feedControllerProvider.notifier);
     // Mes publications suivent mon profil (nom et avatar à jour).
     final me = post.isMine ? ref.watch(myProfileProvider).value : null;
     final name = me?.displayName ?? post.authorName;
     final image = post.imageUrls.isEmpty ? null : post.imageUrls.first;
+    final hasMedia = image != null || post.videoUrl != null;
     final product = post.product;
     final l10n = AppLocalizations.of(context);
     final item = FavoriteRef.post(post.id);
     final saved = ref.watch(isFavoriteProvider(item.key));
 
-    void like() => controller.toggleLike(post.id);
+    void like() => onLike();
     Future<void> deletePost() async {
       final ok = await confirmDestructive(
         context,
@@ -48,7 +57,7 @@ class ImmersivePage extends ConsumerWidget {
         confirmLabel: l10n.postDelete,
       );
       if (!ok) return;
-      final done = await controller.remove(post.id);
+      final done = await onRemove();
       if (!done && context.mounted) {
         PsToast.error(context, l10n.postDeleteError);
       }
@@ -66,8 +75,8 @@ class ImmersivePage extends ConsumerWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            ImmersiveMedia(id: post.id, url: image),
-            if (image == null && post.text.isNotEmpty)
+            ImmersiveGallery(post: post, active: active),
+            if (!hasMedia && post.text.isNotEmpty)
               Center(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(28, 90, 28, 200),
@@ -142,7 +151,7 @@ class ImmersivePage extends ConsumerWidget {
             onFollow: () => showComingSoon(context),
             onMore: options,
           ),
-          if (image != null && post.text.isNotEmpty) ImmersiveText(post.text),
+          if (hasMedia && post.text.isNotEmpty) ImmersiveText(post.text),
           if (product != null) PostProductStrip(product: product),
         ],
       ),

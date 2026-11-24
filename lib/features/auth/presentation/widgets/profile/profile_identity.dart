@@ -3,6 +3,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_bits.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_country.dart';
 
 class ProfileIdentity extends StatelessWidget {
   const ProfileIdentity({
@@ -32,7 +33,7 @@ class ProfileIdentity extends StatelessWidget {
 
     final subtitle = [
       if (p.handle != null) '@${p.handle}',
-      if (p.country != null) p.country!,
+      if (p.country != null) profileCountryLabel(context, p.country)!,
     ].join(' · ');
 
     return Column(

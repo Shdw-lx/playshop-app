@@ -119,7 +119,12 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
         ProfilePostsSlivers(
           userId: widget.userId ?? p?.id,
           mine: false,
-          onPostTap: (post) => context.push(AppRoutes.postPath(post.id)),
+          onPostTap: (post) {
+            final uid = p?.id;
+            if (uid != null) {
+              context.push(AppRoutes.userPostsPath(uid, start: post.id));
+            }
+          },
           onRetry: () {},
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 28)),

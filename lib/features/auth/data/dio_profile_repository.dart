@@ -50,6 +50,24 @@ class DioProfileRepository implements ProfileRepository {
   }
 
   @override
+  Future<UsernameStatus> checkUsername(String username) async {
+    try {
+      final res = await _dio.get<Map<String, dynamic>>(
+        ApiEndpoints.usernameAvailable,
+        queryParameters: {'username': username},
+      );
+      final data = res.data ?? const {};
+      if (data['available'] == true) return UsernameStatus.available;
+      final reason = '${data['reason']}'.toUpperCase();
+      if (reason.contains('RESERVED')) return UsernameStatus.reserved;
+      if (reason.contains('INVALID')) return UsernameStatus.invalid;
+      return UsernameStatus.taken;
+    } on DioException catch (e) {
+      throw _toException(e);
+    }
+  }
+
+  @override
   Future<UserProfile> updateMe(ProfileUpdate u) async {
     try {
       await _dio.put<Map<String, dynamic>>(
@@ -136,6 +154,12 @@ class DioProfileRepository implements ProfileRepository {
     }
     final data = e.response?.data;
     final code = data is Map ? '${data['code']}'.toUpperCase() : '';
+    if (code.contains('USERNAME_RESERVED')) {
+      return const ProfileException(ProfileErrorCode.usernameReserved);
+    }
+    if (code.contains('USERNAME_INVALID')) {
+      return const ProfileException(ProfileErrorCode.usernameInvalid);
+    }
     if (e.response?.statusCode == 409 || code.contains('USERNAME')) {
       return const ProfileException(ProfileErrorCode.usernameTaken);
     }
