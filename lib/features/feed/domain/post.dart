@@ -58,6 +58,21 @@ class PostVideo {
   );
 }
 
+/// Le son posé sur une publication.
+class PostSound {
+  const PostSound({
+    required this.title,
+    required this.artist,
+    required this.url,
+  });
+
+  final String title;
+  final String artist;
+  final String url;
+
+  String get label => artist.isEmpty ? title : '$title · $artist';
+}
+
 /// Une publication du fil.
 class Post {
   const Post({
@@ -76,6 +91,7 @@ class Post {
     this.isMine = false,
     this.authorId,
     this.videoUrl,
+    this.sound,
   });
 
   final String id;
@@ -93,6 +109,7 @@ class Post {
   final bool isMine;
   final String? authorId;
   final String? videoUrl;
+  final PostSound? sound;
 
   Post copyWith({int? likeCount, bool? likedByMe, int? commentCount}) => Post(
     id: id,
@@ -109,6 +126,7 @@ class Post {
     likedByMe: likedByMe ?? this.likedByMe,
     isMine: isMine,
     videoUrl: videoUrl,
+    sound: sound,
   );
 }
 
@@ -124,12 +142,14 @@ class PostDraft {
     this.video,
     this.shopId,
     this.productId,
+    this.soundId,
   });
   final String text;
   final List<Uint8List> images;
   final PostVideo? video;
   final String? shopId;
   final String? productId;
+  final String? soundId;
 
   bool get isEmpty =>
       text.trim().isEmpty &&

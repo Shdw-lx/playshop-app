@@ -4,6 +4,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/data/comment_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 
 /// Champ « Ajouter un commentaire » + bouton d'envoi.
 class CommentComposer extends ConsumerStatefulWidget {
@@ -28,6 +29,8 @@ class _CommentComposerState extends ConsumerState<CommentComposer> {
   Future<void> _send() async {
     final text = _text.text.trim();
     if (text.isEmpty || _busy) return;
+    if (!await requireSignedIn(context, ref)) return;
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {

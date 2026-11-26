@@ -88,6 +88,7 @@ Future<void> showImmersiveOptions(
                 icon: Icons.flag_outlined,
                 title: l10n.immersiveReport,
                 body: l10n.immersiveReportBody,
+                danger: true,
               ),
             ],
             if (mine)

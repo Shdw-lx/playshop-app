@@ -5,6 +5,8 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_kind_picker.dart';
 import 'package:playshop_app/features/shops/data/discover_providers.dart';
+import 'package:playshop_app/features/shops/data/discover_filter.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_filter_sheet.dart';
 
 /// Filtres de la maquette 10 : Tout / Produits / Services / Gastronomie.
 class DiscoverFilters extends ConsumerWidget {
@@ -22,6 +24,11 @@ class DiscoverFilters extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
+          _Chip(
+            label: l10n.discoverFilters,
+            selected: ref.watch(discoverFilterProvider).isActive,
+            onTap: () => showDiscoverFilterSheet(context),
+          ),
           _Chip(
             label: l10n.discoverAll,
             selected: selected == null,

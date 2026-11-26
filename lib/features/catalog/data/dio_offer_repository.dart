@@ -108,8 +108,7 @@ class DioOfferRepository implements OfferRepository {
         if (d.trackStock && d.stockQuantity != null)
           'stockQuantity': d.stockQuantity,
         'mediaIds': mediaIds,
-        // Le fil réel arrive à l'étape suivante : pas d'annonce pour l'instant,
-        // sinon l'offre apparaîtrait en double.
+        // Le serveur publie l'annonce de l'offre dans le fil à la création.
         'announce': true,
       },
     );

@@ -70,16 +70,18 @@ class _ImmersiveCarouselState extends State<ImmersiveCarousel> {
         ),
         if (_index > 0)
           _Arrow(
-            alignment: const Alignment(-.75, -.3),
+            alignment: const Alignment(-1, -.4),
             icon: Icons.chevron_left_rounded,
             label: l10n.carouselPrevious,
+            left: true,
             onTap: () => _go(-1),
           ),
         if (_index < last)
           _Arrow(
-            alignment: const Alignment(.75, -.3),
+            alignment: const Alignment(1, -.4),
             icon: Icons.chevron_right_rounded,
             label: l10n.carouselNext,
+            left: false,
             onTap: () => _go(1),
           ),
       ],
@@ -87,38 +89,52 @@ class _ImmersiveCarouselState extends State<ImmersiveCarousel> {
   }
 }
 
+/// Onglet collé au bord de l'écran (pas un rond, pour ne pas être pris pour
+/// une action de la colonne de droite).
 class _Arrow extends StatelessWidget {
   const _Arrow({
     required this.alignment,
     required this.icon,
     required this.label,
+    required this.left,
     required this.onTap,
   });
 
   final Alignment alignment;
   final IconData icon;
   final String label;
+  final bool left;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: alignment,
-    child: Semantics(
-      button: true,
-      label: label,
-      child: Material(
-        color: Colors.black45,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: 44,
-            height: 44,
-            child: Icon(icon, color: Colors.white, size: 30),
+  Widget build(BuildContext context) {
+    const r = Radius.circular(22);
+    final shape = RoundedRectangleBorder(
+      borderRadius: left
+          ? const BorderRadius.horizontal(right: r)
+          : const BorderRadius.horizontal(left: r),
+    );
+    return Align(
+      alignment: alignment,
+      child: Semantics(
+        button: true,
+        label: label,
+        child: Material(
+          color: Colors.black38,
+          shape: shape,
+          child: InkWell(
+            customBorder: shape,
+            onTap: onTap,
+            // Un double tap sur la flèche ne doit pas « aimer » la publication.
+            onDoubleTap: () {},
+            child: SizedBox(
+              width: 30,
+              height: 64,
+              child: Icon(icon, color: Colors.white, size: 26),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -23,6 +23,7 @@ class ImmersiveGallery extends StatelessWidget {
         url: video,
         poster: post.imageUrls.firstOrNull,
         active: active,
+        sound: post.sound,
       );
     }
     if (post.imageUrls.length > 1) {

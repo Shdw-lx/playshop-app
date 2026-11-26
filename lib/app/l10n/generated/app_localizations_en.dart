@@ -475,7 +475,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createShopDone => 'Shop created.';
 
   @override
-  String get shopNotFound => 'This shop could not be found.';
+  String get shopNotFound =>
+      'This shop isn\'t available right now. It may still be under review.';
 
   @override
   String get shopVerified => 'Verified shop';
@@ -1335,4 +1336,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileMyCatalogSub => 'Your offers, in one tap';
+
+  @override
+  String get offerCategoryTitle => 'Category';
+
+  @override
+  String get offerSizesTitle => 'Variants: sizes';
+
+  @override
+  String get offerSizesClothes => 'Clothing';
+
+  @override
+  String get offerSizesShoes => 'Shoes';
+
+  @override
+  String get offerSizesOther => 'Other';
+
+  @override
+  String get offerSizesOne => 'One size';
+
+  @override
+  String get offerSizesDone => 'Done';
+
+  @override
+  String get offerSizesKidsShoes => 'Kids\' shoes';
+
+  @override
+  String get offerSizesCustomTitle => 'Other size';
+
+  @override
+  String get offerSizesCustomHint => 'E.g. 29';
+
+  @override
+  String get offerSizesAdd => 'Add';
+
+  @override
+  String get offerSizesLimit => '12 maximum';
+
+  @override
+  String get newOfferPortionsLabel => 'Portions';
+
+  @override
+  String get newOfferPortionsHint => 'Choose portions';
+
+  @override
+  String get offerPortionsTitle => 'Portions';
+
+  @override
+  String get offerPortionSmall => 'Small';
+
+  @override
+  String get offerPortionMedium => 'Medium';
+
+  @override
+  String get offerPortionLarge => 'Large';
+
+  @override
+  String get offerPortionFamily => 'Family';
+
+  @override
+  String get offerServicePricing => 'Pricing';
+
+  @override
+  String get offerServiceFixed => 'Fixed price';
+
+  @override
+  String get offerServiceQuote => 'On quote';
+
+  @override
+  String get offerServiceDuration => 'Duration and capacity';
+
+  @override
+  String get offerServicePlace => 'Place: in shop or at home';
+
+  @override
+  String get offerServiceCalendar => 'Calendar';
+
+  @override
+  String get soundSheetTitle => 'Add a sound';
+
+  @override
+  String get soundNone => 'No sound';
+
+  @override
+  String get soundImport => 'Import a sound';
+
+  @override
+  String get soundEmpty => 'No sounds yet. Import your own.';
+
+  @override
+  String get soundProcessing => 'Processing…';
+
+  @override
+  String get soundFailed => 'Processing failed';
+
+  @override
+  String get soundPickFile => 'Choose an audio file';
+
+  @override
+  String get soundTitle => 'Title';
+
+  @override
+  String get soundArtist => 'Artist';
+
+  @override
+  String get soundRights =>
+      'I confirm I have the rights to this sound (made by me, or use is permitted).';
+
+  @override
+  String get soundSend => 'Import';
+
+  @override
+  String get soundErrorTooLarge => 'This file is too large.';
+
+  @override
+  String get soundErrorFormat => 'This audio format isn\'t accepted.';
+
+  @override
+  String get soundErrorGeneric => 'Couldn\'t import this sound. Try again.';
+
+  @override
+  String get commentsLoadError => 'Couldn\'t load comments.';
+
+  @override
+  String get commentsRetry => 'Retry';
+
+  @override
+  String get discoverFilters => 'Filters';
+
+  @override
+  String get discoverPrice => 'Price';
+
+  @override
+  String get discoverOnlyAvailable => 'Available only';
+
+  @override
+  String get discoverReset => 'Reset';
+
+  @override
+  String discoverShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See $count results',
+      one: 'See 1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String discoverResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
 }

@@ -16,6 +16,7 @@ import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_r
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_thumb_strip.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 
 /// Maquette 09 : fiche d'une offre.
 class OfferScreen extends ConsumerStatefulWidget {
@@ -95,6 +96,9 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
   }
 
   Widget _detail(Offer offer) {
+    final favorite = ref.watch(
+      isFavoriteProvider(FavoriteRef.offer(widget.id).key),
+    );
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     // Les services n'ont pas de quantité. Le bouton affiche le total.
@@ -179,6 +183,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
               padding: const EdgeInsets.fromLTRB(8, 8, 12, 0),
               child: OfferTopBar(
                 onBack: _close,
+                favorite: favorite,
                 onFavorite: () =>
                     toggleFavorite(context, ref, FavoriteRef.offer(widget.id)),
               ),

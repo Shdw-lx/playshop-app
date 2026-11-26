@@ -4,24 +4,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Façon d'afficher le fil : liste de cartes ou plein écran (style TikTok).
 enum FeedLayout { list, immersive }
 
-/// Choix de l'utilisateur, gardé sur l'appareil.
+/// Choix de l'utilisateur, gardé sur l'appareil. Par défaut : plein écran.
 class FeedLayoutController extends Notifier<FeedLayout> {
   static const _key = 'settings.feedLayout';
 
   @override
-  FeedLayout build() {
-    _load();
-    return FeedLayout.list;
-  }
+  FeedLayout build() => FeedLayout.immersive;
 
-  Future<void> _load() async {
+  /// Relit le choix gardé. Appelée pendant le splash, avant l'ouverture du fil.
+  Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.getString(_key) == FeedLayout.immersive.name) {
-        state = FeedLayout.immersive;
+      final saved = prefs.getString(_key);
+      for (final layout in FeedLayout.values) {
+        if (layout.name == saved) state = layout;
       }
     } catch (_) {
-      // Pas de stockage disponible : on reste sur la liste.
+      // Pas de stockage disponible : on reste sur le plein écran.
     }
   }
 

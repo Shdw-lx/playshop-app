@@ -20,6 +20,9 @@ abstract final class AppRoutes {
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
   static const favorites = '/profile/favorites';
+  static const favoritesViewer = '/favorites/view';
+  static String favoritesViewerPath({String? start}) =>
+      start == null ? favoritesViewer : '$favoritesViewer?start=$start';
   static const post = '/posts/:id';
   static String postPath(String id) => '/posts/$id';
   static const postsViewer = '/view/:kind/:id';

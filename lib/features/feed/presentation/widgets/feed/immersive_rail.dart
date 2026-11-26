@@ -10,7 +10,7 @@ class ImmersiveRail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: 14,
+      spacing: 18,
       children: children,
     );
   }
@@ -41,9 +41,9 @@ class RailButton extends StatelessWidget {
       excludeSemantics: true,
       child: InkResponse(
         onTap: onTap,
-        radius: 32,
+        radius: 36,
         child: SizedBox(
-          width: 80,
+          width: 64,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -54,7 +54,7 @@ class RailButton extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                   shadows: [Shadow(blurRadius: 6, color: Colors.black87)],

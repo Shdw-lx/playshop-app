@@ -476,7 +476,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createShopDone => 'Boutique créée.';
 
   @override
-  String get shopNotFound => 'Cette boutique est introuvable.';
+  String get shopNotFound =>
+      'Cette boutique n\'est pas disponible pour le moment. Elle est peut-être en cours de vérification.';
 
   @override
   String get shopVerified => 'Boutique vérifiée';
@@ -1349,4 +1350,163 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileMyCatalogSub => 'Tes offres, en un clic';
+
+  @override
+  String get offerCategoryTitle => 'Catégorie';
+
+  @override
+  String get offerSizesTitle => 'Variantes : tailles';
+
+  @override
+  String get offerSizesClothes => 'Vêtements';
+
+  @override
+  String get offerSizesShoes => 'Chaussures';
+
+  @override
+  String get offerSizesOther => 'Autre';
+
+  @override
+  String get offerSizesOne => 'Taille unique';
+
+  @override
+  String get offerSizesDone => 'Valider';
+
+  @override
+  String get offerSizesKidsShoes => 'Chaussures enfants';
+
+  @override
+  String get offerSizesCustomTitle => 'Autre taille';
+
+  @override
+  String get offerSizesCustomHint => 'Ex. 29';
+
+  @override
+  String get offerSizesAdd => 'Ajouter';
+
+  @override
+  String get offerSizesLimit => '12 au maximum';
+
+  @override
+  String get newOfferPortionsLabel => 'Portions';
+
+  @override
+  String get newOfferPortionsHint => 'Choisir les portions';
+
+  @override
+  String get offerPortionsTitle => 'Portions';
+
+  @override
+  String get offerPortionSmall => 'Petite';
+
+  @override
+  String get offerPortionMedium => 'Moyenne';
+
+  @override
+  String get offerPortionLarge => 'Grande';
+
+  @override
+  String get offerPortionFamily => 'Familiale';
+
+  @override
+  String get offerServicePricing => 'Tarification';
+
+  @override
+  String get offerServiceFixed => 'Prix fixe';
+
+  @override
+  String get offerServiceQuote => 'Sur devis';
+
+  @override
+  String get offerServiceDuration => 'Durée et capacité';
+
+  @override
+  String get offerServicePlace => 'Lieu : en boutique ou à domicile';
+
+  @override
+  String get offerServiceCalendar => 'Calendrier';
+
+  @override
+  String get soundSheetTitle => 'Ajouter un son';
+
+  @override
+  String get soundNone => 'Sans son';
+
+  @override
+  String get soundImport => 'Importer un son';
+
+  @override
+  String get soundEmpty => 'Aucun son pour le moment. Importe le tien.';
+
+  @override
+  String get soundProcessing => 'Traitement en cours…';
+
+  @override
+  String get soundFailed => 'Le traitement a échoué';
+
+  @override
+  String get soundPickFile => 'Choisir un fichier audio';
+
+  @override
+  String get soundTitle => 'Titre';
+
+  @override
+  String get soundArtist => 'Artiste';
+
+  @override
+  String get soundRights =>
+      'Je confirme avoir les droits sur ce son (créé par moi, ou utilisation autorisée).';
+
+  @override
+  String get soundSend => 'Importer';
+
+  @override
+  String get soundErrorTooLarge => 'Ce fichier est trop volumineux.';
+
+  @override
+  String get soundErrorFormat => 'Ce format audio n\'est pas accepté.';
+
+  @override
+  String get soundErrorGeneric => 'Impossible d\'importer ce son. Réessaie.';
+
+  @override
+  String get commentsLoadError => 'Impossible de charger les commentaires.';
+
+  @override
+  String get commentsRetry => 'Réessayer';
+
+  @override
+  String get discoverFilters => 'Filtres';
+
+  @override
+  String get discoverPrice => 'Prix';
+
+  @override
+  String get discoverOnlyAvailable => 'Disponible seulement';
+
+  @override
+  String get discoverReset => 'Réinitialiser';
+
+  @override
+  String discoverShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir $count résultats',
+      one: 'Voir 1 résultat',
+      zero: 'Aucun résultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String discoverResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count résultats',
+      one: '1 résultat',
+    );
+    return '$_temp0';
+  }
 }

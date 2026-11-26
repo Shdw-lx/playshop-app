@@ -102,14 +102,14 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
               name: _name.text,
               category: _category.text,
               price: int.parse(_price.text.trim()),
-              sizes: _kind == OfferKind.product
+              sizes: _kind != OfferKind.service
                   ? [
                       for (final s in _sizes.text.split(','))
                         if (s.trim().isNotEmpty) s.trim(),
                     ]
                   : const [],
-              trackStock: _trackStock,
-              stockQuantity: _trackStock
+              trackStock: _kind != OfferKind.service && _trackStock,
+              stockQuantity: _kind != OfferKind.service && _trackStock
                   ? int.tryParse(_stock.text.trim())
                   : null,
               photos: List.of(_photos),

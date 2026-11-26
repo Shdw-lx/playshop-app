@@ -16,11 +16,13 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_f
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_gallery.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_options_sheet.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_rail.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_sound_pill.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_product_strip.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 
 /// Une page plein écran du fil immersif (maquette 08).
 class ImmersivePage extends ConsumerWidget {
@@ -49,7 +51,11 @@ class ImmersivePage extends ConsumerWidget {
     final item = FavoriteRef.post(post.id);
     final saved = ref.watch(isFavoriteProvider(item.key));
 
-    void like() => onLike();
+    Future<void> like() async {
+      if (!await requireSignedIn(context, ref)) return;
+      onLike();
+    }
+
     Future<void> deletePost() async {
       final ok = await confirmDestructive(
         context,
@@ -103,20 +109,23 @@ class ImmersivePage extends ConsumerWidget {
             label: l10n.postLike,
             count: post.likeCount,
             onTap: like,
-            icon: PsIcon(PsIconName.love, outlined: !post.likedByMe, size: 30),
+            icon: PsIcon(PsIconName.love, outlined: !post.likedByMe, size: 34),
           ),
           RailButton(
             label: l10n.postComment,
             count: post.commentCount,
             onTap: () => showCommentsSheet(context, post.id),
-            icon: const PsIcon(PsIconName.chat, outlined: true, size: 30),
+            icon: const PsIcon(PsIconName.chat, outlined: true, size: 34),
           ),
           RailButton(
             label: l10n.immersiveSave,
-            onTap: () => toggleFavorite(context, ref, item),
+            onTap: () async {
+              if (!await requireSignedIn(context, ref)) return;
+              if (context.mounted) toggleFavorite(context, ref, item);
+            },
             icon: Icon(
               saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-              size: 30,
+              size: 34,
               color: Colors.white,
             ),
           ),
@@ -127,7 +136,7 @@ class ImmersivePage extends ConsumerWidget {
               path: AppRoutes.postPath(post.id),
               item: item,
             ),
-            icon: const PsIcon(PsIconName.share, outlined: true, size: 30),
+            icon: const PsIcon(PsIconName.share, outlined: true, size: 34),
           ),
         ],
       ),
@@ -148,10 +157,14 @@ class ImmersivePage extends ConsumerWidget {
             showFollow: !post.isMine,
             // Mon profil ; celui d'un autre utilisateur viendra plus tard.
             onOpen: () => openAuthorProfile(context, post),
-            onFollow: () => showComingSoon(context),
+            onFollow: () async {
+              if (!await requireSignedIn(context, ref)) return;
+              if (context.mounted) showComingSoon(context);
+            },
             onMore: options,
           ),
           if (hasMedia && post.text.isNotEmpty) ImmersiveText(post.text),
+          if (post.sound != null) ImmersiveSoundPill(post.sound!.label),
           if (product != null) PostProductStrip(product: product),
         ],
       ),

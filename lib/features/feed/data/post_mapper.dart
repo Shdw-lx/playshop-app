@@ -32,6 +32,15 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
       }
     }
   }
+  final s = m['sound'];
+  PostSound? sound;
+  if (s is Map && s['url'] is String && (s['url'] as String).isNotEmpty) {
+    sound = PostSound(
+      title: _str(s['title']) ?? '',
+      artist: _str(s['artist']) ?? '',
+      url: absoluteUrl(dio, s['url'] as String),
+    );
+  }
   return Post(
     id: m['id'] as String,
     authorId: _str(author['id']),
@@ -45,6 +54,7 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
         DateTime.fromMillisecondsSinceEpoch(0),
     imageUrls: images,
     videoUrl: videoUrl,
+    sound: sound,
     product: product is Map ? _product(Map.from(product), dio) : null,
     likeCount: (m['likeCount'] as num?)?.toInt() ?? 0,
     commentCount: (m['commentCount'] as num?)?.toInt() ?? 0,

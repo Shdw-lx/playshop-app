@@ -1,13 +1,14 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
-import 'package:video_player/video_player.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:video_player/video_player.dart';
 
-/// Vidéo en boucle, jouée seulement quand sa page est à l'écran.
-/// Toucher = pause (⏸ affiché) / lecture (▶ qui s'efface). Sur le web elle
-/// démarre sans le son (les navigateurs l'imposent).
+/// Vidéo en boucle, jouée seulement quand sa page est à l'écran, avec le son
+/// qu'on lui a posé dessus. Toucher = pause (⏸ affiché) / lecture (▶ qui
+/// s'efface). Sur le web elle démarre sans le son (imposé par les navigateurs).
 class ImmersiveVideo extends StatefulWidget {
   const ImmersiveVideo({
     super.key,
@@ -15,24 +16,29 @@ class ImmersiveVideo extends StatefulWidget {
     required this.url,
     required this.poster,
     required this.active,
+    this.sound,
   });
 
   final String postId;
   final String url;
   final String? poster;
   final bool active;
+  final PostSound? sound;
 
   @override
   State<ImmersiveVideo> createState() => _ImmersiveVideoState();
 }
 
 class _ImmersiveVideoState extends State<ImmersiveVideo> {
-  VideoPlayerController? _c;
+  VideoPlayerController? _c; // la vidéo
+  VideoPlayerController? _a; // le son posé dessus (facultatif)
   bool _failed = false;
   bool _muted = kIsWeb;
   bool _pausedByUser = false;
   IconData? _icon;
   bool _iconVisible = false;
+
+  Iterable<VideoPlayerController> get _all => [?_c, ?_a];
 
   @override
   void initState() {
@@ -46,7 +52,8 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
     try {
       await c.initialize();
       await c.setLooping(true);
-      await c.setVolume(_muted ? 0 : 1);
+      await _startSound();
+      await _applyVolume();
       if (!mounted) return;
       setState(() {});
       _sync();
@@ -55,14 +62,39 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
     }
   }
 
+  Future<void> _startSound() async {
+    final s = widget.sound;
+    if (s == null) return;
+    final a = VideoPlayerController.networkUrl(Uri.parse(s.url));
+    try {
+      await a.initialize();
+      await a.setLooping(true);
+      _a = a;
+    } catch (_) {
+      await a.dispose(); // sans le son, la vidéo garde son audio
+    }
+  }
+
+  Future<void> _applyVolume() async {
+    final v = _muted ? 0.0 : 1.0;
+    await _c?.setVolume(_a == null ? v : 0);
+    await _a?.setVolume(v);
+  }
+
   void _sync() {
     final c = _c;
     if (c == null || !c.value.isInitialized) return;
     if (widget.active) {
-      if (!_pausedByUser) c.play();
+      if (!_pausedByUser) {
+        for (final p in _all) {
+          p.play();
+        }
+      }
     } else {
-      c.pause();
-      c.seekTo(Duration.zero);
+      for (final p in _all) {
+        p.pause();
+        p.seekTo(Duration.zero);
+      }
       _pausedByUser = false;
       _iconVisible = false;
     }
@@ -79,7 +111,9 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
 
   @override
   void dispose() {
-    _c?.dispose();
+    for (final p in _all) {
+      p.dispose();
+    }
     super.dispose();
   }
 
@@ -87,14 +121,18 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
     final c = _c;
     if (c == null || !c.value.isInitialized) return;
     if (c.value.isPlaying) {
-      c.pause();
+      for (final p in _all) {
+        p.pause();
+      }
       setState(() {
         _pausedByUser = true;
         _icon = Icons.pause_rounded;
         _iconVisible = true; // reste affiché tant que la vidéo est en pause
       });
     } else {
-      c.play();
+      for (final p in _all) {
+        p.play();
+      }
       setState(() {
         _pausedByUser = false;
         _icon = Icons.play_arrow_rounded;
@@ -108,7 +146,7 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
 
   void _toggleSound() {
     setState(() => _muted = !_muted);
-    _c?.setVolume(_muted ? 0 : 1);
+    _applyVolume();
   }
 
   @override
@@ -130,6 +168,7 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
               ),
             ),
           ),
+        // Au-dessus de la vidéo (sur le web, elle capte sinon les clics).
         if (ready)
           GestureDetector(behavior: HitTestBehavior.opaque, onTap: _toggle),
         if (ready)
@@ -154,7 +193,6 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
           SafeArea(
             child: Align(
               alignment: Alignment.topRight,
-              // Ajuste `top` pour la placer sous les trois points.
               child: Padding(
                 padding: const EdgeInsets.only(top: 64, right: 12),
                 child: Material(

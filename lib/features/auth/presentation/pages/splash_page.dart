@@ -8,11 +8,11 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/a11y/a11y.dart';
 import 'package:playshop_app/core/config/app_config.dart';
-import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/splash_glyphs.dart';
 import 'package:playshop_app/shared/widgets/ps_lattice.dart';
 import 'package:playshop_app/shared/widgets/fill_reveal_logo.dart';
 import 'package:playshop_app/features/auth/data/onboarding_store.dart';
+import 'package:playshop_app/app/startup/app_startup.dart';
 
 // ── Réglages visuels (relevés sur la maquette 01-splash ; à ajuster à l'œil) ──
 // Durée visible par l'utilisateur ≈ main + end + hold + exit ≈ 3,2 s.
@@ -70,6 +70,7 @@ class _SplashPageState extends ConsumerState<SplashPage>
   }
 
   Future<void> _run() async {
+    ref.read(appStartupProvider);
     await _playFill();
     if (!mounted || _hold) return;
     await Future<void>.delayed(_holdAfterFull);
@@ -85,6 +86,7 @@ class _SplashPageState extends ConsumerState<SplashPage>
     if (_reduceMotion) {
       _fill.value = 1;
       await Future<void>.delayed(const Duration(milliseconds: 800));
+      await _startupReady();
       return;
     }
     _fill.value = 0;
@@ -94,20 +96,15 @@ class _SplashPageState extends ConsumerState<SplashPage>
       curve: Curves.easeInOutCubic,
     );
     if (!mounted) return;
-    await _sessionReady();
+    await _startupReady();
     if (!mounted) return;
     await _fill.animateTo(1, duration: _fillEndDuration, curve: Curves.easeOut);
   }
 
-  Future<void> _sessionReady() async {
-    if (ref.read(sessionControllerProvider) != SessionStatus.unknown) return;
-    final done = Completer<void>();
-    final sub = ref.listenManual(sessionControllerProvider, (_, next) {
-      if (next != SessionStatus.unknown && !done.isCompleted) done.complete();
-    });
-    await done.future.timeout(const Duration(seconds: 5), onTimeout: () {});
-    sub.close();
-  }
+  /// Le « P » finit de se remplir quand la session, le fil et le profil sont chargés.
+  Future<void> _startupReady() => ref
+      .read(appStartupProvider.future)
+      .timeout(const Duration(seconds: 12), onTimeout: () {});
 
   @override
   void dispose() {

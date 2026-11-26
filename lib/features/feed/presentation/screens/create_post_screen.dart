@@ -22,6 +22,7 @@ import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 
 /// Création d'une publication (Board A, écrans 21 et 23).
 class CreatePostScreen extends ConsumerStatefulWidget {
@@ -53,6 +54,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   @override
   void initState() {
     super.initState();
+    Future.microtask(
+      () => ref.read(selectedSoundProvider.notifier).choose(null),
+    );
     _text.addListener(() => setState(() {}));
   }
 
@@ -141,6 +145,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
               video: _video,
               shopId: offer?.shopId,
               productId: offer?.id,
+              soundId: _video != null
+                  ? ref.read(selectedSoundProvider)?.id
+                  : null,
             ),
           );
       if (offer != null) ref.invalidate(shopPostsProvider(offer.shopId));

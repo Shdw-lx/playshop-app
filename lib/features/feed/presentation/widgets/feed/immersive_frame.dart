@@ -43,12 +43,20 @@ class ImmersiveFrame extends StatelessWidget {
         ),
         Positioned.fill(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 12, 16),
+            padding: const EdgeInsets.fromLTRB(16, 0, 6, 16),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Align(alignment: Alignment.centerRight, child: rail),
+                Align(
+                  alignment: Alignment.centerRight,
+                  // Même axe vertical que le bouton « … » du pied (48 px) :
+                  // la colonne fait 64 px, on la décale de (64 − 48) / 2.
+                  child: Transform.translate(
+                    offset: const Offset(8, 0),
+                    child: rail,
+                  ),
+                ),
                 const SizedBox(height: 14),
                 caption,
               ],

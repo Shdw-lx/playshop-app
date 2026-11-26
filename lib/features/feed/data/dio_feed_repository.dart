@@ -82,6 +82,7 @@ class DioFeedRepository implements FeedRepository {
         'mediaIds': mediaIds,
         'shopId': ?draft.shopId,
         'productId': ?draft.productId,
+        'soundId': ?draft.soundId,
       },
     );
     return postFromJson(res.data ?? const {}, _dio);

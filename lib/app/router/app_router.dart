@@ -18,6 +18,7 @@ import 'package:playshop_app/features/catalog/presentation/screens/catalog_scree
 import 'package:playshop_app/features/catalog/presentation/screens/my_offers_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
+import 'package:playshop_app/features/favorites/presentation/pages/favorite_posts_viewer_page.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/favorites_page.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';
 import 'package:playshop_app/features/feed/presentation/pages/post_detail_page.dart';
@@ -140,6 +141,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.favorites,
         builder: (context, state) => const FavoritesPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.favoritesViewer,
+        builder: (_, state) => FavoritePostsViewerPage(
+          initialId: state.uri.queryParameters['start'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.post,

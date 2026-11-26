@@ -38,6 +38,31 @@ class _CommentsSheet extends ConsumerWidget {
       if (comments.isLoading && items.isEmpty) {
         return const Center(child: CircularProgressIndicator());
       }
+      if (comments.hasError && items.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                Text(
+                  l10n.commentsLoadError,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 14.5,
+                    color: PsBrand.bodyText,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => ref.invalidate(commentsProvider(postId)),
+                  child: Text(l10n.commentsRetry),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
       if (items.isEmpty) {
         return Center(
           child: Padding(

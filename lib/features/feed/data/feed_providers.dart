@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
 import 'package:playshop_app/features/feed/data/dio_feed_repository.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
 
 final feedRepositoryProvider = Provider<FeedRepository>(
   (ref) => DioFeedRepository(
@@ -42,6 +45,12 @@ class FeedController extends AsyncNotifier<List<Post>> {
 
   @override
   Future<List<Post>> build() async {
+    final session = ref.watch(sessionControllerProvider);
+    if (session == SessionStatus.unknown) {
+      // Le jeton est en cours de relecture : on ne demande rien au serveur
+      // en visiteur. Quand la session change, `build` est relancé.
+      return Completer<List<Post>>().future;
+    }
     final page = await ref.watch(feedRepositoryProvider).feed();
     _cursor = page.nextCursor;
     return page.items;

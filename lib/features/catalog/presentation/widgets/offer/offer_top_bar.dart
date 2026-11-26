@@ -5,10 +5,16 @@ import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Retour à gauche, cœur à droite (si [onFavorite] est donné).
 class OfferTopBar extends StatelessWidget {
-  const OfferTopBar({super.key, required this.onBack, this.onFavorite});
+  const OfferTopBar({
+    super.key,
+    required this.onBack,
+    this.onFavorite,
+    this.favorite = false,
+  });
 
   final VoidCallback onBack;
   final VoidCallback? onFavorite;
+  final bool favorite;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +31,7 @@ class OfferTopBar extends StatelessWidget {
           Semantics(
             button: true,
             label: l10n.offerFavorite,
+            selected: favorite,
             excludeSemantics: true,
             child: InkResponse(
               onTap: onFavorite,
@@ -40,8 +47,12 @@ class OfferTopBar extends StatelessWidget {
                     color: Colors.black.withValues(alpha: .35),
                     border: Border.all(color: Colors.white24),
                   ),
-                  child: const Center(
-                    child: PsIcon(PsIconName.love, size: 20, outlined: true),
+                  child: Center(
+                    child: PsIcon(
+                      PsIconName.love,
+                      size: 20,
+                      outlined: !favorite,
+                    ),
                   ),
                 ),
               ),

@@ -35,10 +35,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final signedIn =
-        ref.watch(sessionControllerProvider) == SessionStatus.signedIn;
-    final immersive =
-        signedIn && ref.watch(feedLayoutProvider) == FeedLayout.immersive;
+    final session = ref.watch(sessionControllerProvider);
+    final signedIn = session == SessionStatus.signedIn;
+    // Immersif pour tout le monde (visiteurs compris), sauf réglage contraire.
+    final immersive = ref.watch(feedLayoutProvider) == FeedLayout.immersive;
 
     return Scaffold(
       backgroundColor: PsBrand.welcomeBackgroundMid,
@@ -48,7 +48,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             constraints: const BoxConstraints(maxWidth: 560),
             child: Stack(
               children: [
-                if (immersive)
+                if (session == SessionStatus.unknown)
+                  const SizedBox.shrink() // on attend la session : rien à montrer
+                else if (immersive)
                   const Positioned.fill(child: FeedImmersiveView())
                 else
                   _list(signedIn),

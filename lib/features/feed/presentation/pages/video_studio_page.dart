@@ -17,6 +17,7 @@ import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:video_player/video_player.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_stub.dart'
     if (dart.library.js_interop) 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_web.dart';
+import 'package:playshop_app/features/sounds/presentation/sound_sheet.dart';
 
 /// Studio de montage (Board A, écran 22). Renvoie la vidéo avec son montage.
 class VideoStudioPage extends StatefulWidget {
@@ -195,7 +196,7 @@ class _VideoStudioPageState extends State<VideoStudioPage> {
               children: [
                 StudioTopBar(
                   onBack: () => Navigator.of(context).pop(),
-                  onSound: () => showComingSoon(context),
+                  onSound: () => showSoundSheet(context),
                 ),
                 Expanded(
                   child: Align(

@@ -5,12 +5,11 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
-import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_tile.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
+import 'package:playshop_app/features/favorites/data/favorite_posts_controller.dart';
 
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
@@ -33,14 +32,8 @@ class FavoritesPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final keys = ref.watch(favoritesProvider);
-    final offers = {
-      for (final o
-          in ref.watch(offersProvider(const OfferQuery())).value ??
-              const <Offer>[])
-        o.id: o,
-    };
     final posts = {
-      for (final p in ref.watch(feedControllerProvider).value ?? const <Post>[])
+      for (final p in ref.watch(favoritePostsProvider).value ?? const <Post>[])
         p.id: p,
     };
 
@@ -51,7 +44,7 @@ class FavoritesPage extends ConsumerWidget {
       final kind = key.substring(0, sep);
       final id = key.substring(sep + 1);
       if (kind == FavoriteKind.offer.name) {
-        final o = offers[id];
+        final o = ref.watch(offerProvider(id)).value;
         if (o == null) continue;
         tiles.add(
           FavoriteTile(
@@ -72,7 +65,8 @@ class FavoritesPage extends ConsumerWidget {
             seed: p.id,
             url: p.imageUrls.firstOrNull,
             title: p.text.isEmpty ? p.authorName : p.text,
-            onTap: () => context.push(AppRoutes.postPath(p.id)),
+            onTap: () =>
+                context.push(AppRoutes.favoritesViewerPath(start: p.id)),
           ),
         );
       }

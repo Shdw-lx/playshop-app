@@ -5,11 +5,14 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
+import 'package:playshop_app/features/catalog/domain/offer.dart';
+import 'package:playshop_app/features/shops/data/discover_filter.dart';
 import 'package:playshop_app/features/shops/data/discover_providers.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_offer_tile.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_result_row.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
-/// Résultats : chargement, erreur, vide, grille d'offres.
+/// Résultats : chargement, erreur, vide, grille (10) ou liste filtrée (33).
 class DiscoverResults extends ConsumerWidget {
   const DiscoverResults({super.key});
 
@@ -17,6 +20,10 @@ class DiscoverResults extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final query = ref.watch(discoverQueryProvider);
+    final filter = ref.watch(discoverFilterProvider);
+    final searching = query.isActive || filter.isActive;
+
+    void open(Offer o) => context.push(AppRoutes.offerPath(o.id));
 
     return ref
         .watch(offersProvider(query))
@@ -30,16 +37,48 @@ class DiscoverResults extends ConsumerWidget {
           error: (_, _) => SliverToBoxAdapter(
             child: _Empty(title: l10n.feedErrorTitle, body: l10n.feedErrorBody),
           ),
-          data: (offers) {
+          data: (all) {
+            final offers = filter.apply(all);
             if (offers.isEmpty) {
               return SliverToBoxAdapter(
                 child: _Empty(
-                  title: query.isActive
+                  title: searching
                       ? l10n.discoverNoResultsTitle
                       : l10n.discoverEmptyTitle,
-                  body: query.isActive
+                  body: searching
                       ? l10n.discoverNoResultsBody
                       : l10n.discoverEmptyBody,
+                ),
+              );
+            }
+            if (searching) {
+              return SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Text(
+                          l10n.discoverResultsCount(offers.length),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: PsBrand.bodyText,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SliverList.separated(
+                      itemCount: offers.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (_, i) => DiscoverResultRow(
+                        key: ValueKey(offers[i].id),
+                        offer: offers[i],
+                        index: i,
+                        onTap: () => open(offers[i]),
+                      ),
+                    ),
+                  ],
                 ),
               );
             }
@@ -57,9 +96,7 @@ class DiscoverResults extends ConsumerWidget {
                     key: ValueKey(offers[i].id),
                     offer: offers[i],
                     index: i,
-                    // La fiche produit arrive à l'étape suivante.
-                    onTap: () =>
-                        context.push(AppRoutes.offerPath(offers[i].id)),
+                    onTap: () => open(offers[i]),
                   ),
                   childCount: offers.length,
                 ),

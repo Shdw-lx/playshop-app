@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopNotFound.
   ///
   /// In fr, this message translates to:
-  /// **'Cette boutique est introuvable.'**
+  /// **'Cette boutique n\'est pas disponible pour le moment. Elle est peut-être en cours de vérification.'**
   String get shopNotFound;
 
   /// No description provided for @shopVerified.
@@ -2623,6 +2623,288 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tes offres, en un clic'**
   String get profileMyCatalogSub;
+
+  /// No description provided for @offerCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get offerCategoryTitle;
+
+  /// No description provided for @offerSizesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes : tailles'**
+  String get offerSizesTitle;
+
+  /// No description provided for @offerSizesClothes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements'**
+  String get offerSizesClothes;
+
+  /// No description provided for @offerSizesShoes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaussures'**
+  String get offerSizesShoes;
+
+  /// No description provided for @offerSizesOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get offerSizesOther;
+
+  /// No description provided for @offerSizesOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille unique'**
+  String get offerSizesOne;
+
+  /// No description provided for @offerSizesDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get offerSizesDone;
+
+  /// No description provided for @offerSizesKidsShoes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaussures enfants'**
+  String get offerSizesKidsShoes;
+
+  /// No description provided for @offerSizesCustomTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre taille'**
+  String get offerSizesCustomTitle;
+
+  /// No description provided for @offerSizesCustomHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. 29'**
+  String get offerSizesCustomHint;
+
+  /// No description provided for @offerSizesAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get offerSizesAdd;
+
+  /// No description provided for @offerSizesLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 au maximum'**
+  String get offerSizesLimit;
+
+  /// No description provided for @newOfferPortionsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portions'**
+  String get newOfferPortionsLabel;
+
+  /// No description provided for @newOfferPortionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les portions'**
+  String get newOfferPortionsHint;
+
+  /// No description provided for @offerPortionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portions'**
+  String get offerPortionsTitle;
+
+  /// No description provided for @offerPortionSmall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petite'**
+  String get offerPortionSmall;
+
+  /// No description provided for @offerPortionMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne'**
+  String get offerPortionMedium;
+
+  /// No description provided for @offerPortionLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grande'**
+  String get offerPortionLarge;
+
+  /// No description provided for @offerPortionFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Familiale'**
+  String get offerPortionFamily;
+
+  /// No description provided for @offerServicePricing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarification'**
+  String get offerServicePricing;
+
+  /// No description provided for @offerServiceFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix fixe'**
+  String get offerServiceFixed;
+
+  /// No description provided for @offerServiceQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur devis'**
+  String get offerServiceQuote;
+
+  /// No description provided for @offerServiceDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée et capacité'**
+  String get offerServiceDuration;
+
+  /// No description provided for @offerServicePlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu : en boutique ou à domicile'**
+  String get offerServicePlace;
+
+  /// No description provided for @offerServiceCalendar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier'**
+  String get offerServiceCalendar;
+
+  /// No description provided for @soundSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un son'**
+  String get soundSheetTitle;
+
+  /// No description provided for @soundNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans son'**
+  String get soundNone;
+
+  /// No description provided for @soundImport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un son'**
+  String get soundImport;
+
+  /// No description provided for @soundEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun son pour le moment. Importe le tien.'**
+  String get soundEmpty;
+
+  /// No description provided for @soundProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traitement en cours…'**
+  String get soundProcessing;
+
+  /// No description provided for @soundFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le traitement a échoué'**
+  String get soundFailed;
+
+  /// No description provided for @soundPickFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier audio'**
+  String get soundPickFile;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get soundTitle;
+
+  /// No description provided for @soundArtist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artiste'**
+  String get soundArtist;
+
+  /// No description provided for @soundRights.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je confirme avoir les droits sur ce son (créé par moi, ou utilisation autorisée).'**
+  String get soundRights;
+
+  /// No description provided for @soundSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer'**
+  String get soundSend;
+
+  /// No description provided for @soundErrorTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier est trop volumineux.'**
+  String get soundErrorTooLarge;
+
+  /// No description provided for @soundErrorFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce format audio n\'est pas accepté.'**
+  String get soundErrorFormat;
+
+  /// No description provided for @soundErrorGeneric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'importer ce son. Réessaie.'**
+  String get soundErrorGeneric;
+
+  /// No description provided for @commentsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les commentaires.'**
+  String get commentsLoadError;
+
+  /// No description provided for @commentsRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get commentsRetry;
+
+  /// No description provided for @discoverFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get discoverFilters;
+
+  /// No description provided for @discoverPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get discoverPrice;
+
+  /// No description provided for @discoverOnlyAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible seulement'**
+  String get discoverOnlyAvailable;
+
+  /// No description provided for @discoverReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get discoverReset;
+
+  /// No description provided for @discoverShowResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun résultat} =1{Voir 1 résultat} other{Voir {count} résultats}}'**
+  String discoverShowResults(int count);
+
+  /// No description provided for @discoverResultsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 résultat} other{{count} résultats}}'**
+  String discoverResultsCount(int count);
 }
 
 class _AppLocalizationsDelegate

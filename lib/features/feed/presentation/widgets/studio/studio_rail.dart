@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 
 /// Retour et pastille « Ajouter un son ».
-class StudioTopBar extends StatelessWidget {
+class StudioTopBar extends ConsumerWidget {
   const StudioTopBar({super.key, required this.onBack, required this.onSound});
 
   final VoidCallback onBack;
   final VoidCallback onSound;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sound = ref.watch(selectedSoundProvider);
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
@@ -35,7 +38,9 @@ class StudioTopBar extends StatelessWidget {
                       vertical: 9,
                     ),
                     child: Text(
-                      '♪ ${l10n.studioAddSound}',
+                      '♪ ${sound?.label ?? l10n.studioAddSound}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Colors.white,

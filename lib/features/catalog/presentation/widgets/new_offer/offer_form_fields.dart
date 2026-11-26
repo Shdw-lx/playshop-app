@@ -5,9 +5,13 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_kind_picker.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_photos_field.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_pick_field.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_pick_sheets.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_service_fields.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_text_field.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_variants_field.dart';
 
-/// Tous les champs du formulaire « Nouveau produit ».
+/// Tous les champs du formulaire, adaptés au type d'offre.
 class OfferFormFields extends StatelessWidget {
   const OfferFormFields({
     super.key,
@@ -43,6 +47,7 @@ class OfferFormFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final service = kind == OfferKind.service;
     String? required(String? v) =>
         (v ?? '').trim().isEmpty ? l10n.offerFieldRequired : null;
     String? validPrice(String? v) {
@@ -56,7 +61,17 @@ class OfferFormFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        OfferKindPicker(selected: kind, onChanged: onKind),
+        OfferKindPicker(
+          selected: kind,
+          onChanged: (k) {
+            // Catégories et variantes d'un type ne valent pas pour un autre.
+            if (k != kind) {
+              category.clear();
+              sizes.clear();
+            }
+            onKind(k);
+          },
+        ),
         gap,
         OfferTextField(
           label: l10n.newOfferNameLabel,
@@ -65,11 +80,15 @@ class OfferFormFields extends StatelessWidget {
           validator: required,
         ),
         gap,
-        OfferTextField(
+        OfferPickField(
           label: l10n.newOfferCategoryLabel,
           hint: l10n.newOfferCategoryHint,
           controller: category,
           validator: required,
+          onTap: () async {
+            final v = await showOfferCategorySheet(context, service: service);
+            if (v != null) category.text = v;
+          },
         ),
         gap,
         OfferTextField(
@@ -83,68 +102,65 @@ class OfferFormFields extends StatelessWidget {
             LengthLimitingTextInputFormatter(9),
           ],
         ),
-        if (kind == OfferKind.product) ...[
-          gap,
-          OfferTextField(
-            label: l10n.newOfferSizesLabel,
-            hint: l10n.newOfferSizesHint,
-            controller: sizes,
-            textInputAction: TextInputAction.done,
-          ),
-        ],
         gap,
-        Container(
-          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-          decoration: BoxDecoration(
-            color: PsBrand.fieldFill,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: PsBrand.fieldBorder),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.newOfferStockTitle,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Text(
-                      l10n.newOfferStockHint,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: PsBrand.fieldHint,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Switch(
-                value: trackStock,
-                onChanged: onTrackStock,
-                activeTrackColor: PsBrand.violet,
-              ),
-            ],
-          ),
-        ),
-        if (trackStock) ...[
+        if (service)
+          const OfferServiceFields()
+        else ...[
+          OfferVariantsField(kind: kind, controller: sizes),
           gap,
-          OfferTextField(
-            label: l10n.newOfferStockQuantityLabel,
-            hint: '10',
-            controller: stock,
-            validator: validStock,
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(6),
-            ],
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            decoration: BoxDecoration(
+              color: PsBrand.fieldFill,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: PsBrand.fieldBorder),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.newOfferStockTitle,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Text(
+                        l10n.newOfferStockHint,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: PsBrand.fieldHint,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: trackStock,
+                  onChanged: onTrackStock,
+                  activeTrackColor: PsBrand.violet,
+                ),
+              ],
+            ),
           ),
+          if (trackStock) ...[
+            gap,
+            OfferTextField(
+              label: l10n.newOfferStockQuantityLabel,
+              hint: '10',
+              controller: stock,
+              validator: validStock,
+              keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(6),
+              ],
+            ),
+          ],
         ],
         gap,
         OfferPhotosField(
