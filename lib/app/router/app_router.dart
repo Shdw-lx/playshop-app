@@ -18,18 +18,23 @@ import 'package:playshop_app/features/catalog/presentation/screens/catalog_scree
 import 'package:playshop_app/features/catalog/presentation/screens/my_offers_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
+import 'package:playshop_app/features/favorites/presentation/pages/collection_page.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/favorite_posts_viewer_page.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/favorites_page.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';
+import 'package:playshop_app/features/feed/presentation/pages/feed_viewer_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/post_detail_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/posts_viewer_page.dart';
+import 'package:playshop_app/features/interests/presentation/pages/interests_page.dart';
 import 'package:playshop_app/features/loyalty/presentation/screens/loyalty_screen.dart';
+import 'package:playshop_app/features/messaging/presentation/pages/conversation_page.dart';
 import 'package:playshop_app/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:playshop_app/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:playshop_app/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:playshop_app/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:playshop_app/features/orders/presentation/screens/orders_screen.dart';
 import 'package:playshop_app/features/payments/presentation/screens/payments_screen.dart';
+import 'package:playshop_app/features/permissions/presentation/pages/permissions_page.dart';
 import 'package:playshop_app/features/services/presentation/screens/services_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/discover_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
@@ -85,6 +90,24 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.profile,
                 builder: (_, _) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'settings',
+                    builder: (_, _) => const SettingsPage(),
+                  ),
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, _) => const EditProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'favorites',
+                    builder: (_, _) => const FavoritesPage(),
+                  ),
+                  GoRoute(
+                    path: 'statuses',
+                    builder: (_, _) => const StatusesPage(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -135,18 +158,25 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const ForgotPasswordScreen(),
       ),
       GoRoute(
-        path: AppRoutes.profileEdit,
-        builder: (_, _) => const EditProfileScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.favorites,
-        builder: (context, state) => const FavoritesPage(),
-      ),
-      GoRoute(
         path: AppRoutes.favoritesViewer,
         builder: (_, state) => FavoritePostsViewerPage(
           initialId: state.uri.queryParameters['start'],
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.collection,
+        builder: (_, state) =>
+            CollectionPage(collectionId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.feedViewer,
+        builder: (_, state) =>
+            FeedViewerPage(initialId: state.uri.queryParameters['start']),
+      ),
+      GoRoute(
+        path: AppRoutes.conversation,
+        builder: (_, state) =>
+            ConversationPage(conversationId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.post,
@@ -164,14 +194,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: AppRoutes.settings,
-        builder: (context, state) => const SettingsPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.statuses,
-        builder: (_, _) => const StatusesPage(),
+        path: AppRoutes.permissions,
+        builder: (_, _) => const PermissionsPage(),
       ),
       // Boutiques : le chemin précis (/shops/new) AVANT celui à paramètre.
+      GoRoute(
+        path: AppRoutes.interests,
+        builder: (_, state) => InterestsPage(
+          onboarding: state.uri.queryParameters['first'] == '1',
+        ),
+      ),
       GoRoute(
         path: AppRoutes.createShop,
         builder: (_, _) => const CreateShopScreen(),

@@ -13,6 +13,7 @@ class FavoriteTile extends StatelessWidget {
     required this.seed,
     required this.title,
     required this.onTap,
+    this.onLongPress,
     this.bytes,
     this.url,
     this.subtitle,
@@ -24,6 +25,7 @@ class FavoriteTile extends StatelessWidget {
   final Uint8List? bytes;
   final String? url;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   Widget _media() {
     if (url == null) return ImmersiveMedia(id: seed, bytes: bytes);
@@ -90,7 +92,7 @@ class FavoriteTile extends StatelessWidget {
             Positioned.fill(
               child: Material(
                 color: Colors.transparent,
-                child: InkWell(onTap: onTap),
+                child: InkWell(onTap: onTap, onLongPress: onLongPress),
               ),
             ),
           ],

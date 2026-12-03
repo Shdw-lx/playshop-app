@@ -11,7 +11,6 @@ import 'package:playshop_app/features/auth/data/auth_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/sign_up_form.dart';
-import 'package:playshop_app/app/router/auth_navigation.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Inscription (maquette 06), sans « confirmer le mot de passe ».
@@ -64,7 +63,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
       _loading = true;
       _error = null;
     });
-    final target = afterAuthTarget(context);
+
+    ///final target = afterAuthTarget(context);
     try {
       final tokens = await ref
           .read(authRepositoryProvider)
@@ -80,7 +80,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
             refreshToken: tokens.refreshToken,
           );
       TextInput.finishAutofillContext();
-      if (mounted) context.go(target);
+      if (mounted) context.go('${AppRoutes.interests}?first=1');
     } on AuthException catch (error) {
       if (!mounted) return;
       setState(

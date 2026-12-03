@@ -7,6 +7,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_
 import 'package:playshop_app/features/auth/presentation/widgets/profile_avatar.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/profile_menu_button.dart';
 
 enum ProfileMenuAction { settings, signOut }
 
@@ -79,33 +80,9 @@ class ProfileHeader extends StatelessWidget {
                   label: l10n.profileShare,
                   onTap: onShare,
                 ),
-                PopupMenuButton<ProfileMenuAction>(
-                  tooltip: l10n.profileMore,
-                  color: const Color(0xFF1B1636),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(color: PsBrand.fieldBorder),
-                  ),
-                  onSelected: onMenu,
-                  itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: ProfileMenuAction.settings,
-                      child: Text(
-                        l10n.profileSettings,
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ),
-                    PopupMenuItem(
-                      value: ProfileMenuAction.signOut,
-                      child: Text(
-                        l10n.actionSignOut,
-                        style: const TextStyle(color: PsBrand.error),
-                      ),
-                    ),
-                  ],
-                  child: const ProfileGlassIconBody(
-                    icon: Icons.more_vert_rounded,
-                  ),
+                ProfileMenuButton(
+                  onSettings: () => onMenu(ProfileMenuAction.settings),
+                  onSignOut: () => onMenu(ProfileMenuAction.signOut),
                 ),
               ],
             ),

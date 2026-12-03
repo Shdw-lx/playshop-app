@@ -16,6 +16,7 @@ import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_offers_tab.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_posts_tab.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_actions.dart';
 
 /// Vitrine d'une boutique.
 class ShopScreen extends ConsumerStatefulWidget {
@@ -101,6 +102,10 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ShopIdentity(shop: shop),
+                if (!shop.isMine) ...[
+                  const SizedBox(height: 14),
+                  ShopActions(shop: shop),
+                ],
                 if (shop.isMine && shop.status != ShopStatus.active) ...[
                   const SizedBox(height: 14),
                   ShopStatusBanner(status: shop.status),

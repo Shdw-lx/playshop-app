@@ -4,21 +4,25 @@ import 'package:playshop_app/core/network/api_endpoints.dart';
 import 'package:playshop_app/features/feed/domain/comment.dart';
 
 /// Commentaires RÉELS. On lit la première page (50) pour l'instant.
+/// Commentaires RÉELS, 20 par page.
 class DioCommentRepository implements CommentRepository {
   DioCommentRepository(this._dio);
 
   final Dio _dio;
 
+  static const _pageSize = 20;
+
   @override
-  Future<List<Comment>> list(String postId) async {
+  Future<CommentPage> list(String postId, {int page = 0}) async {
     final res = await _dio.get<Map<String, dynamic>>(
       ApiEndpoints.postComments(postId),
-      queryParameters: {'page': 0, 'size': 50},
+      queryParameters: {'page': page, 'size': _pageSize},
     );
-    return [
+    final items = [
       for (final m in (res.data?['items'] as List<dynamic>?) ?? const [])
         if (m is Map<String, dynamic>) _comment(postId, m),
     ];
+    return CommentPage(items, hasNext: res.data?['hasNext'] as bool? ?? false);
   }
 
   @override

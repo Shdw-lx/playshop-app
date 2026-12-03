@@ -5,7 +5,6 @@ import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
-import 'package:playshop_app/features/feed/data/feed_layout_provider.dart';
 
 const _patience = Duration(seconds: 8);
 
@@ -40,7 +39,6 @@ final appStartupProvider = FutureProvider<void>((ref) async {
     if (status == SessionStatus.signedIn) ...[
       safe(ref.watch(myProfileProvider.future)),
       safe(ref.watch(myShopsProvider.future)),
-      safe(ref.read(feedLayoutProvider.notifier).load()),
     ],
   ]);
 });

@@ -4,21 +4,26 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/core/responsive/breakpoints.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_bottom_bar.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_details.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_gallery.dart';
-import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_top_bar.dart';
-import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_related.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_thumb_strip.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_top_bar.dart';
+import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_wide_layout.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
-import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
+import 'package:playshop_app/features/messaging/domain/messaging.dart';
+import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
+import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-/// Maquette 09 : fiche d'une offre.
+/// Maquette 09 : fiche d'une offre. Téléphone : photo puis carte de détails.
+/// Tablette / ordinateur : photo à gauche, informations à droite.
 class OfferScreen extends ConsumerStatefulWidget {
   const OfferScreen({super.key, required this.id});
 
@@ -61,16 +66,11 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
     return Scaffold(
       backgroundColor: PsBrand.welcomeBackgroundMid,
       body: PsGlowBackground(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: offer.when(
-              loading: () => _plain(const CircularProgressIndicator()),
-              error: (_, _) => _plain(_message(l10n.feedErrorTitle)),
-              data: (o) =>
-                  o == null ? _plain(_message(l10n.offerNotFound)) : _detail(o),
-            ),
-          ),
+        child: offer.when(
+          loading: () => _plain(const CircularProgressIndicator()),
+          error: (_, _) => _plain(_message(l10n.feedErrorTitle)),
+          data: (o) =>
+              o == null ? _plain(_message(l10n.offerNotFound)) : _detail(o),
         ),
       ),
     );
@@ -96,24 +96,82 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
   }
 
   Widget _detail(Offer offer) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final wide = ScreenSize.of(context).hasTwoPanes;
     final favorite = ref.watch(
       isFavoriteProvider(FavoriteRef.offer(widget.id).key),
     );
-    final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
     // Les services n'ont pas de quantité. Le bouton affiche le total.
     final qty = offer.kind == OfferKind.service ? 1 : _quantity;
     final price = offer.priceLabel(locale, quantity: qty);
-    final galleryHeight = (MediaQuery.sizeOf(context).height * .48).clamp(
-      300.0,
-      420.0,
-    );
     final buyLabel = switch (offer.kind) {
       OfferKind.product => l10n.offerBuy(price),
       OfferKind.service => l10n.offerReserve(price),
       OfferKind.gastronomy => l10n.offerOrder(price),
     };
 
+    final gallery = OfferGallery(
+      photos: offer.photoUrls,
+      controller: _gallery,
+      onPage: (i) => setState(() => _photo = i),
+    );
+    final thumbs = OfferThumbStrip(
+      photos: offer.photoUrls,
+      selected: _photo,
+      onSelect: (i) => _gallery.animateToPage(
+        i,
+        duration: PsDurations.screen,
+        curve: Curves.easeOut,
+      ),
+    );
+    final topBar = OfferTopBar(
+      onBack: _close,
+      favorite: favorite,
+      onFavorite: () =>
+          toggleFavorite(context, ref, FavoriteRef.offer(widget.id)),
+    );
+    final bottomBar = OfferBottomBar(
+      buyLabel: buyLabel,
+      onMessage: () => openConversation(
+        context,
+        ref,
+        kind: PeerKind.shop,
+        id: offer.shopId,
+        offerId: offer.id,
+      ),
+      onBuy: _soon,
+    );
+    OfferDetails details({
+      double minHeight = 0,
+      bool flat = false,
+      Widget? header,
+    }) => OfferDetails(
+      offer: offer,
+      minHeight: minHeight,
+      flat: flat,
+      size: _size ?? offer.sizes.firstOrNull,
+      onSize: (s) => setState(() => _size = s),
+      quantity: _quantity,
+      onQuantity: (q) => setState(() => _quantity = q),
+      header: header,
+      footer: OfferRelated(offer: offer),
+    );
+
+    if (wide) {
+      return OfferWideLayout(
+        topBar: topBar,
+        gallery: gallery,
+        thumbs: thumbs,
+        details: details(flat: true),
+        bottomBar: bottomBar,
+      );
+    }
+
+    final galleryHeight = (MediaQuery.sizeOf(context).height * .48).clamp(
+      300.0,
+      420.0,
+    );
     return Stack(
       children: [
         Column(
@@ -133,36 +191,11 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                           left: 0,
                           right: 0,
                           height: galleryHeight,
-                          child: OfferGallery(
-                            photos: offer.photoUrls,
-                            controller: _gallery,
-                            onPage: (i) => setState(() => _photo = i),
-                          ),
+                          child: gallery,
                         ),
                         Padding(
                           padding: EdgeInsets.only(top: galleryHeight - 28),
-                          child: OfferDetails(
-                            offer: offer,
-                            minHeight: minCard,
-                            size:
-                                _size ??
-                                (offer.sizes.isEmpty
-                                    ? null
-                                    : offer.sizes.first),
-                            onSize: (s) => setState(() => _size = s),
-                            quantity: _quantity,
-                            onQuantity: (q) => setState(() => _quantity = q),
-                            header: OfferThumbStrip(
-                              photos: offer.photoUrls,
-                              selected: _photo,
-                              onSelect: (i) => _gallery.animateToPage(
-                                i,
-                                duration: PsDurations.screen,
-                                curve: Curves.easeOut,
-                              ),
-                            ),
-                            footer: OfferRelated(offer: offer),
-                          ),
+                          child: details(minHeight: minCard, header: thumbs),
                         ),
                       ],
                     ),
@@ -170,7 +203,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
                 },
               ),
             ),
-            OfferBottomBar(buyLabel: buyLabel, onMessage: _soon, onBuy: _soon),
+            bottomBar,
           ],
         ),
         Positioned(
@@ -181,12 +214,7 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
             bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 8, 12, 0),
-              child: OfferTopBar(
-                onBack: _close,
-                favorite: favorite,
-                onFavorite: () =>
-                    toggleFavorite(context, ref, FavoriteRef.offer(widget.id)),
-              ),
+              child: topBar,
             ),
           ),
         ),

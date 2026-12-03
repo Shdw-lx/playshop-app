@@ -21,8 +21,15 @@ class Comment {
   final bool isMine;
 }
 
+/// Une page de commentaires et l'info « il y en a d'autres ».
+class CommentPage {
+  const CommentPage(this.items, {required this.hasNext});
+  final List<Comment> items;
+  final bool hasNext;
+}
+
 abstract class CommentRepository {
-  Future<List<Comment>> list(String postId);
+  Future<CommentPage> list(String postId, {int page = 0});
   Future<void> add(String postId, String text);
   Future<void> delete(String postId, String id);
 }

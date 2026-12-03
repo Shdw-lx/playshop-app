@@ -3,8 +3,8 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/statuses/status_labels.dart';
-import 'package:playshop_app/shared/widgets/ps_glow_card.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/statuses/status_glow_card.dart';
 
 /// Carte d'un statut : icône, nom, description et état.
 class StatusCard extends StatelessWidget {
@@ -36,7 +36,8 @@ class StatusCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
-        child: PsGlowCard(
+        child: StatusGlowCard(
+          active: active,
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [

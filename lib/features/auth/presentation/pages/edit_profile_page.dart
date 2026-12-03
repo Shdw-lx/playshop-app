@@ -12,6 +12,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dar
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_form.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_country.dart';
 import 'package:playshop_app/shared/utils/pick_image.dart';
+import 'package:playshop_app/shared/widgets/pane_scope.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
@@ -72,6 +73,16 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     _country.text = profileCountryLabel(context, country) ?? '';
   }
 
+  void _reset(UserProfile profile) {
+    setState(() {
+      _initialized = false;
+      _avatarBytes = null;
+      _bannerBytes = null;
+      _error = null;
+      _init(profile);
+    });
+  }
+
   Future<void> _pick(ProfileImageKind kind) async {
     if (_saving) return;
     try {
@@ -116,6 +127,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       ref.invalidate(myProfileProvider);
       if (!mounted) return;
       PsToast.success(context, l10n.profileSaved);
+      // Dans le panneau des paramètres, on reste sur place.
+      if (PaneScope.isEmbedded(context)) return;
       if (context.canPop()) {
         context.pop();
       } else {
@@ -146,6 +159,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
 
     return AuthScaffold(
       wave: false,
+      glow: false,
+      maxWidth: 1400,
       child: profile.when(
         loading: () => const Padding(
           padding: EdgeInsets.only(top: 120),
@@ -192,6 +207,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
             onPickAvatar: () => _pick(ProfileImageKind.avatar),
             onPickBanner: () => _pick(ProfileImageKind.banner),
             onSave: _save,
+            onReset: () => _reset(data),
           );
         },
       ),

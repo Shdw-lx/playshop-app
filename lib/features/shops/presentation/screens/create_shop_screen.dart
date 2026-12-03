@@ -9,11 +9,14 @@ import 'package:playshop_app/features/shops/presentation/shop_errors.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_form.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_layout.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_steps.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/create/draft_resumed_banner.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/create/leave_draft_dialog.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/shop_place_step.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Créer une boutique, en 3 étapes : type, présentation, lieu.
-/// Le brouillon est gardé sur l'appareil jusqu'à la création.
+/// Le brouillon est gardé sur l'appareil jusqu'à la création ; en quittant,
+/// on choisit de le garder ou de le supprimer.
 class CreateShopScreen extends ConsumerStatefulWidget {
   const CreateShopScreen({super.key});
 
@@ -27,6 +30,7 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
   final _form = CreateShopForm();
   bool _forward = true;
   bool _saving = false;
+  bool _resumed = false;
   String? _error;
 
   @override
@@ -34,6 +38,7 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
     super.initState();
     final draft = ref.read(shopDraftStoreProvider).read();
     if (draft != null) _form.restore(draft, _steps);
+    _resumed = draft != null && _form.hasProgress;
     _form.addListener(_save);
   }
 
@@ -55,15 +60,42 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
     _save();
   }
 
-  void _back() {
-    if (_saving) return;
-    if (_form.step > 0) {
-      _goTo(_form.step - 1);
-    } else if (context.canPop()) {
+  void _close() {
+    if (context.canPop()) {
       context.pop();
     } else {
       context.go(AppRoutes.profile);
     }
+  }
+
+  void _back() {
+    if (_saving) return;
+    if (_form.step > 0) {
+      _goTo(_form.step - 1);
+    } else {
+      _leave();
+    }
+  }
+
+  /// Quitter : s'il y a quelque chose à garder, on demande quoi en faire.
+  Future<void> _leave() async {
+    if (!_form.hasProgress) return _close();
+    final choice = await showLeaveDraftDialog(context);
+    if (!mounted || choice == null || choice == LeaveDraftChoice.stay) return;
+    if (choice == LeaveDraftChoice.discard) {
+      await ref.read(shopDraftStoreProvider).clear();
+    }
+    if (mounted) _close();
+  }
+
+  Future<void> _restart() async {
+    setState(() {
+      _form.reset();
+      _resumed = false;
+      _forward = false;
+      _error = null;
+    });
+    await ref.read(shopDraftStoreProvider).clear();
   }
 
   bool _detailsAreValid() {
@@ -157,7 +189,13 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
       error: _error,
       onBack: _back,
       onNext: _next,
-      child: _stepView(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_resumed) DraftResumedBanner(onRestart: _restart),
+          _stepView(),
+        ],
+      ),
     );
   }
 }

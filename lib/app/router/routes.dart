@@ -13,14 +13,22 @@ abstract final class AppRoutes {
   static const affiliates = '/affiliates';
   static const notifications = '/notifications';
   static const messaging = '/messages';
+  static const conversation = '/messages/:id';
+  static String conversationPath(String id) => '/messages/$id';
   static const profile = '/profile';
   static const create = '/create';
   static const welcome = '/welcome';
   static const signUp = '/auth/sign-up';
+  static const interests = '/interests';
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
   static const favorites = '/profile/favorites';
   static const favoritesViewer = '/favorites/view';
+  static const collection = '/collections/:id';
+  static String collectionPath(String id) => '/collections/$id';
+  static const feedViewer = '/feed/view';
+  static String feedViewerPath({String? start}) =>
+      start == null ? feedViewer : '$feedViewer?start=$start';
   static String favoritesViewerPath({String? start}) =>
       start == null ? favoritesViewer : '$favoritesViewer?start=$start';
   static const post = '/posts/:id';
@@ -35,6 +43,8 @@ abstract final class AppRoutes {
   static const publicProfile = '/u/:username';
   static String publicProfilePath(String username, {String? userId}) =>
       userId == null ? '/u/$username' : '/u/$username?uid=$userId';
+
+  static const permissions = '/permissions';
 
   // Boutiques : les chemins précis (/shops/new) AVANT le chemin à paramètre
   // (/shops/:id) quand on les déclare dans le routeur.
@@ -68,5 +78,8 @@ abstract final class AppRoutes {
     profileEdit,
     statuses,
     favorites,
+    permissions,
+    collection,
+    '/interests',
   ];
 }

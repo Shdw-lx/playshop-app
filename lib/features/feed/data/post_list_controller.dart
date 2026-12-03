@@ -1,5 +1,7 @@
 import 'dart:math' show max;
+import 'dart:async';
 
+import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
@@ -25,6 +27,10 @@ class PostListController extends AsyncNotifier<List<Post>> {
 
   @override
   Future<List<Post>> build() async {
+    final session = ref.watch(sessionControllerProvider);
+    if (session == SessionStatus.unknown) {
+      return Completer<List<Post>>().future; // on attend le jeton
+    }
     final page = await _fetch();
     _cursor = page.nextCursor;
     return page.items;

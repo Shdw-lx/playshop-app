@@ -14,6 +14,7 @@ class ImmersivePager extends StatefulWidget {
     required this.onLike,
     required this.onRemove,
     this.onNearEnd,
+    this.onPageChanged,
     this.initialId,
   });
 
@@ -26,6 +27,9 @@ class ImmersivePager extends StatefulWidget {
 
   /// Appelé à l'approche de la fin : charger la page suivante.
   final VoidCallback? onNearEnd;
+
+  /// Appelé quand la publication affichée change.
+  final ValueChanged<Post>? onPageChanged;
 
   @override
   State<ImmersivePager> createState() => _ImmersivePagerState();
@@ -117,6 +121,7 @@ class _ImmersivePagerState extends State<ImmersivePager> {
           itemCount: posts.length,
           onPageChanged: (i) {
             setState(() => _current = i);
+            widget.onPageChanged?.call(posts[i]);
             if (i >= posts.length - 3) widget.onNearEnd?.call();
           },
           itemBuilder: (_, i) {

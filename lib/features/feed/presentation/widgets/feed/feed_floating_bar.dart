@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_header.dart';
 
@@ -18,12 +16,24 @@ class FeedFloatingBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = progress.clamp(0.0, 1.0);
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 14 * t, sigmaY: 14 * t),
-        child: ColoredBox(
-          color: Color.fromRGBO(12, 6, 36, .42 * t),
-          child: SafeArea(bottom: false, child: FeedHeader(showName: showName)),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.fromRGBO(12, 6, 36, .92 * t),
+            Color.fromRGBO(12, 6, 36, .55 * t),
+            const Color.fromRGBO(12, 6, 36, 0),
+          ],
+          stops: const [0, .6, 1],
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: FeedHeader(showName: showName),
         ),
       ),
     );

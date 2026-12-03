@@ -26,6 +26,7 @@ class OfferDetails extends ConsumerWidget {
     this.minHeight = 0,
     this.header,
     this.footer,
+    this.flat = false,
   });
 
   final Offer offer;
@@ -36,6 +37,9 @@ class OfferDetails extends ConsumerWidget {
   final ValueChanged<int> onQuantity;
   final Widget? header;
   final Widget? footer;
+
+  /// Sans fond ni coins arrondis (colonne de droite sur grand écran).
+  final bool flat;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,11 +63,13 @@ class OfferDetails extends ConsumerWidget {
       width: double.infinity,
       constraints: BoxConstraints(minHeight: minHeight),
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
-      decoration: const BoxDecoration(
-        gradient: PsBrand.cardFill,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border(top: BorderSide(color: PsBrand.fieldBorder)),
-      ),
+      decoration: flat
+          ? null
+          : const BoxDecoration(
+              gradient: PsBrand.cardFill,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+              border: Border(top: BorderSide(color: PsBrand.fieldBorder)),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

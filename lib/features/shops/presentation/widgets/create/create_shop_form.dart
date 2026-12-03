@@ -22,6 +22,23 @@ class CreateShopForm {
 
   List<TextEditingController> get _typed => [name, description, city, area];
 
+  /// Y a-t-il quelque chose à garder (texte saisi, catégorie, étape avancée) ?
+  bool get hasProgress =>
+      step > 0 ||
+      category != null ||
+      _typed.any((c) => c.text.trim().isNotEmpty);
+
+  /// Repart de zéro (le brouillon enregistré est effacé par l'écran).
+  void reset() {
+    for (final c in [..._typed, country]) {
+      c.clear();
+    }
+    step = 0;
+    kind = ShopKind.mixed;
+    category = null;
+    countryCode = null;
+  }
+
   /// `listener` est appelé à chaque frappe (pour sauvegarder le brouillon).
   void addListener(VoidCallback listener) {
     for (final c in _typed) {

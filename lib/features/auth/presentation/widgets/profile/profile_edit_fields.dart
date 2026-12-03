@@ -7,7 +7,7 @@ import 'package:playshop_app/features/auth/domain/profile_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile_avatar.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
-/// Reusable labeled field layout for profile forms.
+/// Libellé gris au-dessus d'un champ de formulaire de profil.
 class ProfileLabeledField extends StatelessWidget {
   const ProfileLabeledField({
     super.key,
@@ -38,7 +38,6 @@ class ProfileLabeledField extends StatelessWidget {
   );
 }
 
-/// Editable banner and avatar preview shared by profile editing screens.
 /// Bannière et avatar modifiables du formulaire de profil.
 class ProfileEditBanner extends StatelessWidget {
   const ProfileEditBanner({

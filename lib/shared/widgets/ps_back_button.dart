@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/shared/widgets/pane_scope.dart';
 
 /// Bouton retour unique de l'app : flèche seule, zone de clic de 44 px.
 /// [circled] ajoute un petit cercle en verre et passe la flèche en blanc :
@@ -19,6 +20,7 @@ class PsBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PaneScope.isEmbedded(context)) return const SizedBox.shrink();
     return Semantics(
       button: true,
       label: label,

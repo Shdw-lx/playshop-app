@@ -2905,6 +2905,534 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 résultat} other{{count} résultats}}'**
   String discoverResultsCount(int count);
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @messagesSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une conversation'**
+  String get messagesSearchHint;
+
+  /// No description provided for @messagesNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau message'**
+  String get messagesNew;
+
+  /// No description provided for @messagesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation'**
+  String get messagesEmptyTitle;
+
+  /// No description provided for @messagesEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris à une boutique depuis une offre : la conversation apparaîtra ici.'**
+  String get messagesEmptyBody;
+
+  /// No description provided for @messagesNoResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation ne correspond.'**
+  String get messagesNoResults;
+
+  /// No description provided for @messagesUnavailableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messagerie bientôt disponible'**
+  String get messagesUnavailableTitle;
+
+  /// No description provided for @messagesUnavailableBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'On y travaille : tu pourras bientôt discuter avec les boutiques et les autres membres.'**
+  String get messagesUnavailableBody;
+
+  /// No description provided for @messagesError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les messages.'**
+  String get messagesError;
+
+  /// No description provided for @messagesUnreadCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 message non lu} other{{count} messages non lus}}'**
+  String messagesUnreadCount(int count);
+
+  /// No description provided for @chatHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris un message'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get chatSend;
+
+  /// No description provided for @chatAttach.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une pièce jointe'**
+  String get chatAttach;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dis bonjour pour commencer la conversation.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non envoyé. Touche pour réessayer.'**
+  String get chatFailed;
+
+  /// No description provided for @chatOfferView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get chatOfferView;
+
+  /// No description provided for @chatOpenError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir la conversation.'**
+  String get chatOpenError;
+
+  /// No description provided for @chatStatusSending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi en cours'**
+  String get chatStatusSending;
+
+  /// No description provided for @chatStatusSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé'**
+  String get chatStatusSent;
+
+  /// No description provided for @chatStatusDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu'**
+  String get chatStatusDelivered;
+
+  /// No description provided for @chatStatusRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu'**
+  String get chatStatusRead;
+
+  /// No description provided for @feedTabShops.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutiques'**
+  String get feedTabShops;
+
+  /// No description provided for @feedTabForYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour toi'**
+  String get feedTabForYou;
+
+  /// No description provided for @feedTabNearby.
+  ///
+  /// In fr, this message translates to:
+  /// **'Près de moi'**
+  String get feedTabNearby;
+
+  /// No description provided for @shopActionFollow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre'**
+  String get shopActionFollow;
+
+  /// No description provided for @shopActionMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message'**
+  String get shopActionMessage;
+
+  /// No description provided for @messagesFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get messagesFilterAll;
+
+  /// No description provided for @messagesFilterUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lus'**
+  String get messagesFilterUnread;
+
+  /// No description provided for @chatViewProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le profil'**
+  String get chatViewProfile;
+
+  /// No description provided for @chatViewShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la boutique'**
+  String get chatViewShop;
+
+  /// No description provided for @settingsAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail, téléphone, mot de passe'**
+  String get settingsAccountHint;
+
+  /// No description provided for @settingsPrivacyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité des J\'aime et favoris'**
+  String get settingsPrivacyHint;
+
+  /// No description provided for @settingsNotificationsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fréquence et catégories'**
+  String get settingsNotificationsHint;
+
+  /// No description provided for @settingsSecurityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sessions et appareils'**
+  String get settingsSecurityHint;
+
+  /// No description provided for @chatCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get chatCall;
+
+  /// No description provided for @chatVideoCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel vidéo'**
+  String get chatVideoCall;
+
+  /// No description provided for @permissionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste informé'**
+  String get permissionsTitle;
+
+  /// No description provided for @permissionsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active ce que tu veux. Tu peux tout changer dans les paramètres.'**
+  String get permissionsSubtitle;
+
+  /// No description provided for @permissionsNotifTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get permissionsNotifTitle;
+
+  /// No description provided for @permissionsNotifBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements, commandes, messages'**
+  String get permissionsNotifBody;
+
+  /// No description provided for @permissionsLocTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation'**
+  String get permissionsLocTitle;
+
+  /// No description provided for @permissionsLocBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif. Pour les offres près de toi'**
+  String get permissionsLocBody;
+
+  /// No description provided for @permissionsContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get permissionsContinue;
+
+  /// No description provided for @permissionsLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get permissionsLater;
+
+  /// No description provided for @permissionsDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisation refusée. Tu pourras l\'activer plus tard dans les réglages.'**
+  String get permissionsDenied;
+
+  /// No description provided for @permissionsOpenedSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifie l\'autorisation dans les réglages de ton appareil.'**
+  String get permissionsOpenedSettings;
+
+  /// No description provided for @permissionsUnsupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette autorisation n\'est pas disponible ici.'**
+  String get permissionsUnsupported;
+
+  /// No description provided for @favoritesAllTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les favoris'**
+  String get favoritesAllTitle;
+
+  /// No description provided for @favoritesNewCollection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle collection'**
+  String get favoritesNewCollection;
+
+  /// No description provided for @favoritesItemCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Vide} =1{1 élément} other{{count} éléments}}'**
+  String favoritesItemCount(int count);
+
+  /// No description provided for @collectionsFootnote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une collection n\'est partagée que sur ton action explicite.'**
+  String get collectionsFootnote;
+
+  /// No description provided for @collectionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuie longuement sur un favori pour le ranger dans une collection.'**
+  String get collectionsHint;
+
+  /// No description provided for @collectionsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette collection est vide. Appuie longuement sur un favori pour l\'y ajouter.'**
+  String get collectionsEmpty;
+
+  /// No description provided for @collectionsAddTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ranger dans une collection'**
+  String get collectionsAddTo;
+
+  /// No description provided for @collectionsNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la collection'**
+  String get collectionsNameHint;
+
+  /// No description provided for @collectionsCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get collectionsCreate;
+
+  /// No description provided for @collectionsCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get collectionsCancel;
+
+  /// No description provided for @collectionsDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la collection'**
+  String get collectionsDelete;
+
+  /// No description provided for @messagesSelectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes messages'**
+  String get messagesSelectTitle;
+
+  /// No description provided for @messagesSelectBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis une conversation pour la lire et répondre.'**
+  String get messagesSelectBody;
+
+  /// No description provided for @navToggleMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menu'**
+  String get navToggleMenu;
+
+  /// No description provided for @chatCloseActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer les options'**
+  String get chatCloseActions;
+
+  /// No description provided for @chatActionPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get chatActionPhoto;
+
+  /// No description provided for @chatActionCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil photo'**
+  String get chatActionCamera;
+
+  /// No description provided for @chatActionProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit'**
+  String get chatActionProduct;
+
+  /// No description provided for @chatActionGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get chatActionGift;
+
+  /// No description provided for @feedShowCards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cartes'**
+  String get feedShowCards;
+
+  /// No description provided for @editReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get editReset;
+
+  /// No description provided for @createShopLeaveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter la création ?'**
+  String get createShopLeaveTitle;
+
+  /// No description provided for @createShopLeaveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton brouillon peut être gardé : tu reprendras là où tu t\'es arrêté.'**
+  String get createShopLeaveBody;
+
+  /// No description provided for @createShopLeaveKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le brouillon'**
+  String get createShopLeaveKeep;
+
+  /// No description provided for @createShopLeaveStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer la création'**
+  String get createShopLeaveStay;
+
+  /// No description provided for @createShopLeaveDiscard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le brouillon'**
+  String get createShopLeaveDiscard;
+
+  /// No description provided for @createShopResumed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon repris là où tu t\'étais arrêté.'**
+  String get createShopResumed;
+
+  /// No description provided for @createShopRestart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommencer'**
+  String get createShopRestart;
+
+  /// No description provided for @interestsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centres d\'intérêt'**
+  String get interestsTitle;
+
+  /// No description provided for @interestsSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get interestsSkip;
+
+  /// No description provided for @interestsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centres d\'intérêt enregistrés'**
+  String get interestsSaved;
+
+  /// No description provided for @settingsInterestsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalise ton fil et Découvrir'**
+  String get settingsInterestsHint;
+
+  /// No description provided for @interestsHeadline1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes univers,'**
+  String get interestsHeadline1;
+
+  /// No description provided for @interestsHeadline2.
+  ///
+  /// In fr, this message translates to:
+  /// **'tes découvertes'**
+  String get interestsHeadline2;
+
+  /// No description provided for @interestsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quels sont les sujets qui t\'intéressent ? Choisis au moins {count} univers pour personnaliser ton fil.'**
+  String interestsBody(int count);
+
+  /// No description provided for @interestsExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explore les catégories'**
+  String get interestsExplore;
+
+  /// No description provided for @interestsSelectedTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionné'**
+  String get interestsSelectedTag;
+
+  /// No description provided for @interestsPrefs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes préférences'**
+  String get interestsPrefs;
+
+  /// No description provided for @interestsSelectedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun sélectionné} =1{1 sélectionné} other{{count} sélectionnés}}'**
+  String interestsSelectedCount(int count);
+
+  /// No description provided for @interestsMinReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Super ! Tu as atteint le minimum requis.'**
+  String get interestsMinReached;
+
+  /// No description provided for @interestsRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Encore 1 à choisir} other{Encore {count} à choisir}}'**
+  String interestsRemaining(int count);
 }
 
 class _AppLocalizationsDelegate

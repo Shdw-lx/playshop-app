@@ -5,8 +5,8 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/feed/data/post_list_controller.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_back_button.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
-import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 
 /// Les publications d'un profil ou d'une boutique, en plein écran, à partir
 /// de celle qu'on a touchée. Le retour ramène à la grille.
@@ -65,13 +65,17 @@ class PostsViewerPage extends ConsumerWidget {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-              child: Align(
-                alignment: Alignment.topLeft,
-                child: PsBackButton(
-                  label: l10n.actionGoBack,
-                  circled: true,
-                  onPressed: () => _close(context),
+              padding: const EdgeInsets.only(top: 10),
+              child: SizedBox(
+                height: 44,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: ImmersiveBackButton(
+                      onPressed: () => _close(context),
+                    ),
+                  ),
                 ),
               ),
             ),

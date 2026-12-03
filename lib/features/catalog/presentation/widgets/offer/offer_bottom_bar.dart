@@ -71,10 +71,7 @@ class OfferBottomBar extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     flex: 3,
-                    child: Expanded(
-                      flex: 3,
-                      child: OfferBuyButton(label: buyLabel, onPressed: onBuy),
-                    ),
+                    child: OfferBuyButton(label: buyLabel, onPressed: onBuy),
                   ),
                 ],
               );

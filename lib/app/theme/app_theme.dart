@@ -51,6 +51,9 @@ abstract final class AppTheme {
           side: BorderSide(color: p.border),
         ),
       ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        constraints: BoxConstraints(maxWidth: 640),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(PsSizes.buttonHeight),

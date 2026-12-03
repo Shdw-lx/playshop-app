@@ -1495,4 +1495,313 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get messagesSearchHint => 'Search a conversation';
+
+  @override
+  String get messagesNew => 'New message';
+
+  @override
+  String get messagesEmptyTitle => 'No conversations';
+
+  @override
+  String get messagesEmptyBody =>
+      'Message a shop from an offer: the conversation will show up here.';
+
+  @override
+  String get messagesNoResults => 'No conversation matches.';
+
+  @override
+  String get messagesUnavailableTitle => 'Messaging coming soon';
+
+  @override
+  String get messagesUnavailableBody =>
+      'We\'re working on it: you\'ll soon be able to chat with shops and other members.';
+
+  @override
+  String get messagesError => 'Couldn\'t load messages.';
+
+  @override
+  String messagesUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatHint => 'Write a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatAttach => 'Add an attachment';
+
+  @override
+  String get chatEmpty => 'Say hello to start the conversation.';
+
+  @override
+  String get chatFailed => 'Not sent. Tap to retry.';
+
+  @override
+  String get chatOfferView => 'View';
+
+  @override
+  String get chatOpenError => 'Couldn\'t open the conversation.';
+
+  @override
+  String get chatStatusSending => 'Sending';
+
+  @override
+  String get chatStatusSent => 'Sent';
+
+  @override
+  String get chatStatusDelivered => 'Delivered';
+
+  @override
+  String get chatStatusRead => 'Read';
+
+  @override
+  String get feedTabShops => 'Shops';
+
+  @override
+  String get feedTabForYou => 'For you';
+
+  @override
+  String get feedTabNearby => 'Near me';
+
+  @override
+  String get shopActionFollow => 'Follow';
+
+  @override
+  String get shopActionMessage => 'Message';
+
+  @override
+  String get messagesFilterAll => 'All';
+
+  @override
+  String get messagesFilterUnread => 'Unread';
+
+  @override
+  String get chatViewProfile => 'View profile';
+
+  @override
+  String get chatViewShop => 'View shop';
+
+  @override
+  String get settingsAccountHint => 'Email, phone, password';
+
+  @override
+  String get settingsPrivacyHint => 'Visibility of likes and favorites';
+
+  @override
+  String get settingsNotificationsHint => 'Frequency and categories';
+
+  @override
+  String get settingsSecurityHint => 'Sessions and devices';
+
+  @override
+  String get chatCall => 'Call';
+
+  @override
+  String get chatVideoCall => 'Video call';
+
+  @override
+  String get permissionsTitle => 'Stay in the loop';
+
+  @override
+  String get permissionsSubtitle =>
+      'Turn on what you want. You can change everything in settings.';
+
+  @override
+  String get permissionsNotifTitle => 'Notifications';
+
+  @override
+  String get permissionsNotifBody => 'Payments, orders, messages';
+
+  @override
+  String get permissionsLocTitle => 'Location';
+
+  @override
+  String get permissionsLocBody => 'Optional. For offers near you';
+
+  @override
+  String get permissionsContinue => 'Continue';
+
+  @override
+  String get permissionsLater => 'Later';
+
+  @override
+  String get permissionsDenied =>
+      'Permission denied. You can enable it later in settings.';
+
+  @override
+  String get permissionsOpenedSettings =>
+      'Change the permission in your device settings.';
+
+  @override
+  String get permissionsUnsupported => 'This permission isn\'t available here.';
+
+  @override
+  String get favoritesAllTitle => 'All favorites';
+
+  @override
+  String get favoritesNewCollection => 'New collection';
+
+  @override
+  String favoritesItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'Empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionsFootnote =>
+      'A collection is only shared when you explicitly choose to.';
+
+  @override
+  String get collectionsHint =>
+      'Long-press a favorite to file it in a collection.';
+
+  @override
+  String get collectionsEmpty =>
+      'This collection is empty. Long-press a favorite to add it.';
+
+  @override
+  String get collectionsAddTo => 'Add to a collection';
+
+  @override
+  String get collectionsNameHint => 'Collection name';
+
+  @override
+  String get collectionsCreate => 'Create';
+
+  @override
+  String get collectionsCancel => 'Cancel';
+
+  @override
+  String get collectionsDelete => 'Delete collection';
+
+  @override
+  String get messagesSelectTitle => 'Your messages';
+
+  @override
+  String get messagesSelectBody => 'Pick a conversation to read and reply.';
+
+  @override
+  String get navToggleMenu => 'Menu';
+
+  @override
+  String get chatCloseActions => 'Close options';
+
+  @override
+  String get chatActionPhoto => 'Photo';
+
+  @override
+  String get chatActionCamera => 'Camera';
+
+  @override
+  String get chatActionProduct => 'Product';
+
+  @override
+  String get chatActionGift => 'Gift';
+
+  @override
+  String get feedShowCards => 'Cards';
+
+  @override
+  String get editReset => 'Reset';
+
+  @override
+  String get createShopLeaveTitle => 'Leave shop creation?';
+
+  @override
+  String get createShopLeaveBody =>
+      'Your draft can be kept: you\'ll pick up where you stopped.';
+
+  @override
+  String get createShopLeaveKeep => 'Save draft';
+
+  @override
+  String get createShopLeaveStay => 'Keep creating';
+
+  @override
+  String get createShopLeaveDiscard => 'Delete draft';
+
+  @override
+  String get createShopResumed => 'Draft restored where you left off.';
+
+  @override
+  String get createShopRestart => 'Start over';
+
+  @override
+  String get interestsTitle => 'Interests';
+
+  @override
+  String get interestsSkip => 'Skip';
+
+  @override
+  String get interestsSaved => 'Interests saved';
+
+  @override
+  String get settingsInterestsHint => 'Personalise your feed and Discover';
+
+  @override
+  String get interestsHeadline1 => 'Your worlds,';
+
+  @override
+  String get interestsHeadline2 => 'your discoveries';
+
+  @override
+  String interestsBody(int count) {
+    return 'What are you into? Pick at least $count topics to personalise your feed.';
+  }
+
+  @override
+  String get interestsExplore => 'Explore categories';
+
+  @override
+  String get interestsSelectedTag => 'Selected';
+
+  @override
+  String get interestsPrefs => 'Your preferences';
+
+  @override
+  String interestsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get interestsMinReached => 'Great! You\'ve reached the minimum.';
+
+  @override
+  String interestsRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more to pick',
+      one: '1 more to pick',
+    );
+    return '$_temp0';
+  }
 }

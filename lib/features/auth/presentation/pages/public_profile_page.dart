@@ -11,6 +11,8 @@ import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_
 import 'package:playshop_app/features/auth/presentation/widgets/profile/public_profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/public_profile_identity.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/messaging/domain/messaging.dart';
+import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 
 /// Maquette 12 : le profil d'un autre utilisateur, ouvert par son @pseudo.
 class PublicProfilePage extends ConsumerStatefulWidget {
@@ -79,6 +81,7 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
   Widget _content(UserProfile? p) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
+    final uid = widget.userId ?? p?.id;
 
     return CustomScrollView(
       slivers: [
@@ -98,6 +101,33 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 PublicProfileIdentity(profile: p),
+                if (uid != null) ...[
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 46,
+                    child: OutlinedButton(
+                      onPressed: () => openConversation(
+                        context,
+                        ref,
+                        kind: PeerKind.user,
+                        id: uid,
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: PsBrand.fieldBorder),
+                        shape: const StadiumBorder(),
+                      ),
+                      child: Text(
+                        l10n.shopActionMessage,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 18),
                 ProfileStats(profile: p, locale: locale, onTap: _soon),
                 const SizedBox(height: 18),
@@ -120,7 +150,6 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
           userId: widget.userId ?? p?.id,
           mine: false,
           onPostTap: (post) {
-            final uid = p?.id;
             if (uid != null) {
               context.push(AppRoutes.userPostsPath(uid, start: post.id));
             }

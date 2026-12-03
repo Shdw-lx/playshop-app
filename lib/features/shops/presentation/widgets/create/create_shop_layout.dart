@@ -36,7 +36,7 @@ class CreateShopLayout extends StatelessWidget {
     final last = step == steps - 1;
 
     return PopScope(
-      canPop: step == 0 && !saving,
+      canPop: false, // `onBack` décide : étape précédente, ou fenêtre de sortie
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) onBack();
       },

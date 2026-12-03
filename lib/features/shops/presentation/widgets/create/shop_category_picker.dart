@@ -4,6 +4,7 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/shop_labels.dart';
 
 /// Activité de la boutique : les catégories viennent du serveur.
 class ShopCategoryPicker extends ConsumerWidget {
@@ -62,7 +63,7 @@ class ShopCategoryPicker extends ConsumerWidget {
             children: [
               for (final c in list)
                 _Pill(
-                  label: c.name,
+                  label: c.label(l10n),
                   selected: c.id == selected?.id,
                   onTap: enabled ? () => onChanged(c) : null,
                 ),

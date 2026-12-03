@@ -6,11 +6,14 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
+import 'package:playshop_app/shared/widgets/ps_glow_panel.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
+import 'package:playshop_app/shared/widgets/pane_scope.dart';
 
-/// Squelette commun : fond animé, contenu centré (max 400 px, lisible sur
-/// desktop), défilement quand le clavier s'ouvre, bouton retour optionnel.
+/// Squelette commun : fond animé, contenu centré, défilement quand le clavier
+/// s'ouvre, bouton retour optionnel (masqué dans un panneau des Paramètres).
+/// Sur grand écran, le formulaire est dans un panneau lumineux ([glow]).
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -18,51 +21,73 @@ class AuthScaffold extends StatelessWidget {
     this.showBack = true,
     this.maxWidth = 400,
     this.wave = true,
+    this.glow = true,
   });
 
   final Widget child;
   final bool showBack;
   final double maxWidth;
   final bool wave;
+  final bool glow;
+
+  static const _wideFrom = 700.0;
+  static const _panelPadding = 40.0; // était 32
+  static const _framedContent = 500.0; // nouveau : largeur du formulaire
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final back = showBack && !PaneScope.isEmbedded(context);
+
     return Scaffold(
       backgroundColor: PsBrand.welcomeBackgroundMid,
       body: PsAuthBackground(
         wave: wave,
         child: SafeArea(
           child: LayoutBuilder(
-            builder: (context, c) => SingleChildScrollView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: math.max(0, c.maxHeight - 32),
-                ),
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: maxWidth),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (showBack)
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: AuthBackButton(label: l10n.actionGoBack),
-                          )
-                        else
-                          const SizedBox(height: 44),
-                        child,
-                      ],
+            builder: (context, c) {
+              final framed = glow && c.maxWidth >= _wideFrom;
+              final width = framed
+                  ? math.max(maxWidth, _framedContent) + _panelPadding * 2
+                  : maxWidth;
+
+              return SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: math.max(0, c.maxHeight - 32),
+                  ),
+                  child: Align(
+                    alignment: framed ? Alignment.center : Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: width),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (back)
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: AuthBackButton(label: l10n.actionGoBack),
+                            )
+                          else
+                            const SizedBox(height: 44),
+                          if (framed)
+                            PsGlowPanel(
+                              padding: const EdgeInsets.all(_panelPadding),
+                              child: child,
+                            )
+                          else
+                            child,
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

@@ -1509,4 +1509,315 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get messagesSearchHint => 'Rechercher une conversation';
+
+  @override
+  String get messagesNew => 'Nouveau message';
+
+  @override
+  String get messagesEmptyTitle => 'Aucune conversation';
+
+  @override
+  String get messagesEmptyBody =>
+      'Écris à une boutique depuis une offre : la conversation apparaîtra ici.';
+
+  @override
+  String get messagesNoResults => 'Aucune conversation ne correspond.';
+
+  @override
+  String get messagesUnavailableTitle => 'Messagerie bientôt disponible';
+
+  @override
+  String get messagesUnavailableBody =>
+      'On y travaille : tu pourras bientôt discuter avec les boutiques et les autres membres.';
+
+  @override
+  String get messagesError => 'Impossible de charger les messages.';
+
+  @override
+  String messagesUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages non lus',
+      one: '1 message non lu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatHint => 'Écris un message';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatAttach => 'Ajouter une pièce jointe';
+
+  @override
+  String get chatEmpty => 'Dis bonjour pour commencer la conversation.';
+
+  @override
+  String get chatFailed => 'Non envoyé. Touche pour réessayer.';
+
+  @override
+  String get chatOfferView => 'Voir';
+
+  @override
+  String get chatOpenError => 'Impossible d\'ouvrir la conversation.';
+
+  @override
+  String get chatStatusSending => 'Envoi en cours';
+
+  @override
+  String get chatStatusSent => 'Envoyé';
+
+  @override
+  String get chatStatusDelivered => 'Reçu';
+
+  @override
+  String get chatStatusRead => 'Lu';
+
+  @override
+  String get feedTabShops => 'Boutiques';
+
+  @override
+  String get feedTabForYou => 'Pour toi';
+
+  @override
+  String get feedTabNearby => 'Près de moi';
+
+  @override
+  String get shopActionFollow => 'Suivre';
+
+  @override
+  String get shopActionMessage => 'Message';
+
+  @override
+  String get messagesFilterAll => 'Tout';
+
+  @override
+  String get messagesFilterUnread => 'Non lus';
+
+  @override
+  String get chatViewProfile => 'Voir le profil';
+
+  @override
+  String get chatViewShop => 'Voir la boutique';
+
+  @override
+  String get settingsAccountHint => 'E-mail, téléphone, mot de passe';
+
+  @override
+  String get settingsPrivacyHint => 'Visibilité des J\'aime et favoris';
+
+  @override
+  String get settingsNotificationsHint => 'Fréquence et catégories';
+
+  @override
+  String get settingsSecurityHint => 'Sessions et appareils';
+
+  @override
+  String get chatCall => 'Appeler';
+
+  @override
+  String get chatVideoCall => 'Appel vidéo';
+
+  @override
+  String get permissionsTitle => 'Reste informé';
+
+  @override
+  String get permissionsSubtitle =>
+      'Active ce que tu veux. Tu peux tout changer dans les paramètres.';
+
+  @override
+  String get permissionsNotifTitle => 'Notifications';
+
+  @override
+  String get permissionsNotifBody => 'Paiements, commandes, messages';
+
+  @override
+  String get permissionsLocTitle => 'Localisation';
+
+  @override
+  String get permissionsLocBody => 'Facultatif. Pour les offres près de toi';
+
+  @override
+  String get permissionsContinue => 'Continuer';
+
+  @override
+  String get permissionsLater => 'Plus tard';
+
+  @override
+  String get permissionsDenied =>
+      'Autorisation refusée. Tu pourras l\'activer plus tard dans les réglages.';
+
+  @override
+  String get permissionsOpenedSettings =>
+      'Modifie l\'autorisation dans les réglages de ton appareil.';
+
+  @override
+  String get permissionsUnsupported =>
+      'Cette autorisation n\'est pas disponible ici.';
+
+  @override
+  String get favoritesAllTitle => 'Tous les favoris';
+
+  @override
+  String get favoritesNewCollection => 'Nouvelle collection';
+
+  @override
+  String favoritesItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments',
+      one: '1 élément',
+      zero: 'Vide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionsFootnote =>
+      'Une collection n\'est partagée que sur ton action explicite.';
+
+  @override
+  String get collectionsHint =>
+      'Appuie longuement sur un favori pour le ranger dans une collection.';
+
+  @override
+  String get collectionsEmpty =>
+      'Cette collection est vide. Appuie longuement sur un favori pour l\'y ajouter.';
+
+  @override
+  String get collectionsAddTo => 'Ranger dans une collection';
+
+  @override
+  String get collectionsNameHint => 'Nom de la collection';
+
+  @override
+  String get collectionsCreate => 'Créer';
+
+  @override
+  String get collectionsCancel => 'Annuler';
+
+  @override
+  String get collectionsDelete => 'Supprimer la collection';
+
+  @override
+  String get messagesSelectTitle => 'Tes messages';
+
+  @override
+  String get messagesSelectBody =>
+      'Choisis une conversation pour la lire et répondre.';
+
+  @override
+  String get navToggleMenu => 'Menu';
+
+  @override
+  String get chatCloseActions => 'Fermer les options';
+
+  @override
+  String get chatActionPhoto => 'Photo';
+
+  @override
+  String get chatActionCamera => 'Appareil photo';
+
+  @override
+  String get chatActionProduct => 'Produit';
+
+  @override
+  String get chatActionGift => 'Cadeau';
+
+  @override
+  String get feedShowCards => 'Cartes';
+
+  @override
+  String get editReset => 'Réinitialiser';
+
+  @override
+  String get createShopLeaveTitle => 'Quitter la création ?';
+
+  @override
+  String get createShopLeaveBody =>
+      'Ton brouillon peut être gardé : tu reprendras là où tu t\'es arrêté.';
+
+  @override
+  String get createShopLeaveKeep => 'Enregistrer le brouillon';
+
+  @override
+  String get createShopLeaveStay => 'Continuer la création';
+
+  @override
+  String get createShopLeaveDiscard => 'Supprimer le brouillon';
+
+  @override
+  String get createShopResumed => 'Brouillon repris là où tu t\'étais arrêté.';
+
+  @override
+  String get createShopRestart => 'Recommencer';
+
+  @override
+  String get interestsTitle => 'Centres d\'intérêt';
+
+  @override
+  String get interestsSkip => 'Passer';
+
+  @override
+  String get interestsSaved => 'Centres d\'intérêt enregistrés';
+
+  @override
+  String get settingsInterestsHint => 'Personnalise ton fil et Découvrir';
+
+  @override
+  String get interestsHeadline1 => 'Tes univers,';
+
+  @override
+  String get interestsHeadline2 => 'tes découvertes';
+
+  @override
+  String interestsBody(int count) {
+    return 'Quels sont les sujets qui t\'intéressent ? Choisis au moins $count univers pour personnaliser ton fil.';
+  }
+
+  @override
+  String get interestsExplore => 'Explore les catégories';
+
+  @override
+  String get interestsSelectedTag => 'Sélectionné';
+
+  @override
+  String get interestsPrefs => 'Tes préférences';
+
+  @override
+  String interestsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sélectionnés',
+      one: '1 sélectionné',
+      zero: 'Aucun sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get interestsMinReached => 'Super ! Tu as atteint le minimum requis.';
+
+  @override
+  String interestsRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count à choisir',
+      one: 'Encore 1 à choisir',
+    );
+    return '$_temp0';
+  }
 }

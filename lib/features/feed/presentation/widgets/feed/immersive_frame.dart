@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_photo.dart';
 
 /// Média plein écran + voiles + colonne d'actions + légende.
 /// La colonne d'actions est juste au-dessus de la légende (maquette 08).
@@ -43,7 +44,12 @@ class ImmersiveFrame extends StatelessWidget {
         ),
         Positioned.fill(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 6, 16),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              6,
+              28 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,14 +88,18 @@ class ImmersiveMedia extends StatelessWidget {
     final gradients = PsBrand.mediaGradients;
     final gradient = gradients[id.hashCode.abs() % gradients.length];
     final data = bytes;
-    if (data == null) {
-      return PsMediaFrame(gradient: gradient, imageUrl: url, radius: 0);
+    final photo = url;
+    if (data == null && photo == null) {
+      return PsMediaFrame(gradient: gradient, radius: 0);
     }
     return Stack(
       fit: StackFit.expand,
       children: [
         DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
-        Image.memory(data, fit: BoxFit.cover, gaplessPlayback: true),
+        if (data != null)
+          Image.memory(data, fit: BoxFit.cover, gaplessPlayback: true)
+        else
+          ImmersivePhoto(url: photo!),
       ],
     );
   }
