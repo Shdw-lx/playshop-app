@@ -2,9 +2,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_form_heading.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_mode_switch.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
-import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 
 /// Form presentation for account creation. Submission and auth state are owned
@@ -72,27 +74,19 @@ class _SignUpFormState extends State<SignUpForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Center(child: PsBrandHeader()),
-            const SizedBox(height: 24),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.signUpTitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
+            const AuthBrandHeader(gap: 24),
+            AuthFormHeading(
+              title: l10n.signUpTitle,
+              subtitle: l10n.signUpSubtitle,
             ),
-            const SizedBox(height: 8),
             Text(
               l10n.signUpSubtitle,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 15, color: PsBrand.bodyText),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
+            AuthModeSwitch(signInSelected: false, onOther: widget.onSignIn),
+            const SizedBox(height: 22),
             PsTextField(
               controller: widget.nameController,
               hint: l10n.fieldFullNameHint,

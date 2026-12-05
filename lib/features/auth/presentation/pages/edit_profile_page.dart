@@ -8,7 +8,7 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/handle_checker.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/auth/domain/profile_repository.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_edit_form.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_country.dart';
 import 'package:playshop_app/shared/utils/pick_image.dart';

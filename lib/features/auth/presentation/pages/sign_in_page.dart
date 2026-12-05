@@ -8,13 +8,15 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/auth_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_form_heading.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_mode_switch.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
-import 'package:playshop_app/shared/widgets/ps_brand_header.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/ps_waving_hand.dart';
 import 'package:playshop_app/app/router/auth_navigation.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
 
 /// Connexion (maquette 05). Sans Facebook ni Apple : seul Google est proposé.
 class SignInPage extends ConsumerStatefulWidget {
@@ -91,6 +93,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     final l10n = AppLocalizations.of(context);
 
     return AuthScaffold(
+      hero: true,
       child: AutofillGroup(
         child: Form(
           key: _form,
@@ -98,38 +101,26 @@ class _SignInPageState extends ConsumerState<SignInPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: PsBrandHeader()),
-              const SizedBox(height: 28),
-              Semantics(
-                header: true,
-                label: l10n.signInTitle,
-                child: ExcludeSemantics(
-                  child: Text.rich(
-                    TextSpan(
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                      children: [
-                        TextSpan(text: '${l10n.signInTitle} '),
-                        const WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: PsWavingHand(),
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
+              const AuthBrandHeader(),
+
+              AuthFormHeading(
+                title: l10n.signInTitle,
+                subtitle: l10n.signInSubtitle,
+                trailing: const PsWavingHand(),
               ),
-              const SizedBox(height: 8),
               Text(
                 l10n.signInSubtitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 15, color: PsBrand.bodyText),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 20),
+              AuthModeSwitch(
+                signInSelected: true,
+                onOther: () => context.pushReplacement(
+                  authRoute(context, AppRoutes.signUp),
+                ),
+              ),
+              const SizedBox(height: 22),
               PsTextField(
                 controller: _email,
                 hint: l10n.fieldEmailHint,

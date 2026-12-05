@@ -1820,4 +1820,35 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get authHeroLead => 'Tout un';
+
+  @override
+  String get authHeroAccent => 'univers';
+
+  @override
+  String get authHeroTail => 'à découvrir.';
+
+  @override
+  String get authHeroBuy => 'Achetez';
+
+  @override
+  String get authHeroShare => 'Partagez';
+
+  @override
+  String get authHeroConnect => 'Connectez-vous';
+
+  @override
+  String get authTabSignIn => 'Connexion';
+
+  @override
+  String get authTabSignUp => 'Inscription';
+
+  @override
+  String get authHeroBody =>
+      'Explore, partage et découvre des boutiques qui te';
+
+  @override
+  String get authHeroBodyAccent => 'ressemblent.';
 }

@@ -1804,4 +1804,34 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get authHeroLead => 'A whole';
+
+  @override
+  String get authHeroAccent => 'universe';
+
+  @override
+  String get authHeroTail => 'to discover.';
+
+  @override
+  String get authHeroBuy => 'Shop';
+
+  @override
+  String get authHeroShare => 'Share';
+
+  @override
+  String get authHeroConnect => 'Connect';
+
+  @override
+  String get authTabSignIn => 'Sign in';
+
+  @override
+  String get authTabSignUp => 'Sign up';
+
+  @override
+  String get authHeroBody => 'Explore, share and discover shops that';
+
+  @override
+  String get authHeroBodyAccent => 'feel like you.';
 }

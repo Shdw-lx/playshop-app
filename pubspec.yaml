@@ -81,6 +81,8 @@ flutter:
     - assets/icons/outline/
     - assets/brand/
     - assets/onboarding/
+    - assets/backgrounds/
+    - assets/illustrations/
 
 
   fonts:

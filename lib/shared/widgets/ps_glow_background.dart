@@ -3,11 +3,23 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/a11y/a11y.dart';
+import 'package:playshop_app/shared/widgets/ps_backdrop_image.dart';
 
-/// Fond sombre avec de petites poches de lumière qui dérivent lentement.
+/// Fond sombre : vagues néon en image (si [image]), petites poches de lumière
+/// qui dérivent lentement par-dessus. [variant] change l'image de fond.
 class PsGlowBackground extends StatefulWidget {
-  const PsGlowBackground({super.key, required this.child});
+  const PsGlowBackground({
+    super.key,
+    required this.child,
+    this.image = true,
+    this.variant = 0,
+    this.dim = 0.42,
+  });
+
   final Widget child;
+  final bool image;
+  final int variant;
+  final double dim;
 
   @override
   State<PsGlowBackground> createState() => _PsGlowBackgroundState();
@@ -47,7 +59,13 @@ class _PsGlowBackgroundState extends State<PsGlowBackground>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          RepaintBoundary(child: CustomPaint(painter: _GlowPainter(_c))),
+          if (widget.image)
+            PsBackdropImage(variant: widget.variant, dim: widget.dim),
+          RepaintBoundary(
+            child: CustomPaint(
+              painter: _GlowPainter(_c, widget.image ? .55 : 1),
+            ),
+          ),
           widget.child,
         ],
       ),
@@ -56,8 +74,9 @@ class _PsGlowBackgroundState extends State<PsGlowBackground>
 }
 
 class _GlowPainter extends CustomPainter {
-  _GlowPainter(this.t) : super(repaint: t);
+  _GlowPainter(this.t, this.strength) : super(repaint: t);
   final Animation<double> t;
+  final double strength;
 
   void _glow(Canvas canvas, Offset c, double r, Color color, double alpha) {
     final rect = Rect.fromCircle(center: c, radius: r);
@@ -66,7 +85,7 @@ class _GlowPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            color.withValues(alpha: alpha),
+            color.withValues(alpha: alpha * strength),
             color.withValues(alpha: 0),
           ],
         ).createShader(rect),
@@ -104,5 +123,5 @@ class _GlowPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GlowPainter old) => false;
+  bool shouldRepaint(_GlowPainter old) => old.strength != strength;
 }

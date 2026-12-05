@@ -243,4 +243,20 @@ abstract final class PsBrand {
       colors: [Color(0xFFF2B245), Color(0xFF7B4CA8)],
     ),
   ];
+  // Identité néon : traits fins, bordures lumineuses, voile des fonds image.
+  static const inkDeep = Color(0xFF020112);
+  static const neonLine = LinearGradient(
+    colors: [Color(0x009314FD), vividStart, vividEnd, Color(0x002C94FE)],
+    stops: [0, 0.3, 0.7, 1],
+  );
+  static const neonBorder = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xB39314FD), Color(0x4D5B6BFF), Color(0x992C94FE)],
+  );
+  static const neonBorderStrong = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [vividStart, vividEnd],
+  );
 }

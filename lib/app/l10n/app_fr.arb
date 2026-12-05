@@ -576,6 +576,16 @@
   "@interestsSelectedCount": { "placeholders": { "count": { "type": "int" } } },
   "interestsMinReached": "Super ! Tu as atteint le minimum requis.",
   "interestsRemaining": "{count, plural, =1{Encore 1 à choisir} other{Encore {count} à choisir}}",
-  "@interestsRemaining": { "placeholders": { "count": { "type": "int" } } }
+  "@interestsRemaining": { "placeholders": { "count": { "type": "int" } } },
+  "authHeroLead": "Tout un",
+  "authHeroAccent": "univers",
+  "authHeroTail": "à découvrir.",
+  "authHeroBuy": "Achetez",
+  "authHeroShare": "Partagez",
+  "authHeroConnect": "Connectez-vous",
+  "authTabSignIn": "Connexion",
+  "authTabSignUp": "Inscription",
+  "authHeroBody": "Explore, partage et découvre des boutiques qui te",
+  "authHeroBodyAccent": "ressemblent."
 }
 

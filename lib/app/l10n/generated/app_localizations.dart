@@ -3433,6 +3433,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{Encore 1 à choisir} other{Encore {count} à choisir}}'**
   String interestsRemaining(int count);
+
+  /// No description provided for @authHeroLead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout un'**
+  String get authHeroLead;
+
+  /// No description provided for @authHeroAccent.
+  ///
+  /// In fr, this message translates to:
+  /// **'univers'**
+  String get authHeroAccent;
+
+  /// No description provided for @authHeroTail.
+  ///
+  /// In fr, this message translates to:
+  /// **'à découvrir.'**
+  String get authHeroTail;
+
+  /// No description provided for @authHeroBuy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achetez'**
+  String get authHeroBuy;
+
+  /// No description provided for @authHeroShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagez'**
+  String get authHeroShare;
+
+  /// No description provided for @authHeroConnect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous'**
+  String get authHeroConnect;
+
+  /// No description provided for @authTabSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get authTabSignIn;
+
+  /// No description provided for @authTabSignUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription'**
+  String get authTabSignUp;
+
+  /// No description provided for @authHeroBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explore, partage et découvre des boutiques qui te'**
+  String get authHeroBody;
+
+  /// No description provided for @authHeroBodyAccent.
+  ///
+  /// In fr, this message translates to:
+  /// **'ressemblent.'**
+  String get authHeroBodyAccent;
 }
 
 class _AppLocalizationsDelegate

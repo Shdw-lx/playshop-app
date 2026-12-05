@@ -576,5 +576,15 @@
   "@interestsSelectedCount": { "placeholders": { "count": { "type": "int" } } },
   "interestsMinReached": "Great! You've reached the minimum.",
   "interestsRemaining": "{count, plural, =1{1 more to pick} other{{count} more to pick}}",
-  "@interestsRemaining": { "placeholders": { "count": { "type": "int" } } }
+  "@interestsRemaining": { "placeholders": { "count": { "type": "int" } } },
+  "authHeroLead": "A whole",
+  "authHeroAccent": "universe",
+  "authHeroTail": "to discover.",
+  "authHeroBuy": "Shop",
+  "authHeroShare": "Share",
+  "authHeroConnect": "Connect",
+  "authTabSignIn": "Sign in",
+  "authTabSignUp": "Sign up",
+  "authHeroBody": "Explore, share and discover shops that", 
+  "authHeroBodyAccent": "feel like you."
 }
