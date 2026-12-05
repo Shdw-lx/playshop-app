@@ -586,5 +586,12 @@
   "authTabSignIn": "Sign in",
   "authTabSignUp": "Sign up",
   "authHeroBody": "Explore, share and discover shops that", 
-  "authHeroBodyAccent": "feel like you."
+  "authHeroBodyAccent": "feel like you.",
+  "shopSubmitAction": "Submit for review",
+  "shopSubmitDone": "Shop submitted for review.",
+  "shopSubmitError": "Couldn't submit the shop. Check that it is complete.",
+  "shopMissingTitle": "To complete before submitting (Edit button):",
+  "shopDeleteDraft": "Delete draft",
+  "shopDeleteDraftConfirm": "Delete this shop draft? This can't be undone.",
+  "shopDeleteDraftDone": "Draft deleted."
 }

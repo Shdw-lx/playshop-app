@@ -32,18 +32,23 @@ class _InterestsPageState extends ConsumerState<InterestsPage> {
     for (final i in ref.read(interestsProvider)) i.id,
   };
   bool _saving = false;
+  bool _touched = false;
 
   void _toggle(String id) => setState(() {
+    _touched = true;
     if (!_picked.remove(id)) _picked.add(id);
   });
 
   Future<void> _done(List<ShopCategory> all) async {
     final l10n = AppLocalizations.of(context);
     setState(() => _saving = true);
-    await ref.read(interestsProvider.notifier).save([
+    final ok = await ref.read(interestsProvider.notifier).save([
       for (final c in all)
         if (_picked.contains(c.id)) Interest(id: c.id, name: c.name),
     ]);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (!ok) return PsToast.error(context, l10n.errorNetwork);
     if (!mounted) return;
     setState(() => _saving = false);
     if (widget.onboarding) return context.go(AppRoutes.feed);
@@ -60,6 +65,14 @@ class _InterestsPageState extends ConsumerState<InterestsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    ref.listen(interestsProvider, (_, next) {
+      if (_touched) return;
+      setState(() {
+        _picked
+          ..clear()
+          ..addAll([for (final i in next) i.id]);
+      });
+    });
     final categories = ref.watch(shopCategoriesProvider);
     final showBack = !widget.onboarding && !PaneScope.isEmbedded(context);
 

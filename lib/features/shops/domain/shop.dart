@@ -42,6 +42,7 @@ class Shop {
     this.followerCount = 0,
     this.offerCount = 0,
     this.rating,
+    this.missingFields = const [],
     this.isMine = false,
   });
 
@@ -66,6 +67,10 @@ class Shop {
 
   /// Note moyenne des avis vérifiés ; null tant qu'il n'y en a pas.
   final double? rating;
+
+  /// Ce qui manque avant l'envoi en vérification (rempli par le serveur
+  /// pour un brouillon).
+  final List<String> missingFields;
 
   /// Le cahier (3.4) cite la modification pour un brouillon. On la propose
   /// tant que la boutique n'est ni suspendue ni fermée ; le serveur a le
@@ -109,4 +114,10 @@ abstract interface class ShopRepository {
   Future<Shop> deleteLogo(String id);
   Future<Shop> uploadCover(String id, Uint8List bytes);
   Future<Shop> deleteCover(String id);
+
+  /// Envoie un brouillon en vérification (DRAFT → PENDING_VERIFICATION).
+  Future<Shop> submit(String id);
+
+  /// Supprime un brouillon (le serveur refuse pour une boutique déjà envoyée).
+  Future<void> deleteDraft(String id);
 }

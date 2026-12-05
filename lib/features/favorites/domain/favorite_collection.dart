@@ -1,4 +1,5 @@
-/// Une collection privée de favoris (clés « offer:123 » / « post:45 »).
+/// Une collection privée de favoris (clés « offer:123 » / « post:45 »),
+/// la plus ancienne entrée d'abord.
 class FavoriteCollection {
   const FavoriteCollection({
     required this.id,
@@ -17,12 +18,7 @@ class FavoriteCollection {
         keys: keys ?? this.keys,
       );
 
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'keys': keys};
-
-  factory FavoriteCollection.fromJson(Map<String, dynamic> j) =>
-      FavoriteCollection(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        keys: [for (final k in (j['keys'] as List? ?? const [])) k as String],
-      );
+  /// Depuis CollectionResponse (les éléments se chargent à part).
+  factory FavoriteCollection.fromServer(Map<String, dynamic> j) =>
+      FavoriteCollection(id: j['id'] as String, name: j['name'] as String);
 }

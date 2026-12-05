@@ -586,6 +586,13 @@
   "authTabSignIn": "Connexion",
   "authTabSignUp": "Inscription",
   "authHeroBody": "Explore, partage et découvre des boutiques qui te",
-  "authHeroBodyAccent": "ressemblent."
+  "authHeroBodyAccent": "ressemblent.",
+  "shopSubmitAction": "Envoyer pour vérification",
+  "shopSubmitDone": "Boutique envoyée pour vérification.",
+  "shopSubmitError": "Impossible d'envoyer la boutique. Vérifie qu'elle est complète.",
+  "shopMissingTitle": "À compléter avant l'envoi (bouton Modifier) :",
+  "shopDeleteDraft": "Supprimer le brouillon",
+  "shopDeleteDraftConfirm": "Supprimer ce brouillon de boutique ? Cette action est définitive.",
+  "shopDeleteDraftDone": "Brouillon supprimé."
 }
 

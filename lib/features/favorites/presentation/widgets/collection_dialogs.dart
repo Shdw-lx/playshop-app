@@ -119,7 +119,7 @@ class _PickerSheet extends ConsumerWidget {
                 final name = await askCollectionName(context);
                 if (name == null) return;
                 final id = await notifier.create(name);
-                await notifier.toggleIn(id, itemKey);
+                if (id != null) await notifier.toggleIn(id, itemKey);
               },
             ),
           ],

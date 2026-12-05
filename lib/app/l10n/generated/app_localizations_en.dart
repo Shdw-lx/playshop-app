@@ -1834,4 +1834,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authHeroBodyAccent => 'feel like you.';
+
+  @override
+  String get shopSubmitAction => 'Submit for review';
+
+  @override
+  String get shopSubmitDone => 'Shop submitted for review.';
+
+  @override
+  String get shopSubmitError =>
+      'Couldn\'t submit the shop. Check that it is complete.';
+
+  @override
+  String get shopMissingTitle => 'To complete before submitting (Edit button):';
+
+  @override
+  String get shopDeleteDraft => 'Delete draft';
+
+  @override
+  String get shopDeleteDraftConfirm =>
+      'Delete this shop draft? This can\'t be undone.';
+
+  @override
+  String get shopDeleteDraftDone => 'Draft deleted.';
 }

@@ -10,6 +10,7 @@ import 'package:playshop_app/features/favorites/presentation/widgets/collection_
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_grid.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Une collection de favoris. [collectionId] == 'all' : tous les favoris.
 class CollectionPage extends ConsumerWidget {
@@ -47,8 +48,15 @@ class CollectionPage extends ConsumerWidget {
       ),
     );
     if (ok != true) return;
-    await ref.read(collectionsProvider.notifier).delete(collectionId);
-    if (context.mounted) _close(context);
+    final deleted = await ref
+        .read(collectionsProvider.notifier)
+        .delete(collectionId);
+    if (!context.mounted) return;
+    if (deleted) {
+      _close(context);
+    } else {
+      PsToast.error(context, l10n.errorNetwork);
+    }
   }
 
   @override

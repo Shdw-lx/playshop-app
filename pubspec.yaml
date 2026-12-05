@@ -70,32 +70,29 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
   uses-material-design: true
-  generate: true
+
   assets:
+    - assets/brand/
     - assets/icons/filled/
     - assets/icons/outline/
-    - assets/brand/
-    - assets/onboarding/
     - assets/backgrounds/
     - assets/illustrations/
-
+    - assets/onboarding/
 
   fonts:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter_18pt-Regular.ttf
+          weight: 400
         - asset: assets/fonts/Inter_18pt-Medium.ttf
           weight: 500
         - asset: assets/fonts/Inter_18pt-SemiBold.ttf
           weight: 600
         - asset: assets/fonts/Inter_18pt-Bold.ttf
           weight: 700
-
+          
+  generate: true 
 
   # To add assets to your application, add an assets section, like this:
   # assets:

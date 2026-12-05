@@ -3493,6 +3493,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'ressemblent.'**
   String get authHeroBodyAccent;
+
+  /// No description provided for @shopSubmitAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer pour vérification'**
+  String get shopSubmitAction;
+
+  /// No description provided for @shopSubmitDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique envoyée pour vérification.'**
+  String get shopSubmitDone;
+
+  /// No description provided for @shopSubmitError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'envoyer la boutique. Vérifie qu\'elle est complète.'**
+  String get shopSubmitError;
+
+  /// No description provided for @shopMissingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À compléter avant l\'envoi (bouton Modifier) :'**
+  String get shopMissingTitle;
+
+  /// No description provided for @shopDeleteDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le brouillon'**
+  String get shopDeleteDraft;
+
+  /// No description provided for @shopDeleteDraftConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce brouillon de boutique ? Cette action est définitive.'**
+  String get shopDeleteDraftConfirm;
+
+  /// No description provided for @shopDeleteDraftDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon supprimé.'**
+  String get shopDeleteDraftDone;
 }
 
 class _AppLocalizationsDelegate

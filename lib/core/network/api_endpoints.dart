@@ -15,6 +15,7 @@ class ApiEndpoints {
   static const profileAvatar = '/profiles/me/avatar';
   static const profileCover = '/profiles/me/cover';
   static const authMe = '/auth/me';
+  static const profileInterests = '/profiles/me/interests';
 
   // Shops
   static const shops = '/shops';
@@ -23,6 +24,7 @@ class ApiEndpoints {
   static String shop(String id) => '/shops/$id';
   static String shopLogo(String id) => '/shops/$id/logo';
   static String shopCover(String id) => '/shops/$id/cover';
+  static String shopSubmit(String id) => '/shops/$id/submit';
 
   // Offres et médias
   static const products = '/products';
@@ -45,4 +47,13 @@ class ApiEndpoints {
 
   static String profileByUsername(String username) => '/profiles/$username';
   static const usernameAvailable = '/profiles/username-available';
+
+  // Favoris et collections
+  static const favorites = '/favorites';
+  static String productFavorite(String id) => '/products/$id/favorite';
+  static const collections = '/collections';
+  static String collection(String id) => '/collections/$id';
+  static String collectionItems(String id) => '/collections/$id/items';
+  static String collectionItem(String id, String type, String itemId) =>
+      '/collections/$id/items/$type/$itemId';
 }

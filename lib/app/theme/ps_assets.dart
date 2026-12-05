@@ -36,4 +36,16 @@ abstract final class PsAssets {
   static const basket = '${_ill}ps_basket.webp';
   static const chat = '${_ill}ps_chat.webp';
   static const cart = '${_ill}ps_cart.webp';
+
+  // Icônes (SVG, dégradé intégré : non teintables).
+  static String icon(String name) => 'assets/icons/filled/$name.svg';
+  static String iconOutline(String name) =>
+      'assets/icons/outline/${name}_outline.svg';
+
+  // Marque.
+  static const playshopP = 'assets/brand/playshop_p.svg';
+  static const waveHand = 'assets/brand/wave_hand.svg';
+
+  // Écrans de bienvenue (1 à 4).
+  static String welcome(int i) => 'assets/onboarding/welcome_${i + 1}.webp';
 }

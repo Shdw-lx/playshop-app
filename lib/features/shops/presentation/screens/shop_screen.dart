@@ -17,6 +17,7 @@ import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_offers_tab.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_posts_tab.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_actions.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_draft_card.dart';
 
 /// Vitrine d'une boutique.
 class ShopScreen extends ConsumerStatefulWidget {
@@ -106,7 +107,10 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   const SizedBox(height: 14),
                   ShopActions(shop: shop),
                 ],
-                if (shop.isMine && shop.status != ShopStatus.active) ...[
+                if (shop.isMine && shop.status == ShopStatus.draft) ...[
+                  const SizedBox(height: 14),
+                  ShopDraftCard(shop: shop),
+                ] else if (shop.isMine && shop.status != ShopStatus.active) ...[
                   const SizedBox(height: 14),
                   ShopStatusBanner(status: shop.status),
                 ],

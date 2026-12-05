@@ -79,6 +79,19 @@ class DioShopRepository implements ShopRepository {
       _image(ApiEndpoints.shopCover(id), null);
 
   @override
+  Future<Shop> submit(String id) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiEndpoints.shopSubmit(id),
+    );
+    return _shop(res.data ?? const {}, mine: true);
+  }
+
+  @override
+  Future<void> deleteDraft(String id) async {
+    await _dio.delete<void>(ApiEndpoints.shop(id));
+  }
+
+  @override
   Future<List<ShopCategory>> categories() async {
     final res = await _dio.get<List<dynamic>>(ApiEndpoints.shopCategories);
     return [
@@ -128,6 +141,14 @@ class DioShopRepository implements ShopRepository {
       logoUrl: _url(m['logoUrl']),
       bannerUrl: _url(m['coverUrl']),
       isMine: mine,
+      createdAt: DateTime.tryParse(_str(m['createdAt']) ?? ''),
+      followerCount: (m['followerCount'] as num?)?.toInt() ?? 0,
+      offerCount: (m['offerCount'] as num?)?.toInt() ?? 0,
+      rating: (m['rating'] as num?)?.toDouble(),
+      missingFields: [
+        for (final f in (m['missingFields'] as List<dynamic>? ?? const []))
+          if (f is String) f,
+      ],
     );
   }
 

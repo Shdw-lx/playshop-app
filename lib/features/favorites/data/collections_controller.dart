@@ -1,80 +1,94 @@
-import 'dart:convert';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
+import 'package:playshop_app/features/favorites/data/favorite_repository.dart';
+import 'package:playshop_app/features/favorites/data/favorites_migration.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_collection.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 
-/// Collections de favoris, privées, sur l'appareil pour l'instant.
+/// Collections de favoris, privées, sur le serveur.
 class CollectionsController extends Notifier<List<FavoriteCollection>> {
-  static const _key = 'favorites.collections';
+  FavoriteRepository get _repo => ref.read(favoriteRepositoryProvider);
 
   @override
   List<FavoriteCollection> build() {
+    ref.watch(sessionControllerProvider);
     _load();
     return const [];
   }
 
   Future<void> _load() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_key);
-      if (raw == null) return;
-      final saved = [
-        for (final e in jsonDecode(raw) as List)
-          FavoriteCollection.fromJson(e as Map<String, dynamic>),
-      ];
+      await migrateLocalFavorites(_repo);
+      final list = await _repo.collections();
+      final keys = await Future.wait([
+        for (final c in list)
+          _repo.collectionKeys(c.id).catchError((Object _) => <String>[]),
+      ]);
+      if (!ref.mounted) return;
       state = [
-        ...saved,
-        for (final c in state)
-          if (!saved.any((s) => s.id == c.id)) c,
+        for (var i = 0; i < list.length; i++)
+          // Le serveur donne le plus récent d'abord : on inverse.
+          list[i].copyWith(keys: keys[i].reversed.toList()),
       ];
     } catch (_) {
-      // Stockage indisponible : on part d'une liste vide.
+      // Hors ligne ou non connecté : aucune collection pour l'instant.
     }
   }
 
-  Future<void> _save() async {
+  /// Renvoie l'identifiant créé, ou null si le serveur a refusé.
+  Future<String?> create(String name) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _key,
-        jsonEncode([for (final c in state) c.toJson()]),
-      );
-    } catch (_) {}
+      final c = await _repo.createCollection(name.trim());
+      state = [...state, c];
+      return c.id;
+    } catch (_) {
+      return null;
+    }
   }
 
-  Future<String> create(String name) async {
-    final id = DateTime.now().microsecondsSinceEpoch.toString();
-    state = [...state, FavoriteCollection(id: id, name: name.trim())];
-    await _save();
-    return id;
-  }
-
-  Future<void> delete(String id) async {
+  /// Renvoie faux si la suppression a échoué (la collection reste).
+  Future<bool> delete(String id) async {
+    try {
+      await _repo.deleteCollection(id);
+    } catch (_) {
+      return false;
+    }
     state = [
       for (final c in state)
         if (c.id != id) c,
     ];
-    await _save();
+    return true;
   }
 
-  /// Met ou retire un favori d'une collection.
-  Future<void> toggleIn(String id, String key) async {
+  void _patch(String id, String key, bool on) {
     state = [
       for (final c in state)
         if (c.id == id)
           c.copyWith(
-            keys: c.keys.contains(key)
-                ? [
+            keys: on
+                ? [...c.keys, key]
+                : [
                     for (final k in c.keys)
                       if (k != key) k,
-                  ]
-                : [...c.keys, key],
+                  ],
           )
         else
           c,
     ];
-    await _save();
+  }
+
+  /// Met ou retire un favori d'une collection (annulé si le serveur refuse).
+  Future<void> toggleIn(String id, String key) async {
+    final c = state.where((c) => c.id == id).firstOrNull;
+    if (c == null) return;
+    final on = !c.keys.contains(key);
+    _patch(id, key, on);
+    try {
+      await _repo.setInCollection(id, FavoriteRef.fromKey(key), on);
+    } catch (_) {
+      if (ref.mounted) _patch(id, key, !on);
+    }
   }
 }
 

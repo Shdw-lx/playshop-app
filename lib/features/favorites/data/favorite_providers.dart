@@ -1,52 +1,63 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
+import 'package:playshop_app/features/favorites/data/favorite_repository.dart';
+import 'package:playshop_app/features/favorites/data/favorites_migration.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-/// Éléments gardés (privés, sur l'appareil pour l'instant). Le plus récent
-/// est le dernier de l'ensemble.
+final favoriteRepositoryProvider = Provider<FavoriteRepository>(
+  (ref) => FavoriteRepository(ref.watch(dioProvider)),
+);
+
+/// Éléments gardés (privés, sur le serveur). Le plus récent est le dernier
+/// de l'ensemble. Un autre compte = un chargement neuf.
 class FavoritesController extends Notifier<Set<String>> {
-  static const _key = 'favorites.mine';
-
   @override
   Set<String> build() {
+    ref.watch(sessionControllerProvider);
     _load();
     return const {};
   }
 
   Future<void> _load() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getStringList(_key);
-      if (saved != null) state = {...saved, ...state};
+      final repo = ref.read(favoriteRepositoryProvider);
+      await migrateLocalFavorites(repo);
+      final keys = await repo.keys();
+      if (!ref.mounted) return;
+      // Le serveur donne le plus récent d'abord : on inverse.
+      state = {...keys.reversed, ...state};
     } catch (_) {
-      // Pas de stockage : on part d'une liste vide.
+      // Hors ligne ou non connecté : liste vide, rechargée à la reconnexion.
     }
   }
 
-  Future<void> _save() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(_key, state.toList());
-    } catch (_) {}
+  void _set(String key, bool on) {
+    final next = {...state};
+    if (on) {
+      next.add(key);
+    } else {
+      next.remove(key);
+    }
+    state = next;
   }
 
   /// Garde ou retire. Renvoie vrai si l'élément vient d'être gardé.
+  /// En cas d'échec, l'état est remis comme avant et l'erreur est relancée.
   Future<bool> toggle(FavoriteRef item) async {
-    final next = {...state};
-    final added = next.add(item.key);
-    if (!added) next.remove(item.key);
-    state = next;
-    await _save();
-    return added;
+    final on = !state.contains(item.key);
+    _set(item.key, on);
+    try {
+      await ref.read(favoriteRepositoryProvider).setFavorite(item, on);
+    } catch (_) {
+      if (ref.mounted) _set(item.key, !on);
+      rethrow;
+    }
+    return on;
   }
 
-  Future<void> clear() async {
-    state = const {};
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_key);
-    } catch (_) {}
-  }
+  /// Vide la liste locale (déconnexion). Rien n'est supprimé sur le serveur.
+  void clear() => state = const {};
 }
 
 final favoritesProvider = NotifierProvider<FavoritesController, Set<String>>(

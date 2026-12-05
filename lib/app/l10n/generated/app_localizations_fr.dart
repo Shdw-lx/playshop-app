@@ -1851,4 +1851,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authHeroBodyAccent => 'ressemblent.';
+
+  @override
+  String get shopSubmitAction => 'Envoyer pour vérification';
+
+  @override
+  String get shopSubmitDone => 'Boutique envoyée pour vérification.';
+
+  @override
+  String get shopSubmitError =>
+      'Impossible d\'envoyer la boutique. Vérifie qu\'elle est complète.';
+
+  @override
+  String get shopMissingTitle =>
+      'À compléter avant l\'envoi (bouton Modifier) :';
+
+  @override
+  String get shopDeleteDraft => 'Supprimer le brouillon';
+
+  @override
+  String get shopDeleteDraftConfirm =>
+      'Supprimer ce brouillon de boutique ? Cette action est définitive.';
+
+  @override
+  String get shopDeleteDraftDone => 'Brouillon supprimé.';
 }
