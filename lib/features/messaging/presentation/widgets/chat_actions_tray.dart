@@ -4,18 +4,27 @@ import 'package:playshop_app/app/theme/tokens.dart';
 
 /// La bande d'options du « + » : photo, appareil photo, produit, cadeau.
 class ChatActionsTray extends StatelessWidget {
-  const ChatActionsTray({super.key, required this.onPick});
+  const ChatActionsTray({
+    super.key,
+    required this.onPhoto,
+    required this.onCamera,
+    required this.onOther,
+  });
 
-  final VoidCallback onPick;
+  final VoidCallback onPhoto;
+  final VoidCallback onCamera;
+
+  /// Produit et cadeau : pas encore disponibles.
+  final VoidCallback onOther;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final actions = [
-      (Icons.image_outlined, l10n.chatActionPhoto),
-      (Icons.photo_camera_outlined, l10n.chatActionCamera),
-      (Icons.shopping_bag_outlined, l10n.chatActionProduct),
-      (Icons.card_giftcard_rounded, l10n.chatActionGift),
+      (Icons.image_outlined, l10n.chatActionPhoto, onPhoto),
+      (Icons.photo_camera_outlined, l10n.chatActionCamera, onCamera),
+      (Icons.shopping_bag_outlined, l10n.chatActionProduct, onOther),
+      (Icons.card_giftcard_rounded, l10n.chatActionGift, onOther),
     ];
 
     return Container(
@@ -30,7 +39,7 @@ class ChatActionsTray extends StatelessWidget {
         alignment: WrapAlignment.spaceEvenly,
         runSpacing: 12,
         children: [
-          for (final (icon, label) in actions)
+          for (final (icon, label, onTap) in actions)
             Semantics(
               button: true,
               label: label,
@@ -39,7 +48,7 @@ class ChatActionsTray extends StatelessWidget {
                 color: Colors.transparent,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: onPick,
+                  onTap: onTap,
                   child: SizedBox(
                     width: 84,
                     child: Column(

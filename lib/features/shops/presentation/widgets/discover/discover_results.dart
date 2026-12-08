@@ -10,7 +10,8 @@ import 'package:playshop_app/features/shops/data/discover_filter.dart';
 import 'package:playshop_app/features/shops/data/discover_providers.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_offer_tile.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_result_row.dart';
-import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/app/theme/ps_assets.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 
 /// Résultats : chargement, erreur, vide, grille (10) ou liste filtrée (33).
 class DiscoverResults extends ConsumerWidget {
@@ -61,9 +62,8 @@ class DiscoverResults extends ConsumerWidget {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Text(
                           l10n.discoverResultsCount(offers.length),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: PsBrand.bodyText,
+                          style: PsText.secondary.copyWith(
+                            color: context.ps.textSecondary,
                           ),
                         ),
                       ),
@@ -89,7 +89,7 @@ class DiscoverResults extends ConsumerWidget {
                   maxCrossAxisExtent: 240,
                   mainAxisSpacing: 14,
                   crossAxisSpacing: 14,
-                  childAspectRatio: .78,
+                  childAspectRatio: .72,
                 ),
                 delegate: SliverChildBuilderDelegate(
                   (_, i) => DiscoverOfferTile(
@@ -118,26 +118,22 @@ class _Empty extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(32, 48, 32, 0),
       child: Column(
         children: [
-          const PsIcon(PsIconName.discover, size: 52, outlined: true),
+          Image.asset(
+            PsAssets.emptySearch,
+            width: 132,
+            excludeFromSemantics: true,
+          ),
           const SizedBox(height: 14),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
+            style: PsText.section.copyWith(color: context.ps.textPrimary),
           ),
           const SizedBox(height: 6),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14.5,
-              height: 1.4,
-              color: PsBrand.bodyText,
-            ),
+            style: PsText.secondary.copyWith(color: context.ps.textSecondary),
           ),
         ],
       ),

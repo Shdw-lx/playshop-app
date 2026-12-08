@@ -42,23 +42,22 @@ class PsPalette {
   final Color warning;
   final Color danger;
 
-  // Valeurs relevées sur les maquettes (basse résolution) : à confirmer.
   static const dark = PsPalette(
     brightness: Brightness.dark,
-    background: Color(0xFF0B0A0F),
-    surface: Color(0xFF14151A),
-    surfaceRaised: Color(0xFF18171F),
-    border: Color(0xFF29222F),
-    textPrimary: Color(0xFFF2F0FA),
-    textSecondary: Color(0xFF8D8AA3),
-    accent: Color(0xFF7657F5),
+    background: Color(0xFF0B0B0F),
+    surface: Color(0xFF1A1A22),
+    surfaceRaised: Color(0xFF2B2D37),
+    border: Color(0x1AFFFFFF),
+    textPrimary: Color(0xFFF8FAFC),
+    textSecondary: Color(0xFF9CA3AF),
+    accent: Color(0xFF7C3AED),
     onAccent: Color(0xFFFFFFFF),
-    accentBlue: Color(0xFF398DEB),
+    accentBlue: Color(0xFF3B82F6),
     accentViolet: Color(0xFFB56BFF),
-    warm: Color(0xFFF7B84F),
-    success: Color(0xFF3FBF7F),
-    warning: Color(0xFFF7B84F),
-    danger: Color(0xFFFF6B6B),
+    warm: Color(0xFFF5B544),
+    success: Color(0xFF22C55E),
+    warning: Color(0xFFF5B544),
+    danger: Color(0xFFF43F5E),
   );
 
   static const light = PsPalette(
@@ -94,6 +93,7 @@ abstract final class PsRadius {
   static const double md = 12;
   static const double lg = 16;
   static const double pill = 999;
+  static const double xl = 20;
 }
 
 /// Durées de référence du cahier (§16/§39).
@@ -117,7 +117,7 @@ abstract final class PsGradients {
   static const primary = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [Color(0xFF7641EE), Color(0xFF417CF5)],
+    colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
   );
 
   /// Version foncée pour les éléments portant une icône blanche (contraste).

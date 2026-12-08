@@ -1,15 +1,24 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/chat_actions_tray.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/chat_image_strip.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/chat_round_button.dart';
+import 'package:playshop_app/shared/utils/pick_chat_images.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-/// Barre de saisie : « + » (bande d'options), champ arrondi, envoi.
-/// La bande se referme dès qu'on écrit : le champ garde toute sa largeur.
+/// Photos maximum par message.
+const _maxImages = 4;
+
+/// Barre de saisie : « + » (bande d'options), photos choisies, champ arrondi,
+/// envoi. La bande se referme dès qu'on écrit : le champ garde sa largeur.
 class ChatComposer extends StatefulWidget {
   const ChatComposer({super.key, required this.onSend});
 
-  final ValueChanged<String> onSend;
+  final void Function(String text, List<Uint8List> images) onSend;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -18,6 +27,7 @@ class ChatComposer extends StatefulWidget {
 class _ChatComposerState extends State<ChatComposer> {
   final _text = TextEditingController();
   final _focus = FocusNode();
+  final _images = <Uint8List>[];
   bool _open = false;
 
   @override
@@ -37,14 +47,27 @@ class _ChatComposerState extends State<ChatComposer> {
 
   void _send() {
     final value = _text.text.trim();
-    if (value.isEmpty) return;
-    widget.onSend(value);
+    if (value.isEmpty && _images.isEmpty) return;
+    widget.onSend(value, List.of(_images));
     _text.clear();
+    setState(_images.clear);
   }
 
   void _toggle() {
     if (!_open) _focus.unfocus();
     setState(() => _open = !_open);
+  }
+
+  Future<void> _pick({required bool camera}) async {
+    setState(() => _open = false);
+    final room = _maxImages - _images.length;
+    if (room <= 0) {
+      PsToast.error(context, AppLocalizations.of(context).chatImageLimit);
+      return;
+    }
+    final picked = await pickChatImages(camera: camera, max: room);
+    if (!mounted || picked.isEmpty) return;
+    setState(() => _images.addAll(picked));
   }
 
   @override
@@ -69,19 +92,25 @@ class _ChatComposerState extends State<ChatComposer> {
               alignment: Alignment.topCenter,
               child: _open
                   ? ChatActionsTray(
-                      onPick: () {
+                      onPhoto: () => _pick(camera: false),
+                      onCamera: () => _pick(camera: true),
+                      onOther: () {
                         setState(() => _open = false);
                         showComingSoon(context);
                       },
                     )
                   : const SizedBox(width: double.infinity),
             ),
+            if (_images.isNotEmpty)
+              ChatImageStrip(
+                images: _images,
+                onRemove: (i) => setState(() => _images.removeAt(i)),
+              ),
             Row(
               spacing: 10,
               children: [
-                _RoundButton(
+                ChatRoundButton(
                   label: _open ? l10n.chatCloseActions : l10n.chatAttach,
-                  gradient: true,
                   onTap: _toggle,
                   child: AnimatedRotation(
                     turns: _open ? .125 : 0,
@@ -135,10 +164,10 @@ class _ChatComposerState extends State<ChatComposer> {
                 ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _text,
                   builder: (_, v, _) {
-                    final ready = v.text.trim().isNotEmpty;
-                    return _RoundButton(
+                    final ready =
+                        v.text.trim().isNotEmpty || _images.isNotEmpty;
+                    return ChatRoundButton(
                       label: l10n.chatSend,
-                      gradient: true,
                       onTap: ready ? _send : null,
                       child: const Icon(
                         Icons.send_rounded,
@@ -151,48 +180,6 @@ class _ChatComposerState extends State<ChatComposer> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.label,
-    required this.gradient,
-    required this.onTap,
-    required this.child,
-  });
-
-  final String label;
-  final bool gradient;
-  final VoidCallback? onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      enabled: onTap != null,
-      label: label,
-      excludeSemantics: true,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: gradient ? PsBrand.vivid : null,
-            color: gradient ? null : PsBrand.fieldFill.withAlpha(0xCC),
-            border: gradient ? null : Border.all(color: PsBrand.fieldBorder),
-          ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: Center(child: child),
-          ),
         ),
       ),
     );

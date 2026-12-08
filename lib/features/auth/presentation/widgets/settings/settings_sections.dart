@@ -62,6 +62,7 @@ extension SettingsSectionUi on SettingsSection {
     SettingsSection.favorites => AppRoutes.favorites,
     SettingsSection.interests => AppRoutes.interests,
     SettingsSection.notifications => AppRoutes.permissions,
+    SettingsSection.security => AppRoutes.security,
     _ => null,
   };
 
@@ -70,5 +71,6 @@ extension SettingsSectionUi on SettingsSection {
       this == SettingsSection.account ||
       this == SettingsSection.statuses ||
       this == SettingsSection.favorites ||
-      this == SettingsSection.interests;
+      this == SettingsSection.interests ||
+      this == SettingsSection.security;
 }

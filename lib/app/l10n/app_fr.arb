@@ -593,6 +593,20 @@
   "shopMissingTitle": "À compléter avant l'envoi (bouton Modifier) :",
   "shopDeleteDraft": "Supprimer le brouillon",
   "shopDeleteDraftConfirm": "Supprimer ce brouillon de boutique ? Cette action est définitive.",
-  "shopDeleteDraftDone": "Brouillon supprimé."
+  "shopDeleteDraftDone": "Brouillon supprimé.",
+  "securityLogoutAllTitle": "Se déconnecter de tous les appareils",
+  "securityLogoutAllBody": "Ferme ta session ici et sur tous les autres appareils où tu es connecté(e). Tu devras te reconnecter partout.",
+  "securityLogoutAllConfirm": "Tout déconnecter ?",
+  "securityLogoutAllAction": "Tout déconnecter",
+  "chatOfferRemove": "Retirer le produit",
+  "messagesMarkUnread": "Marquer comme non lu",
+  "messagesMarkRead": "Marquer comme lu",
+  "messagesActionError": "Action impossible pour le moment. Réessaie.",
+  "chatImageLabel": "Photo",
+  "chatImageRemove": "Retirer la photo",
+  "chatImageLimit": "4 photos maximum par message.",
+  "offerNewBadge": "Nouveau",
+  "favoriteAddLabel": "Ajouter aux favoris",
+  "favoriteRemoveLabel": "Retirer des favoris"
 }
 

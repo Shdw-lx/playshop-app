@@ -15,7 +15,7 @@ class OfferBottomBar extends StatelessWidget {
   });
 
   final String buyLabel;
-  final VoidCallback onMessage;
+  final VoidCallback? onMessage;
   final VoidCallback onBuy;
 
   @override
@@ -67,8 +67,10 @@ class OfferBottomBar extends StatelessWidget {
 
               return Row(
                 children: [
-                  if (compact) message else Expanded(flex: 2, child: message),
-                  const SizedBox(width: 12),
+                  if (onMessage != null) ...[
+                    if (compact) message else Expanded(flex: 2, child: message),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     flex: 3,
                     child: OfferBuyButton(label: buyLabel, onPressed: onBuy),

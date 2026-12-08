@@ -81,16 +81,18 @@ flutter:
     - assets/onboarding/
 
   fonts:
-    - family: Inter
+    - family: PlusJakartaSans
       fonts:
-        - asset: assets/fonts/Inter_18pt-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans_400Regular.ttf
           weight: 400
-        - asset: assets/fonts/Inter_18pt-Medium.ttf
+        - asset: assets/fonts/PlusJakartaSans_500Medium.ttf
           weight: 500
-        - asset: assets/fonts/Inter_18pt-SemiBold.ttf
+        - asset: assets/fonts/PlusJakartaSans_600SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter_18pt-Bold.ttf
+        - asset: assets/fonts/PlusJakartaSans_700Bold.ttf
           weight: 700
+        - asset: assets/fonts/PlusJakartaSans_800ExtraBold.ttf
+          weight: 800
           
   generate: true 
 

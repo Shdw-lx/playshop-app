@@ -20,6 +20,7 @@ abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const signUp = '/auth/sign-up';
   static const interests = '/interests';
+  static const security = '/security';
   static const forgotPassword = '/auth/forgot-password';
   static const profileEdit = '/profile/edit';
   static const favorites = '/profile/favorites';
@@ -81,5 +82,6 @@ abstract final class AppRoutes {
     permissions,
     collection,
     '/interests',
+    security,
   ];
 }

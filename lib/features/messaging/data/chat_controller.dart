@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/features/messaging/data/messaging_providers.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 
@@ -15,6 +17,9 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
   final String conversationId;
   String? _cursor;
   bool _loadingMore = false;
+
+  /// Photos déjà envoyées au serveur, par message : pas de doublon au retry.
+  final _uploaded = <String, List<String>>{};
 
   @override
   Future<List<ChatMessage>> build() async {
@@ -76,9 +81,14 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
     ]);
   }
 
-  Future<void> send(String text) async {
+  /// `offer` : produit joint. `images` : photos de l'appareil à envoyer.
+  Future<void> send(
+    String text, {
+    MessageOffer? offer,
+    List<Uint8List> images = const [],
+  }) async {
     final clean = text.trim();
-    if (clean.isEmpty) return;
+    if (clean.isEmpty && images.isEmpty) return;
     final clientId = _newClientId();
     final local = ChatMessage(
       id: clientId,
@@ -87,6 +97,8 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
       sentAt: DateTime.now(),
       mine: true,
       status: MessageStatus.sending,
+      offer: offer,
+      localImages: images,
     );
     state = AsyncData([local, ...state.value ?? const <ChatMessage>[]]);
     await _deliver(local);
@@ -100,13 +112,30 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
 
   Future<void> _deliver(ChatMessage m) async {
     _replace(m.clientId, (x) => x.copyWith(status: MessageStatus.sending));
+    final repo = ref.read(messagingRepositoryProvider);
+    final media = ref.read(mediaRepositoryProvider);
     try {
-      final sent = await ref
-          .read(messagingRepositoryProvider)
-          .send(conversationId, text: m.text, clientId: m.clientId);
-      _replace(m.clientId, (_) => sent);
+      var ids = _uploaded[m.clientId];
+      if (ids == null && m.localImages.isNotEmpty) {
+        ids = await media.uploadImages(m.localImages);
+        _uploaded[m.clientId] = ids;
+      }
+      final sent = await repo.send(
+        conversationId,
+        text: m.text,
+        clientId: m.clientId,
+        offerId: m.offer?.id,
+        attachmentIds: ids ?? const [],
+      );
+      if (!ref.mounted) return; // on a quitté la conversation entre-temps
+      // On garde le produit et les photos locales si le serveur ne les rend pas.
+      _replace(
+        m.clientId,
+        (x) => sent.copyWith(offer: x.offer, localImages: x.localImages),
+      );
       ref.invalidate(conversationsProvider);
     } catch (_) {
+      if (!ref.mounted) return;
       _replace(m.clientId, (x) => x.copyWith(status: MessageStatus.failed));
     }
   }

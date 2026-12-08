@@ -1,26 +1,22 @@
-/// Chemins des images de l'identité néon (dossiers déclarés dans pubspec).
+import 'package:flutter/foundation.dart';
+
+/// Chemins des images de l'identité glass (dossiers déclarés dans pubspec).
 abstract final class PsAssets {
   static const _bg = 'assets/backgrounds/';
   static const _ill = 'assets/illustrations/';
 
-  static const _wide = ['ps_bg_waves_a', 'ps_bg_waves_b'];
-  static const _portrait = [
-    'ps_bg_waves_a_portrait',
-    'ps_bg_waves_b_portrait',
-    'ps_bg_portrait_c',
-    'ps_bg_portrait_d',
-    'ps_bg_portrait_e',
-  ];
+  /// Fond de l'app : une image par plateforme (iOS / Android).
+  static String get background => defaultTargetPlatform == TargetPlatform.iOS
+      ? '${_bg}ps_bg_ios.webp'
+      : '${_bg}ps_bg_android.webp';
 
-  /// Fond de vagues : paysage sur grand écran, portrait sur téléphone.
-  static String backdrop({required bool wide, int variant = 0}) {
-    final list = wide ? _wide : _portrait;
-    return '$_bg${list[variant % list.length]}.webp';
-  }
+  /// Transition : l'ancien appel `backdrop(...)` renvoie désormais le nouveau
+  /// fond. À supprimer quand plus aucun écran ne l'appelle.
+  @Deprecated('Utiliser PsAssets.background')
+  static String backdrop({bool wide = false, int variant = 0}) => background;
 
   /// Panier 3D (0 à 3), pour le panneau de connexion et le splash.
   static String heroCart(int i) => '${_bg}ps_hero_cart_${'abcd'[i % 4]}.webp';
-
   // États vides.
   static const emptySearch = '${_ill}empty_search.webp';
   static const emptyFavorites = '${_ill}empty_favorites.webp';

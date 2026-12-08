@@ -21,6 +21,7 @@ import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/features/shops/data/shop_providers.dart';
 
 /// Maquette 09 : fiche d'une offre. Téléphone : photo puis carte de détails.
 /// Tablette / ordinateur : photo à gauche, informations à droite.
@@ -99,6 +100,10 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final wide = ScreenSize.of(context).hasTwoPanes;
+    // Pas de « Message » sur un produit de ma propre boutique.
+    final ownOffer =
+        ref.watch(myShopsProvider).value?.any((s) => s.id == offer.shopId) ??
+        false;
     final favorite = ref.watch(
       isFavoriteProvider(FavoriteRef.offer(widget.id).key),
     );
@@ -133,13 +138,15 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
     );
     final bottomBar = OfferBottomBar(
       buyLabel: buyLabel,
-      onMessage: () => openConversation(
-        context,
-        ref,
-        kind: PeerKind.shop,
-        id: offer.shopId,
-        offerId: offer.id,
-      ),
+      onMessage: ownOffer
+          ? null
+          : () => openConversation(
+              context,
+              ref,
+              kind: PeerKind.shop,
+              id: offer.shopId,
+              offerId: offer.id,
+            ),
       onBuy: _soon,
     );
     OfferDetails details({

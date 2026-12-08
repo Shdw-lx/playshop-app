@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/app/router/nav_create_button.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
 
 /// Pastille de verre verticale, posée au-dessus de la page (aucun fond).
 /// Ordre : Accueil, Découvrir, [+], Messages, Profil.
@@ -42,14 +44,17 @@ class SideNavPill extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(40),
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+            filter: ImageFilter.blur(
+              sigmaX: PsGlass.blur,
+              sigmaY: PsGlass.blur,
+            ),
             child: Container(
               width: 68,
               padding: const EdgeInsets.symmetric(vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: .06),
+                color: PsGlass.fill,
                 borderRadius: BorderRadius.circular(40),
-                border: Border.all(color: Colors.white.withValues(alpha: .14)),
+                border: Border.all(color: PsGlass.border),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -57,7 +62,12 @@ class SideNavPill extends StatelessWidget {
                 children: [
                   item(0, PsIconName.home, l10n.navHome),
                   item(1, PsIconName.discover, l10n.navDiscover),
-                  _CreateItem(label: l10n.navCreate, onTap: onCreate),
+                  NavCreateButton(
+                    label: l10n.navCreate,
+                    onTap: onCreate,
+                    width: 48,
+                    height: 48,
+                  ),
                   item(2, PsIconName.chat, l10n.navMessages, badge: unread),
                   item(3, PsIconName.profile, l10n.navProfile),
                 ],
@@ -88,7 +98,7 @@ class _PillItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.ps;
-    final color = selected ? p.accent : p.textSecondary;
+    final color = selected ? p.accentViolet : p.textSecondary;
 
     return Tooltip(
       message: label,
@@ -142,43 +152,6 @@ class _PillItem extends StatelessWidget {
                   ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CreateItem extends StatelessWidget {
-  const _CreateItem({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: InkResponse(
-          onTap: onTap,
-          child: Container(
-            width: 48,
-            height: 40,
-            decoration: BoxDecoration(
-              gradient: PsGradients.primaryDeep,
-              borderRadius: BorderRadius.circular(PsRadius.md),
-              boxShadow: [
-                BoxShadow(
-                  color: context.ps.accent.withValues(alpha: .4),
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: const Icon(Icons.add, color: Colors.white),
           ),
         ),
       ),

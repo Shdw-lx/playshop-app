@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/data/discover_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
@@ -40,14 +42,16 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
     super.dispose();
   }
 
-  OutlineInputBorder _border(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(999),
-    borderSide: BorderSide(color: color),
-  );
+  OutlineInputBorder _border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(PsGlass.radiusButton),
+        borderSide: BorderSide(color: color, width: width),
+      );
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
 
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: _controller,
@@ -55,15 +59,16 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
         controller: _controller,
         onChanged: _apply,
         textInputAction: TextInputAction.search,
-        style: const TextStyle(fontSize: 15.5, color: Colors.white),
+        cursorColor: p.accent,
+        style: PsText.body.copyWith(color: p.textPrimary),
         decoration: InputDecoration(
           hintText: l10n.discoverSearchHint,
-          hintStyle: const TextStyle(color: PsBrand.fieldHint),
+          hintStyle: PsText.body.copyWith(color: p.textSecondary),
           filled: true,
-          fillColor: PsBrand.fieldFill,
-          contentPadding: const EdgeInsets.symmetric(vertical: 14),
+          fillColor: PsGlass.fill,
+          contentPadding: const EdgeInsets.symmetric(vertical: 16),
           prefixIcon: const Padding(
-            padding: EdgeInsets.all(13),
+            padding: EdgeInsets.all(15),
             child: PsIcon(PsIconName.search, size: 22, outlined: true),
           ),
           suffixIcon: value.text.isEmpty
@@ -71,11 +76,11 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
               : IconButton(
                   tooltip: l10n.discoverClear,
                   onPressed: _clear,
-                  icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                  icon: Icon(Icons.close_rounded, color: p.textSecondary),
                 ),
-          border: _border(PsBrand.fieldBorder),
-          enabledBorder: _border(PsBrand.fieldBorder),
-          focusedBorder: _border(PsBrand.fieldBorderFocus),
+          border: _border(PsGlass.border),
+          enabledBorder: _border(PsGlass.border),
+          focusedBorder: _border(p.accent, 1.5),
         ),
       ),
     );

@@ -1,204 +1,103 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_glass_card.dart';
 
-enum PsToastKind { success, info, warning, error }
+enum PsToastKind { success, error, info }
 
-/// Petites notifications passagères, au-dessus du contenu.
-/// Usage : PsToast.success(context, 'Profil enregistré');
-abstract final class PsToast {
-  static OverlayEntry? _current;
-
-  static void success(BuildContext c, String m) =>
-      _show(c, m, PsToastKind.success);
-  static void info(BuildContext c, String m) => _show(c, m, PsToastKind.info);
-  static void warning(BuildContext c, String m) =>
-      _show(c, m, PsToastKind.warning);
-  static void error(BuildContext c, String m) => _show(c, m, PsToastKind.error);
-
-  static void _show(BuildContext context, String message, PsToastKind kind) {
-    final overlay = Overlay.maybeOf(context, rootOverlay: true);
-    if (overlay == null) return;
-    _dismissNow();
-    late final OverlayEntry entry;
-    entry = OverlayEntry(
-      builder: (_) => _ToastView(
-        message: message,
-        kind: kind,
-        onDone: () => _remove(entry),
+/// Petit message en pilule (ajouté au panier, coupon invalide, connexion
+/// perdue…). `bottomOffset` : à régler au-dessus de la barre de navigation.
+void showPsToast(
+  BuildContext context,
+  String message, {
+  PsToastKind kind = PsToastKind.info,
+  String? actionLabel,
+  VoidCallback? onAction,
+  double bottomOffset = 96,
+}) {
+  final messenger = ScaffoldMessenger.of(context);
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        padding: EdgeInsets.zero,
+        margin: EdgeInsets.fromLTRB(16, 0, 16, bottomOffset),
+        duration: Duration(seconds: actionLabel == null ? 3 : 5),
+        content: _ToastBody(
+          message: message,
+          kind: kind,
+          actionLabel: actionLabel,
+          onAction: () {
+            messenger.hideCurrentSnackBar();
+            onAction?.call();
+          },
+        ),
       ),
     );
-    _current = entry;
-    overlay.insert(entry);
-  }
-
-  static void _remove(OverlayEntry entry) {
-    if (!identical(_current, entry)) return;
-    _current = null;
-    entry.remove();
-    entry.dispose();
-  }
-
-  static void _dismissNow() {
-    final entry = _current;
-    if (entry != null) _remove(entry);
-  }
 }
 
-({Color color, IconData icon, Duration time}) _style(PsToastKind kind) =>
-    switch (kind) {
-      PsToastKind.success => (
-        color: const Color(0xFF34D399),
-        icon: Icons.check_circle_rounded,
-        time: const Duration(seconds: 3),
-      ),
-      PsToastKind.info => (
-        color: PsBrand.blue,
-        icon: Icons.info_rounded,
-        time: const Duration(milliseconds: 3500),
-      ),
-      PsToastKind.warning => (
-        color: PsBrand.amber,
-        icon: Icons.warning_amber_rounded,
-        time: const Duration(seconds: 4),
-      ),
-      PsToastKind.error => (
-        color: PsBrand.error,
-        icon: Icons.error_rounded,
-        time: const Duration(seconds: 5),
-      ),
-    };
-
-class _ToastView extends StatefulWidget {
-  const _ToastView({
+class _ToastBody extends StatelessWidget {
+  const _ToastBody({
     required this.message,
     required this.kind,
-    required this.onDone,
+    required this.actionLabel,
+    required this.onAction,
   });
+
   final String message;
   final PsToastKind kind;
-  final VoidCallback onDone;
-
-  @override
-  State<_ToastView> createState() => _ToastViewState();
-}
-
-class _ToastViewState extends State<_ToastView>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: PsDurations.panel,
-  );
-  late final Animation<Offset> _slide = Tween(
-    begin: const Offset(0, -0.6),
-    end: Offset.zero,
-  ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_c);
-
-  Timer? _timer;
-  bool _closing = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _c.forward();
-    _timer = Timer(_style(widget.kind).time, _dismiss);
-  }
-
-  Future<void> _dismiss() async {
-    if (_closing || !mounted) return;
-    _closing = true;
-    _timer?.cancel();
-    await _c.reverse();
-    widget.onDone();
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _c.dispose();
-    super.dispose();
-  }
+  final String? actionLabel;
+  final VoidCallback onAction;
 
   @override
   Widget build(BuildContext context) {
-    final s = _style(widget.kind);
-    final reduce = MediaQuery.disableAnimationsOf(context);
-    final top = MediaQuery.paddingOf(context).top;
+    final p = context.ps;
+    final (IconData icon, Color color) = switch (kind) {
+      PsToastKind.success => (Icons.check_circle_rounded, p.success),
+      PsToastKind.error => (Icons.error_rounded, p.danger),
+      PsToastKind.info => (Icons.info_rounded, p.accentBlue),
+    };
 
-    Widget card = Material(
-      color: Colors.transparent,
-      child: GestureDetector(
-        onTap: _dismiss,
-        onVerticalDragEnd: (d) {
-          if ((d.primaryVelocity ?? 0) < 0) _dismiss();
-        },
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
-          decoration: BoxDecoration(
-            color: Color.alphaBlend(
-              s.color.withValues(alpha: .14),
-              const Color(0xFF15113A),
+    return PsGlassCard(
+      blur: true,
+      radius: PsGlass.radiusButton,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(width: PsSpacing.md),
+          Expanded(
+            child: Text(
+              message,
+              style: PsText.secondary.copyWith(color: p.textPrimary),
             ),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: s.color.withValues(alpha: .55)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: .35),
-                blurRadius: 24,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: s.color.withValues(alpha: .2),
-                ),
-                child: Icon(s.icon, size: 22, color: s.color),
+          if (actionLabel != null)
+            TextButton(
+              onPressed: onAction,
+              child: Text(
+                actionLabel!,
+                style: PsText.bodyStrong.copyWith(color: p.accentViolet),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  widget.message,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    card = FadeTransition(
-      opacity: _c,
-      child: reduce ? card : SlideTransition(position: _slide, child: card),
-    );
-
-    return Positioned(
-      top: top + 12,
-      left: 16,
-      right: 16,
-      child: Semantics(
-        liveRegion: true,
-        container: true,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: card,
-          ),
-        ),
+            ),
+        ],
       ),
     );
   }
+}
+
+/// Ancienne façon d'appeler les toasts : PsToast.success(context, 'Texte').
+abstract final class PsToast {
+  static void success(BuildContext context, String message) =>
+      showPsToast(context, message, kind: PsToastKind.success);
+
+  static void error(BuildContext context, String message) =>
+      showPsToast(context, message, kind: PsToastKind.error);
+
+  static void info(BuildContext context, String message) =>
+      showPsToast(context, message, kind: PsToastKind.info);
 }

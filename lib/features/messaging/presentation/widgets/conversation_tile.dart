@@ -22,11 +22,13 @@ class ConversationTile extends StatelessWidget {
     super.key,
     required this.conversation,
     required this.onTap,
+    this.onLongPress,
     this.selected = false,
   });
 
   final Conversation conversation;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final bool selected;
 
   @override
@@ -34,13 +36,16 @@ class ConversationTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = conversation;
     final unread = c.unreadCount > 0;
+    final lastLine = c.lastText.isEmpty && c.lastHasMedia
+        ? l10n.chatImageLabel
+        : c.lastText;
     final radius = BorderRadius.circular(22);
 
     return Semantics(
       button: true,
       label: [
         c.peer.name,
-        c.lastText,
+        lastLine,
         if (unread) l10n.messagesUnreadCount(c.unreadCount),
       ].join(', '),
       excludeSemantics: true,
@@ -60,6 +65,8 @@ class ConversationTile extends StatelessWidget {
           child: InkWell(
             borderRadius: radius,
             onTap: onTap,
+            onLongPress: onLongPress,
+            onSecondaryTap: onLongPress,
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
@@ -86,7 +93,7 @@ class ConversationTile extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          c.lastText,
+                          lastLine,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

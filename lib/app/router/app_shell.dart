@@ -53,6 +53,7 @@ class AppShell extends ConsumerWidget {
     }
 
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
       bottomNavigationBar: showNav
           ? BottomNavBar(

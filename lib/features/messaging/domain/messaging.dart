@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:playshop_app/shared/utils/format_price.dart';
 
 /// Avec qui on discute : une personne ou une boutique.
@@ -10,13 +12,18 @@ class Peer {
     required this.name,
     this.avatarUrl,
     this.username,
+    this.shopId,
   });
 
+  /// Identifiant de la personne (sert à reconnaître mes messages).
   final String id;
   final PeerKind kind;
   final String name;
   final String? avatarUrl;
   final String? username;
+
+  /// Pour une discussion avec une boutique : l'identifiant de la boutique.
+  final String? shopId;
 }
 
 /// L'offre à laquelle la conversation est rattachée (carte du haut).
@@ -45,6 +52,7 @@ class Conversation {
     required this.peer,
     required this.updatedAt,
     this.lastText = '',
+    this.lastHasMedia = false,
     this.unreadCount = 0,
     this.offer,
   });
@@ -53,11 +61,15 @@ class Conversation {
   final Peer peer;
   final DateTime updatedAt;
   final String lastText;
+
+  /// Le dernier message contient des photos (texte éventuellement vide).
+  final bool lastHasMedia;
   final int unreadCount;
   final MessageOffer? offer;
 
   Conversation copyWith({
     String? lastText,
+    bool? lastHasMedia,
     DateTime? updatedAt,
     int? unreadCount,
   }) => Conversation(
@@ -66,6 +78,7 @@ class Conversation {
     offer: offer,
     updatedAt: updatedAt ?? this.updatedAt,
     lastText: lastText ?? this.lastText,
+    lastHasMedia: lastHasMedia ?? this.lastHasMedia,
     unreadCount: unreadCount ?? this.unreadCount,
   );
 }
@@ -81,6 +94,9 @@ class ChatMessage {
     required this.sentAt,
     required this.mine,
     required this.status,
+    this.offer,
+    this.imageUrls = const [],
+    this.localImages = const [],
   });
 
   final String id;
@@ -92,13 +108,31 @@ class ChatMessage {
   final bool mine;
   final MessageStatus status;
 
-  ChatMessage copyWith({MessageStatus? status}) => ChatMessage(
+  /// Le produit joint au message (carte dans la bulle).
+  final MessageOffer? offer;
+
+  /// Photos déjà sur le serveur (adresses brutes, peut-être relatives).
+  final List<String> imageUrls;
+
+  /// Photos de l'appareil, affichées tant que le message vient d'être envoyé.
+  final List<Uint8List> localImages;
+
+  bool get hasImages => imageUrls.isNotEmpty || localImages.isNotEmpty;
+
+  ChatMessage copyWith({
+    MessageStatus? status,
+    MessageOffer? offer,
+    List<Uint8List>? localImages,
+  }) => ChatMessage(
     id: id,
     clientId: clientId,
     text: text,
     sentAt: sentAt,
     mine: mine,
     status: status ?? this.status,
+    offer: offer ?? this.offer,
+    imageUrls: imageUrls,
+    localImages: localImages ?? this.localImages,
   );
 }
 

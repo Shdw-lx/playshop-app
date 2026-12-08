@@ -3535,6 +3535,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Brouillon supprimé.'**
   String get shopDeleteDraftDone;
+
+  /// No description provided for @securityLogoutAllTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter de tous les appareils'**
+  String get securityLogoutAllTitle;
+
+  /// No description provided for @securityLogoutAllBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ferme ta session ici et sur tous les autres appareils où tu es connecté(e). Tu devras te reconnecter partout.'**
+  String get securityLogoutAllBody;
+
+  /// No description provided for @securityLogoutAllConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout déconnecter ?'**
+  String get securityLogoutAllConfirm;
+
+  /// No description provided for @securityLogoutAllAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout déconnecter'**
+  String get securityLogoutAllAction;
+
+  /// No description provided for @chatOfferRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le produit'**
+  String get chatOfferRemove;
+
+  /// No description provided for @messagesMarkUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme non lu'**
+  String get messagesMarkUnread;
+
+  /// No description provided for @messagesMarkRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lu'**
+  String get messagesMarkRead;
+
+  /// No description provided for @messagesActionError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action impossible pour le moment. Réessaie.'**
+  String get messagesActionError;
+
+  /// No description provided for @chatImageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get chatImageLabel;
+
+  /// No description provided for @chatImageRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get chatImageRemove;
+
+  /// No description provided for @chatImageLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'4 photos maximum par message.'**
+  String get chatImageLimit;
+
+  /// No description provided for @offerNewBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau'**
+  String get offerNewBadge;
+
+  /// No description provided for @favoriteAddLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get favoriteAddLabel;
+
+  /// No description provided for @favoriteRemoveLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get favoriteRemoveLabel;
 }
 
 class _AppLocalizationsDelegate

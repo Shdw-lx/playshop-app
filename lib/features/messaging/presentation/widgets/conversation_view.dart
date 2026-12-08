@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
@@ -5,11 +7,12 @@ import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/messaging/data/chat_controller.dart';
 import 'package:playshop_app/features/messaging/data/messaging_providers.dart';
+import 'package:playshop_app/features/messaging/data/pending_offer.dart';
 import 'package:playshop_app/features/messaging/domain/messaging_repository.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/blur_band.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/chat_composer.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/chat_header.dart';
-import 'package:playshop_app/features/messaging/presentation/widgets/chat_offer_card.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/chat_pending_offer.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/message_bubble.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/messaging_notice.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/size_reporter.dart';
@@ -44,6 +47,15 @@ class _ConversationViewState extends ConsumerState<ConversationView> {
     super.dispose();
   }
 
+  /// Le produit en attente part avec ce message, une seule fois.
+  void _send(String text, List<Uint8List> images) {
+    final offer = ref.read(pendingMessageOfferProvider(_id)).value;
+    ref
+        .read(chatProvider(_id).notifier)
+        .send(text, offer: offer, images: images);
+    if (offer != null) ref.read(pendingOfferProvider.notifier).clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -51,9 +63,9 @@ class _ConversationViewState extends ConsumerState<ConversationView> {
     final chat = ref.watch(chatProvider(_id));
     final controller = ref.read(chatProvider(_id).notifier);
     final me = ref.watch(myProfileProvider).value;
+    final pending = ref.watch(pendingMessageOfferProvider(_id)).value;
 
     final peer = conversation.value?.peer;
-    final offer = conversation.value?.offer;
 
     final peerAvatar = FeedAvatar(
       name: peer?.name ?? '',
@@ -136,24 +148,20 @@ class _ConversationViewState extends ConsumerState<ConversationView> {
                 right: 0,
                 child: SizeReporter(
                   onHeight: (h) => _headerHeight.value = h,
-                  child: Column(
-                    children: [
-                      BlurBand(
-                        child: ChatHeader(peer: peer, onBack: widget.onBack),
-                      ),
-                      if (offer != null)
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                          child: ChatOfferCard(offer: offer),
-                        ),
-                    ],
+                  child: BlurBand(
+                    child: ChatHeader(peer: peer, onBack: widget.onBack),
                   ),
                 ),
               ),
             ],
           ),
         ),
-        ChatComposer(onSend: controller.send),
+        if (pending != null)
+          ChatPendingOffer(
+            offer: pending,
+            onRemove: ref.read(pendingOfferProvider.notifier).clear,
+          ),
+        ChatComposer(onSend: _send),
       ],
     );
   }

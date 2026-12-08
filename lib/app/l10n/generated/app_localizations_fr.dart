@@ -1875,4 +1875,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shopDeleteDraftDone => 'Brouillon supprimé.';
+
+  @override
+  String get securityLogoutAllTitle => 'Se déconnecter de tous les appareils';
+
+  @override
+  String get securityLogoutAllBody =>
+      'Ferme ta session ici et sur tous les autres appareils où tu es connecté(e). Tu devras te reconnecter partout.';
+
+  @override
+  String get securityLogoutAllConfirm => 'Tout déconnecter ?';
+
+  @override
+  String get securityLogoutAllAction => 'Tout déconnecter';
+
+  @override
+  String get chatOfferRemove => 'Retirer le produit';
+
+  @override
+  String get messagesMarkUnread => 'Marquer comme non lu';
+
+  @override
+  String get messagesMarkRead => 'Marquer comme lu';
+
+  @override
+  String get messagesActionError =>
+      'Action impossible pour le moment. Réessaie.';
+
+  @override
+  String get chatImageLabel => 'Photo';
+
+  @override
+  String get chatImageRemove => 'Retirer la photo';
+
+  @override
+  String get chatImageLimit => '4 photos maximum par message.';
+
+  @override
+  String get offerNewBadge => 'Nouveau';
+
+  @override
+  String get favoriteAddLabel => 'Ajouter aux favoris';
+
+  @override
+  String get favoriteRemoveLabel => 'Retirer des favoris';
 }

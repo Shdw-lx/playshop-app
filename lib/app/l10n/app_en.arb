@@ -593,5 +593,16 @@
   "shopMissingTitle": "To complete before submitting (Edit button):",
   "shopDeleteDraft": "Delete draft",
   "shopDeleteDraftConfirm": "Delete this shop draft? This can't be undone.",
-  "shopDeleteDraftDone": "Draft deleted."
+  "shopDeleteDraftDone": "Draft deleted.",
+  "securityLogoutAllTitle": "Sign out of all devices",
+  "securityLogoutAllBody": "Ends your session here and on every other device where you're signed in. You'll need to sign in again everywhere.",
+  "securityLogoutAllConfirm": "Sign out everywhere?",
+  "securityLogoutAllAction": "Sign out everywhere",
+  "chatOfferRemove": "Remove the product",
+  "messagesMarkUnread": "Mark as unread",
+  "messagesMarkRead": "Mark as read",
+  "messagesActionError": "Couldn't do that right now. Try again.",
+  "chatImageLabel": "Photo",
+  "chatImageRemove": "Remove photo",
+  "chatImageLimit": "Up to 4 photos per message."
 }

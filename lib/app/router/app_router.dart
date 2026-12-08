@@ -43,6 +43,7 @@ import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dar
 import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
 import 'package:playshop_app/features/auth/presentation/pages/settings_page.dart';
+import 'package:playshop_app/features/auth/presentation/pages/security_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluate redirects when the session changes.
@@ -192,6 +193,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           initialId: state.uri.queryParameters['start'],
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.security,
+        builder: (_, _) => const SecurityPage(),
       ),
       GoRoute(
         path: AppRoutes.permissions,

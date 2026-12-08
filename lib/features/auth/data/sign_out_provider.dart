@@ -22,22 +22,40 @@ import 'package:playshop_app/features/interests/data/interests_controller.dart';
 final signOutProvider = Provider<Future<void> Function()>((ref) {
   return () async {
     await _revokeOnServer(ref);
-
-    await ref.read(profileLocalStoreProvider).clear();
-    await ref.read(interestsProvider.notifier).clear();
-
-    ref
-      ..invalidate(myProfileProvider)
-      ..invalidate(feedControllerProvider)
-      ..invalidate(offersProvider)
-      ..invalidate(myOffersProvider)
-      ..invalidate(myShopsProvider)
-      ..invalidate(shopProvider);
-
-    // En dernier : ferme la session, et le routeur renvoie vers la connexion.
-    await ref.read(sessionControllerProvider.notifier).signOut();
+    await _endSession(ref);
   };
 });
+
+/// Déconnexion de TOUS les appareils (POST /auth/logout-all). Contrairement
+/// à la déconnexion simple, un échec (hors ligne…) est relancé : la session
+/// reste ouverte et l'écran peut proposer de réessayer.
+final signOutAllProvider = Provider<Future<void> Function()>((ref) {
+  return () async {
+    await ref
+        .read(dioProvider)
+        .post<void>(ApiEndpoints.logoutAll)
+        .timeout(const Duration(seconds: 10));
+    await _endSession(ref);
+  };
+});
+
+/// Efface ce qui est gardé sur l'appareil, puis ferme la session locale.
+Future<void> _endSession(Ref ref) async {
+  ref.read(shopDraftStoreProvider).clear();
+  await ref.read(profileLocalStoreProvider).clear();
+  await ref.read(interestsProvider.notifier).clear();
+
+  ref
+    ..invalidate(myProfileProvider)
+    ..invalidate(feedControllerProvider)
+    ..invalidate(offersProvider)
+    ..invalidate(myOffersProvider)
+    ..invalidate(myShopsProvider)
+    ..invalidate(shopProvider);
+
+  // En dernier : ferme la session, et le routeur renvoie vers la connexion.
+  await ref.read(sessionControllerProvider.notifier).signOut();
+}
 
 /// Dit au serveur d'invalider le refresh token. Un échec (hors ligne, jeton
 /// déjà expiré) ne doit jamais empêcher la déconnexion locale.
@@ -53,7 +71,6 @@ Future<void> _revokeOnServer(Ref ref) async {
           options: Options(extra: {AuthInterceptor.skipAuth: true}),
         )
         .timeout(const Duration(seconds: 5));
-    ref.read(shopDraftStoreProvider).clear();
   } catch (_) {
     // Volontairement ignoré.
   }

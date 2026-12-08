@@ -22,13 +22,13 @@ abstract final class AppTheme {
       surfaceContainerHighest: p.surfaceRaised,
     );
 
-    // 'Inter' : police recommandée par le cahier (à confirmer). À déclarer dans
+    // 'PlusJakartaSans' : police recommandée par le cahier (à confirmer). À déclarer dans
     // pubspec.yaml (assets de police) ; repli sur la police système sinon.
     final base = ThemeData(
       useMaterial3: true,
       brightness: p.brightness,
       colorScheme: scheme,
-      fontFamily: 'Inter',
+      fontFamily: 'PlusJakartaSans',
     );
 
     return base.copyWith(

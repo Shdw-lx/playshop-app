@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/chat_images.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/chat_offer_card.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/conversation_tile.dart';
 
 /// Une bulle qui épouse la longueur du texte, avec l'avatar de l'auteur, l'heure
 /// et l'accusé : horloge (envoi), ✓ envoyé, ✓✓ reçu, ✓✓ bleu lu.
+/// Photos et produit joint s'affichent au-dessus du texte.
 class MessageBubble extends StatelessWidget {
   const MessageBubble({
     super.key,
@@ -24,6 +27,7 @@ class MessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final m = message;
+    final offer = m.offer;
     const round = Radius.circular(20);
     const tail = Radius.circular(6);
 
@@ -61,19 +65,23 @@ class MessageBubble extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: 4,
+          spacing: 6,
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                m.text,
-                style: const TextStyle(
-                  fontSize: 16,
-                  height: 1.3,
-                  color: Colors.white,
+            if (m.hasImages)
+              ChatImages(urls: m.imageUrls, bytes: m.localImages),
+            if (offer != null) ChatOfferCard(offer: offer),
+            if (m.text.isNotEmpty)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  m.text,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1.3,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-            ),
             Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 5,
@@ -102,7 +110,9 @@ class MessageBubble extends StatelessWidget {
 
     return Semantics(
       label:
-          '${m.text}, ${messageTime(context, m.sentAt)}'
+          '${m.hasImages ? '${l10n.chatImageLabel}, ' : ''}'
+          '${offer != null ? '${offer.name}, ' : ''}${m.text}, '
+          '${messageTime(context, m.sentAt)}'
           '${m.mine ? ', ${status.$2}' : ''}',
       excludeSemantics: true,
       child: Row(

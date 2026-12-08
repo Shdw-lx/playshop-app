@@ -1,126 +1,148 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 
-/// Champ de formulaire des écrans d'authentification et de profil :
-/// pilule sombre, icône à gauche, bouton œil pour les mots de passe.
-/// Multiligne (`maxLines` > 1) : coins moins arrondis.
+/// Champ de saisie « verre ». Avec `label`, le libellé reste au-dessus de la
+/// valeur ; sans `label` (anciens écrans), `hint` sert de libellé et monte
+/// au-dessus dès que l'on écrit.
 class PsTextField extends StatefulWidget {
   const PsTextField({
     super.key,
-    required this.controller,
-    required this.hint,
-    required this.icon,
+    this.label,
+    this.hint,
+    this.controller,
+    this.icon,
     this.obscure = false,
     this.keyboardType,
     this.textInputAction,
-    this.autofillHints,
+    this.textCapitalization = TextCapitalization.none,
     this.validator,
+    this.onChanged,
     this.onSubmitted,
+    this.errorText,
     this.enabled = true,
-    this.showLabel = '',
-    this.hideLabel = '',
-    this.inputFormatters,
+    this.autofillHints,
     this.maxLines = 1,
     this.minLines,
     this.maxLength,
-    this.textCapitalization = TextCapitalization.none,
+    this.inputFormatters,
+    this.showLabel,
+    this.hideLabel,
   });
 
-  final TextEditingController controller;
-  final String hint;
-  final IconData icon;
+  final String? label;
+  final String? hint;
+  final TextEditingController? controller;
+  final IconData? icon;
   final bool obscure;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
-  final Iterable<String>? autofillHints;
+  final TextCapitalization textCapitalization;
   final FormFieldValidator<String>? validator;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+  final String? errorText;
   final bool enabled;
-
-  /// Libellés d'accessibilité du bouton œil (déjà traduits).
-  final String showLabel;
-  final String hideLabel;
-  final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
   final int maxLines;
   final int? minLines;
   final int? maxLength;
-  final TextCapitalization textCapitalization;
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Textes d'accessibilité du bouton œil (mot de passe).
+  final String? showLabel;
+  final String? hideLabel;
 
   @override
   State<PsTextField> createState() => _PsTextFieldState();
 }
 
 class _PsTextFieldState extends State<PsTextField> {
-  bool _hidden = true;
+  late bool _hidden = widget.obscure;
 
-  bool get _multiline => !widget.obscure && widget.maxLines != 1;
+  OutlineInputBorder _border(Color color, [double width = 1]) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(PsGlass.radiusField),
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
 
-  OutlineInputBorder _border(Color color, [double width = 1]) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(_multiline ? 24 : PsRadius.pill),
-        borderSide: BorderSide(color: color, width: width),
+  Widget? _suffix(PsPalette p) {
+    if (widget.obscure) {
+      return IconButton(
+        tooltip: _hidden
+            ? (widget.showLabel ?? 'Afficher')
+            : (widget.hideLabel ?? 'Masquer'),
+        icon: Icon(
+          _hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+          color: p.textSecondary,
+          size: 22,
+        ),
+        onPressed: () => setState(() => _hidden = !_hidden),
       );
+    }
+    if (widget.errorText != null) {
+      return Icon(Icons.error_outline_rounded, color: p.danger, size: 22);
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final obscured = widget.obscure && _hidden;
+    final p = context.ps;
+    final hasLabel = widget.label != null;
+    final multiline = widget.maxLines > 1 || (widget.minLines ?? 1) > 1;
 
     return TextFormField(
       controller: widget.controller,
-      enabled: widget.enabled,
-      obscureText: obscured,
-      keyboardType: _multiline ? TextInputType.multiline : widget.keyboardType,
+      obscureText: _hidden,
+      keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
       textCapitalization: widget.textCapitalization,
-      autofillHints: widget.autofillHints,
       validator: widget.validator,
+      onChanged: widget.onChanged,
       onFieldSubmitted: widget.onSubmitted,
+      enabled: widget.enabled,
+      autofillHints: widget.autofillHints,
       inputFormatters: widget.inputFormatters,
+      maxLength: widget.maxLength,
       maxLines: widget.obscure ? 1 : widget.maxLines,
       minLines: widget.obscure ? null : widget.minLines,
-      maxLength: widget.maxLength,
-      // Pas de correction/suggestion sur e-mails et mots de passe.
-      autocorrect:
-          !widget.obscure && widget.keyboardType != TextInputType.emailAddress,
-      enableSuggestions: !widget.obscure,
-      cursorColor: PsBrand.fieldBorderFocus,
-      style: const TextStyle(fontSize: 15, color: Colors.white),
+      cursorColor: p.accent,
+      style: PsText.body.copyWith(color: p.textPrimary),
       decoration: InputDecoration(
-        hintText: widget.hint,
-        hintStyle: const TextStyle(fontSize: 15, color: PsBrand.fieldHint),
+        labelText: hasLabel ? widget.label : widget.hint,
+        hintText: hasLabel ? widget.hint : null,
+        errorText: widget.errorText,
+        counterText: multiline ? null : '',
+        floatingLabelBehavior: hasLabel
+            ? FloatingLabelBehavior.always
+            : FloatingLabelBehavior.auto,
+        labelStyle: PsText.body.copyWith(color: p.textSecondary),
+        floatingLabelStyle: PsText.caption.copyWith(color: p.textSecondary),
+        hintStyle: PsText.body.copyWith(
+          color: p.textSecondary.withValues(alpha: 0.8),
+        ),
+        counterStyle: PsText.caption.copyWith(color: p.textSecondary),
+        errorStyle: PsText.caption.copyWith(color: p.danger),
         filled: true,
-        fillColor: PsBrand.fieldFill,
-        counterStyle: const TextStyle(fontSize: 12, color: PsBrand.fieldHint),
-        contentPadding: EdgeInsets.symmetric(
-          vertical: _multiline ? 16 : 17,
-          horizontal: 8,
+        fillColor: PsGlass.fill,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: PsSpacing.lg,
+          vertical: 14,
         ),
-        prefixIcon: Padding(
-          padding: EdgeInsets.only(bottom: _multiline ? 52 : 0),
-          child: Icon(widget.icon, color: Colors.white, size: 22),
-        ),
-        suffixIcon: widget.obscure
-            ? IconButton(
-                tooltip: _hidden ? widget.showLabel : widget.hideLabel,
-                onPressed: () => setState(() => _hidden = !_hidden),
-                icon: Icon(
-                  _hidden
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  color: PsBrand.fieldHint,
-                  size: 21,
-                ),
-              )
-            : null,
-        border: _border(PsBrand.fieldBorder),
-        enabledBorder: _border(PsBrand.fieldBorder),
-        disabledBorder: _border(PsBrand.fieldBorder),
-        focusedBorder: _border(PsBrand.fieldBorderFocus, 1.6),
-        errorBorder: _border(PsBrand.error),
-        focusedErrorBorder: _border(PsBrand.error, 1.6),
-        errorStyle: const TextStyle(fontSize: 12.5, color: PsBrand.error),
-        errorMaxLines: 2,
+        prefixIcon: widget.icon == null
+            ? null
+            : Icon(widget.icon, color: p.textSecondary, size: 22),
+        suffixIcon: _suffix(p),
+        border: _border(PsGlass.border),
+        enabledBorder: _border(PsGlass.border),
+        disabledBorder: _border(PsGlass.border),
+        focusedBorder: _border(p.accent, 1.5),
+        errorBorder: _border(p.danger),
+        focusedErrorBorder: _border(p.danger, 1.5),
       ),
     );
   }

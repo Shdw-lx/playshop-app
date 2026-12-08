@@ -11,6 +11,7 @@ import 'package:playshop_app/features/messaging/presentation/widgets/messaging_n
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/conversation_actions_sheet.dart';
 
 /// Liste des conversations : titre, recherche, filtres et cartes (maquette 16).
 /// [selectedId] met en évidence la conversation ouverte à droite.
@@ -47,10 +48,7 @@ class ConversationListPane extends ConsumerWidget {
                   retryLabel: l10n.actionRetry,
                   onRetry: () => ref.invalidate(conversationsProvider),
                 ),
-          data: (all) {
-            final list = onlyUnread
-                ? all.where((c) => c.unreadCount > 0).toList()
-                : all;
+          data: (list) {
             if (list.isEmpty) {
               final filtered = searching || onlyUnread;
               return MessagingNotice(
@@ -76,6 +74,7 @@ class ConversationListPane extends ConsumerWidget {
                   conversation: c,
                   selected: c.id == selectedId,
                   onTap: () => onOpen(c.id),
+                  onLongPress: () => showConversationActions(context, ref, c),
                 );
               },
             );

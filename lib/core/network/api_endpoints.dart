@@ -9,6 +9,7 @@ class ApiEndpoints {
   static const google = '/auth/google';
   static const logout = '/auth/logout';
   static const forgotPassword = '/auth/forgot-password';
+  static const logoutAll = '/auth/logout-all';
 
   // Profile
   static const profileMe = '/profiles/me';

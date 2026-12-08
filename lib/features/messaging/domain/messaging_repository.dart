@@ -13,8 +13,10 @@ class MessagingUnavailable implements Exception {
 
 /// Contrat de la messagerie. L'implémentation réelle viendra avec le backend.
 abstract class MessagingRepository {
+  /// [query] : recherche faite par le serveur ; [unreadOnly] : non lus seulement.
   Future<CursorPage<Conversation>> conversations({
     String? query,
+    bool unreadOnly = false,
     String? cursor,
   });
   Future<Conversation> conversation(String id);
@@ -35,8 +37,11 @@ abstract class MessagingRepository {
     String conversationId, {
     required String text,
     required String clientId,
+    String? offerId,
+    List<String> attachmentIds = const [],
   });
   Future<void> markRead(String conversationId);
+  Future<void> markUnread(String conversationId);
   Future<int> unreadCount();
   Stream<MessagingEvent> events();
 }

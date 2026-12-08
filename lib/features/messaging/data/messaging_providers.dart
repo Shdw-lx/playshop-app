@@ -6,6 +6,7 @@ import 'package:playshop_app/features/messaging/data/dio_messaging_repository.da
 import 'package:playshop_app/features/messaging/data/messaging_socket.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/domain/messaging_repository.dart';
+import 'package:playshop_app/features/messaging/data/conversation_filter.dart';
 
 final messagingSocketProvider = Provider<MessagingSocket>((ref) {
   final base = Uri.parse(ref.watch(dioProvider).options.baseUrl);
@@ -55,9 +56,14 @@ class ConversationsController extends AsyncNotifier<List<Conversation>> {
   Future<List<Conversation>> build() async {
     ref.watch(sessionControllerProvider);
     final query = ref.watch(conversationQueryProvider).trim();
+    final unread =
+        ref.watch(conversationFilterProvider) == ConversationFilter.unread;
     final sub = _repo.events().listen(_onEvent);
     ref.onDispose(sub.cancel);
-    final page = await _repo.conversations(query: query.isEmpty ? null : query);
+    final page = await _repo.conversations(
+      query: query.isEmpty ? null : query,
+      unreadOnly: unread,
+    );
     _cursor = page.nextCursor;
     return page.items;
   }
@@ -71,10 +77,40 @@ class ConversationsController extends AsyncNotifier<List<Conversation>> {
     final c = list[i];
     final updated = c.copyWith(
       lastText: e.message.text,
+      lastHasMedia: e.message.hasImages,
       updatedAt: e.message.sentAt,
       unreadCount: e.message.mine ? c.unreadCount : c.unreadCount + 1,
     );
     state = AsyncData([updated, ...list.where((x) => x.id != c.id)]);
+  }
+
+  void _setUnread(String id, int count) {
+    final list = state.value;
+    if (list == null) return;
+    state = AsyncData([
+      for (final c in list)
+        if (c.id == id) c.copyWith(unreadCount: count) else c,
+    ]);
+  }
+
+  /// Marque une conversation lue ou non lue. L'écran change tout de suite ;
+  /// si le serveur refuse, on remet l'ancien état et on renvoie `false`.
+  Future<bool> setRead(String id, {required bool read}) async {
+    final prev = state.value?.where((c) => c.id == id).firstOrNull;
+    if (prev == null) return false;
+    _setUnread(id, read ? 0 : (prev.unreadCount > 0 ? prev.unreadCount : 1));
+    try {
+      if (read) {
+        await _repo.markRead(id);
+      } else {
+        await _repo.markUnread(id);
+      }
+      ref.invalidate(unreadCountProvider);
+      return true;
+    } catch (_) {
+      if (ref.mounted) _setUnread(id, prev.unreadCount);
+      return false;
+    }
   }
 
   Future<void> loadMore() async {
@@ -85,6 +121,8 @@ class ConversationsController extends AsyncNotifier<List<Conversation>> {
       final query = ref.read(conversationQueryProvider).trim();
       final page = await _repo.conversations(
         query: query.isEmpty ? null : query,
+        unreadOnly:
+            ref.read(conversationFilterProvider) == ConversationFilter.unread,
         cursor: cursor,
       );
       _cursor = page.nextCursor;

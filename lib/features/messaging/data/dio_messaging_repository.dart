@@ -23,16 +23,33 @@ class DioMessagingRepository implements MessagingRepository {
 
   final _cache = <String, Conversation>{};
 
-  Future<Map<String, dynamic>> _raw({String? cursor}) async {
+  Future<Map<String, dynamic>> _raw({
+    String? cursor,
+    String? query,
+    bool unreadOnly = false,
+  }) async {
     final res = await _dio.get<Map<String, dynamic>>(
       _base,
-      queryParameters: {'size': 30, 'cursor': ?cursor},
+      queryParameters: {
+        'size': 30,
+        'cursor': ?cursor,
+        if (query != null && query.isNotEmpty) 'q': query,
+        if (unreadOnly) 'unread': true,
+      },
     );
     return res.data ?? const {};
   }
 
-  Future<CursorPage<Conversation>> _page({String? cursor}) async {
-    final data = await _raw(cursor: cursor);
+  Future<CursorPage<Conversation>> _page({
+    String? cursor,
+    String? query,
+    bool unreadOnly = false,
+  }) async {
+    final data = await _raw(
+      cursor: cursor,
+      query: query,
+      unreadOnly: unreadOnly,
+    );
     final items = [
       for (final m in (data['items'] as List?) ?? const [])
         if (m is Map<String, dynamic>) conversationFrom(m),
@@ -43,42 +60,21 @@ class DioMessagingRepository implements MessagingRepository {
     return CursorPage(items, data['nextCursor'] as String?);
   }
 
-  bool _matches(Conversation c, String q) =>
-      c.peer.name.toLowerCase().contains(q) ||
-      c.lastText.toLowerCase().contains(q);
-
   @override
   Future<CursorPage<Conversation>> conversations({
     String? query,
+    bool unreadOnly = false,
     String? cursor,
-  }) async {
-    final q = query?.trim().toLowerCase();
-    if (q == null || q.isEmpty) return _page(cursor: cursor);
-    // Le serveur n'a pas de recherche : on filtre les pages chargées.
-    final found = <Conversation>[];
-    var next = cursor;
-    for (var i = 0; i < 5; i++) {
-      final page = await _page(cursor: next);
-      found.addAll(page.items.where((c) => _matches(c, q)));
-      next = page.nextCursor;
-      if (next == null || found.length >= 10) break;
-    }
-    return CursorPage(found, next);
-  }
+  }) => _page(cursor: cursor, query: query?.trim(), unreadOnly: unreadOnly);
 
   @override
   Future<Conversation> conversation(String id) async {
     final hit = _cache[id];
     if (hit != null) return hit;
-    String? next;
-    for (var i = 0; i < 10; i++) {
-      final page = await _page(cursor: next);
-      final found = page.items.where((c) => c.id == id).firstOrNull;
-      if (found != null) return found;
-      next = page.nextCursor;
-      if (next == null) break;
-    }
-    throw StateError('Conversation introuvable');
+    final res = await _dio.get<Map<String, dynamic>>('$_base/$id');
+    final c = conversationFrom(res.data ?? const {});
+    _cache[c.id] = c;
+    return c;
   }
 
   @override
@@ -87,13 +83,11 @@ class DioMessagingRepository implements MessagingRepository {
     required String id,
     String? offerId,
   }) async {
-    // L'API n'ouvre une discussion qu'avec une PERSONNE (userId). Pour une
-    // boutique il faut que le serveur accepte un shopId : en attendant,
-    // « bientôt ».
-    if (kind == PeerKind.shop) throw const MessagingUnavailable();
+    // Une boutique s'ouvre par son shopId, une personne par son userId.
+    // Le serveur ne rattache pas encore une offre à l'ouverture (offerId).
     final res = await _dio.post<Map<String, dynamic>>(
       _base,
-      data: {'userId': id},
+      data: kind == PeerKind.shop ? {'shopId': id} : {'userId': id},
     );
     final c = conversationFrom(res.data ?? const {});
     _cache[c.id] = c;
@@ -123,6 +117,8 @@ class DioMessagingRepository implements MessagingRepository {
     String conversationId, {
     required String text,
     required String clientId,
+    String? offerId,
+    List<String> attachmentIds = const [],
   }) async {
     final peerId = (await conversation(conversationId)).peer.id;
     final res = await _dio.post<Map<String, dynamic>>(
@@ -131,6 +127,8 @@ class DioMessagingRepository implements MessagingRepository {
         'conversationId': conversationId,
         'clientMessageId': clientId,
         'text': text,
+        'productId': ?offerId,
+        if (attachmentIds.isNotEmpty) 'attachmentIds': attachmentIds,
       },
     );
     return messageFrom(res.data ?? const {}, peerId);
@@ -139,6 +137,11 @@ class DioMessagingRepository implements MessagingRepository {
   @override
   Future<void> markRead(String conversationId) async {
     await _dio.put<void>('$_base/$conversationId/read');
+  }
+
+  @override
+  Future<void> markUnread(String conversationId) async {
+    await _dio.put<void>('$_base/$conversationId/unread');
   }
 
   @override

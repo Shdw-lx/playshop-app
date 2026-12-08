@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
+import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
+import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
+import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
+import 'package:playshop_app/shared/widgets/ps_badge.dart';
+import 'package:playshop_app/shared/widgets/ps_glass_card.dart';
+import 'package:playshop_app/shared/widgets/ps_heart_button.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
-/// Carte d'une offre : photo, nom et prix en FCFA.
-class DiscoverOfferTile extends StatelessWidget {
+/// Carte d'une offre : photo dans un cadre de verre, badge « Nouveau »
+/// (moins de 7 jours), cœur de favori, nom, prix, boutique.
+class DiscoverOfferTile extends ConsumerWidget {
   const DiscoverOfferTile({
     super.key,
     required this.offer,
@@ -16,67 +27,81 @@ class DiscoverOfferTile extends StatelessWidget {
   final int index;
   final VoidCallback onTap;
 
+  static bool _isNew(Offer offer) =>
+      DateTime.now().difference(offer.createdAt) < const Duration(days: 7);
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.ps;
+    final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final gradients = PsBrand.mediaGradients;
     final price = offer.priceLabel(locale);
+    final item = FavoriteRef.offer(offer.id);
+    final favorite = ref.watch(isFavoriteProvider(item.key));
+    final isNew = _isNew(offer);
 
-    return Semantics(
-      button: true,
-      label: '${offer.name}, $price',
-      excludeSemantics: true,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          onTap: onTap,
-          child: PsMediaFrame(
-            gradient: gradients[index % gradients.length],
-            imageUrl: offer.photoUrls.firstOrNull,
-            radius: 0,
-            child: Stack(
+    return Stack(
+      children: [
+        Semantics(
+          button: true,
+          label: [
+            offer.name,
+            price,
+            offer.shopName,
+            if (isNew) l10n.offerNewBadge,
+          ].join(', '),
+          excludeSemantics: true,
+          child: PsGlassCard(
+            radius: PsGlass.radiusTile,
+            padding: const EdgeInsets.all(8),
+            onTap: onTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: const Alignment(0, .1),
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: .72),
-                        ],
-                      ),
-                    ),
+                Expanded(
+                  child: PsMediaFrame(
+                    gradient: gradients[index % gradients.length],
+                    imageUrl: offer.photoUrls.firstOrNull,
+                    radius: 18,
+                    child: const SizedBox.expand(),
                   ),
                 ),
-                Positioned(
-                  left: 12,
-                  right: 12,
-                  bottom: 12,
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         offer.name,
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: PsText.bodyStrong.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: p.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         price,
-                        style: const TextStyle(
-                          fontSize: 13.5,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PsText.price.copyWith(
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: PsBrand.amber,
+                          color: p.warm,
                         ),
                       ),
+                      const SizedBox(height: 2),
+                      Text(
+                        offer.shopName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PsText.caption.copyWith(color: p.textSecondary),
+                      ),
+                      const SizedBox(height: 4),
                     ],
                   ),
                 ),
@@ -84,7 +109,18 @@ class DiscoverOfferTile extends StatelessWidget {
             ),
           ),
         ),
-      ),
+        if (isNew)
+          Positioned(top: 16, left: 16, child: PsBadge(l10n.offerNewBadge)),
+        Positioned(
+          top: 11,
+          right: 11,
+          child: PsHeartButton(
+            active: favorite,
+            label: favorite ? l10n.favoriteRemoveLabel : l10n.favoriteAddLabel,
+            onTap: () => toggleFavorite(context, ref, item),
+          ),
+        ),
+      ],
     );
   }
 }

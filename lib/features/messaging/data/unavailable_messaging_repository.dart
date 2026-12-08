@@ -11,6 +11,7 @@ class UnavailableMessagingRepository implements MessagingRepository {
   @override
   Future<CursorPage<Conversation>> conversations({
     String? query,
+    bool unreadOnly = false,
     String? cursor,
   }) async => _no();
 
@@ -35,10 +36,15 @@ class UnavailableMessagingRepository implements MessagingRepository {
     String conversationId, {
     required String text,
     required String clientId,
+    String? offerId,
+    List<String> attachmentIds = const [],
   }) async => _no();
 
   @override
   Future<void> markRead(String conversationId) async {}
+
+  @override
+  Future<void> markUnread(String conversationId) async {}
 
   @override
   Future<int> unreadCount() async => 0;

@@ -1857,4 +1857,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopDeleteDraftDone => 'Draft deleted.';
+
+  @override
+  String get securityLogoutAllTitle => 'Sign out of all devices';
+
+  @override
+  String get securityLogoutAllBody =>
+      'Ends your session here and on every other device where you\'re signed in. You\'ll need to sign in again everywhere.';
+
+  @override
+  String get securityLogoutAllConfirm => 'Sign out everywhere?';
+
+  @override
+  String get securityLogoutAllAction => 'Sign out everywhere';
+
+  @override
+  String get chatOfferRemove => 'Remove the product';
+
+  @override
+  String get messagesMarkUnread => 'Mark as unread';
+
+  @override
+  String get messagesMarkRead => 'Mark as read';
+
+  @override
+  String get messagesActionError => 'Couldn\'t do that right now. Try again.';
+
+  @override
+  String get chatImageLabel => 'Photo';
+
+  @override
+  String get chatImageRemove => 'Remove photo';
+
+  @override
+  String get chatImageLimit => 'Up to 4 photos per message.';
+
+  @override
+  String get offerNewBadge => 'Nouveau';
+
+  @override
+  String get favoriteAddLabel => 'Ajouter aux favoris';
+
+  @override
+  String get favoriteRemoveLabel => 'Retirer des favoris';
 }

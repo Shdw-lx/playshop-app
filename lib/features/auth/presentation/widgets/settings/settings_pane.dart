@@ -8,6 +8,7 @@ import 'package:playshop_app/features/favorites/presentation/pages/favorites_pag
 import 'package:playshop_app/features/interests/presentation/pages/interests_page.dart';
 import 'package:playshop_app/shared/widgets/pane_scope.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/features/auth/presentation/pages/security_page.dart';
 
 /// Contenu d'une section dans le panneau de droite des Paramètres.
 class SettingsPane extends StatelessWidget {
@@ -23,6 +24,7 @@ class SettingsPane extends StatelessWidget {
         SettingsSection.statuses => const StatusesPage(),
         SettingsSection.favorites => const FavoritesPage(),
         SettingsSection.interests => const InterestsPage(),
+        SettingsSection.security => const SecurityPage(),
         _ => _Soon(section: section),
       },
     );

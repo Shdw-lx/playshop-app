@@ -30,7 +30,7 @@ class ChatHeader extends StatelessWidget {
       if (p == null) return;
       context.push(
         shop
-            ? AppRoutes.shopPath(p.id)
+            ? AppRoutes.shopPath(p.shopId ?? p.id)
             : AppRoutes.publicProfilePath(username!, userId: p.id),
       );
     }
