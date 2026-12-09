@@ -5,7 +5,7 @@ import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/shared/widgets/ps_glass_card.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
-/// Une offre en ligne : miniature, nom, boutique, prix (résultats filtrés).
+/// Une offre en ligne : miniature, nom, boutique, prix ambre à droite.
 class DiscoverResultRow extends StatelessWidget {
   const DiscoverResultRow({
     super.key,
@@ -30,19 +30,19 @@ class DiscoverResultRow extends StatelessWidget {
       label: '${offer.name}, ${offer.shopName}, $price',
       excludeSemantics: true,
       child: PsGlassCard(
-        radius: 22,
-        padding: const EdgeInsets.all(10),
+        radius: 24,
+        padding: const EdgeInsets.all(7),
         onTap: onTap,
         child: Row(
-          spacing: 14,
+          spacing: 12,
           children: [
             SizedBox(
-              width: 76,
-              height: 76,
+              width: 56,
+              height: 56,
               child: PsMediaFrame(
                 gradient: gradients[index % gradients.length],
                 imageUrl: offer.photoUrls.firstOrNull,
-                radius: 16,
+                radius: 18,
                 child: const SizedBox.shrink(),
               ),
             ),
@@ -52,9 +52,10 @@ class DiscoverResultRow extends StatelessWidget {
                 children: [
                   Text(
                     offer.name,
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: PsText.bodyStrong.copyWith(
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: p.textPrimary,
                     ),
@@ -64,17 +65,25 @@ class DiscoverResultRow extends StatelessWidget {
                     offer.shopName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PsText.secondary.copyWith(color: p.textSecondary),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    price,
-                    style: PsText.bodyStrong.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: p.warm,
-                    ),
+                    style: PsText.caption.copyWith(color: p.textSecondary),
                   ),
                 ],
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 110),
+              child: Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Text(
+                  price,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: PsText.caption.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: p.warm,
+                  ),
+                ),
               ),
             ),
           ],
