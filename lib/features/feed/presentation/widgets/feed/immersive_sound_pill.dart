@@ -11,8 +11,8 @@ class ImmersiveSoundPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.black45,
-        borderRadius: BorderRadius.circular(999),
+        color: const Color(0x991A1A22),
+        border: Border.all(color: const Color(0x24FFFFFF)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

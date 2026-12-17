@@ -103,19 +103,34 @@ class ImmersivePage extends ConsumerWidget {
           ],
         ),
       ),
+      lead: post.isMine
+          ? null
+          : ImmersiveLeadAvatar(
+              avatar: FeedAvatar(
+                name: name,
+                url: post.authorAvatarUrl,
+                size: 46,
+              ),
+              followLabel: l10n.immersiveFollow,
+              onOpen: () => openAuthorProfile(context, post),
+              onFollow: () async {
+                if (!await requireSignedIn(context, ref)) return;
+                if (context.mounted) showComingSoon(context);
+              },
+            ),
       rail: ImmersiveRail(
         children: [
           RailButton(
             label: l10n.postLike,
             count: post.likeCount,
             onTap: like,
-            icon: PsIcon(PsIconName.love, outlined: !post.likedByMe, size: 34),
+            icon: PsIcon(PsIconName.love, outlined: !post.likedByMe, size: 24),
           ),
           RailButton(
             label: l10n.postComment,
             count: post.commentCount,
             onTap: () => showCommentsSheet(context, post.id),
-            icon: const PsIcon(PsIconName.chat, outlined: true, size: 34),
+            icon: const PsIcon(PsIconName.chat, outlined: true, size: 24),
           ),
           RailButton(
             label: l10n.immersiveSave,
@@ -125,7 +140,7 @@ class ImmersivePage extends ConsumerWidget {
             },
             icon: Icon(
               saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-              size: 34,
+              size: 24,
               color: Colors.white,
             ),
           ),
@@ -136,7 +151,7 @@ class ImmersivePage extends ConsumerWidget {
               path: AppRoutes.postPath(post.id),
               item: item,
             ),
-            icon: const PsIcon(PsIconName.share, outlined: true, size: 34),
+            icon: const PsIcon(PsIconName.share, outlined: true, size: 24),
           ),
         ],
       ),
@@ -145,7 +160,6 @@ class ImmersivePage extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          ImmersiveWhyPill(onTap: options),
           ImmersiveAuthor(
             avatar: FeedAvatar(
               name: name,

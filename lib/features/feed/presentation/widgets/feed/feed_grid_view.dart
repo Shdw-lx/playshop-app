@@ -20,6 +20,7 @@ class FeedGridView extends ConsumerWidget {
     required this.controller,
     required this.showBanner,
     this.onOpen,
+    this.header,
   });
 
   final ScrollController controller;
@@ -28,11 +29,14 @@ class FeedGridView extends ConsumerWidget {
   /// Si fourni, remplace l'ouverture plein écran (panneau de droite).
   final ValueChanged<Post>? onOpen;
 
+  /// En-tête (logo, onglets) qui défile avec la grille.
+  final Widget? header;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     // Sous la barre flottante (60 px) du fil.
-    final top = MediaQuery.paddingOf(context).top + 72;
+    final top = 8.0;
 
     final custom = onOpen;
     void open(Post p) => custom != null
@@ -44,9 +48,18 @@ class FeedGridView extends ConsumerWidget {
     // Grand écran : une publication par ligne ; téléphone : deux.
     final single = ScreenSize.of(context).hasTwoPanes;
 
-    Widget row(List<Post> r) {
+    Widget row(List<Post> r, List<String> offerIds) {
       if (r.length == 1 && isOfferAnnouncement(r.first)) {
-        return FeedOfferRow(post: r.first, onTap: () => open(r.first));
+        final post = r.first;
+        return FeedOfferRow(
+          post: post,
+          onTap: () => custom != null
+              ? custom(post)
+              : context.push(
+                  AppRoutes.offerPath(post.product!.id),
+                  extra: offerIds,
+                ),
+        );
       }
       if (single) {
         return Column(spacing: 10, children: [for (final p in r) tile(p)]);
@@ -81,6 +94,11 @@ class FeedGridView extends ConsumerWidget {
               );
             }
             final rows = feedRows(posts);
+            // Offres annoncées, dans l'ordre du fil : on glisse de l'une à l'autre.
+            final offerIds = <String>[
+              for (final p in posts)
+                if (isOfferAnnouncement(p)) p.product!.id,
+            ];
             return SliverList.separated(
               itemCount: rows.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
@@ -90,7 +108,7 @@ class FeedGridView extends ConsumerWidget {
                     (_) => ref.read(feedControllerProvider.notifier).loadMore(),
                   );
                 }
-                return row(rows[i]);
+                return row(rows[i], offerIds);
               },
             );
           },
@@ -110,6 +128,13 @@ class FeedGridView extends ConsumerWidget {
             padding: EdgeInsets.fromLTRB(16, top, 16, 24),
             sliver: SliverMainAxisGroup(
               slivers: [
+                if (header != null)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: header,
+                    ),
+                  ),
                 if (showBanner)
                   const SliverToBoxAdapter(
                     child: Padding(

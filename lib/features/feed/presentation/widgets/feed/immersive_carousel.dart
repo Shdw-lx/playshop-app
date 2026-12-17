@@ -70,7 +70,7 @@ class _ImmersiveCarouselState extends State<ImmersiveCarousel> {
         ),
         if (_index > 0)
           _Arrow(
-            alignment: const Alignment(-1, -.4),
+            alignment: const Alignment(-1, -.55),
             icon: Icons.chevron_left_rounded,
             label: l10n.carouselPrevious,
             left: true,
@@ -78,7 +78,7 @@ class _ImmersiveCarouselState extends State<ImmersiveCarousel> {
           ),
         if (_index < last)
           _Arrow(
-            alignment: const Alignment(1, -.4),
+            alignment: const Alignment(1, -.55),
             icon: Icons.chevron_right_rounded,
             label: l10n.carouselNext,
             left: false,

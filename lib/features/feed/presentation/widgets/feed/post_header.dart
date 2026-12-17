@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
@@ -56,19 +57,17 @@ class PostHeader extends ConsumerWidget {
                         name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                        style: PsText.bodyStrong.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: context.ps.textPrimary,
                         ),
                       ),
                       Text(
                         handle == null ? time : '$handle · $time',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          color: PsBrand.fieldHint,
+                        style: PsText.caption.copyWith(
+                          color: context.ps.textSecondary,
                         ),
                       ),
                     ],
@@ -81,7 +80,7 @@ class PostHeader extends ConsumerWidget {
         if (post.isMine)
           PopupMenuButton<String>(
             tooltip: l10n.postMenu,
-            color: PsBrand.waveDeep,
+            color: const Color(0xFF20212C),
             icon: const PsIcon(PsIconName.more, size: 22, outlined: true),
             onSelected: (_) => onDelete(),
             itemBuilder: (_) => [

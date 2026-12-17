@@ -5,19 +5,22 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_photo.dart';
 
-/// Média plein écran + voiles + colonne d'actions + légende.
-/// La colonne d'actions est juste au-dessus de la légende (maquette 08).
+/// Média plein écran + voiles + colonne d'actions + légende (maquette I1).
+/// La colonne d'actions est à droite, centrée dans la hauteur ; la légende
+/// est en bas. [lead] (avatar de l'auteur) se pose au-dessus de la colonne.
 class ImmersiveFrame extends StatelessWidget {
   const ImmersiveFrame({
     super.key,
     required this.media,
     required this.rail,
     required this.caption,
+    this.lead,
   });
 
   final Widget media;
   final Widget rail;
   final Widget caption;
+  final Widget? lead;
 
   @override
   Widget build(BuildContext context) {
@@ -32,41 +35,40 @@ class ImmersiveFrame extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0x99000000),
+                  Color(0x80000000),
                   Color(0x00000000),
                   Color(0x00000000),
-                  Color(0xCC000000),
+                  Color(0xD9000000),
                 ],
-                stops: [0, .2, .45, 1],
+                stops: [0, .15, .5, 1],
               ),
             ),
           ),
         ),
-        Positioned.fill(
+        Align(
+          alignment: const Alignment(1, -.13),
+          child: Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 24,
+              children: [?lead, rail],
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomLeft,
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               16,
               0,
-              6,
-              28 + MediaQuery.viewPaddingOf(context).bottom,
+              16,
+              (MediaQuery.viewPaddingOf(context).bottom < 24.0
+                      ? 24.0
+                      : MediaQuery.viewPaddingOf(context).bottom) +
+                  48,
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: Alignment.centerRight,
-                  // Même axe vertical que le bouton « … » du pied (48 px) :
-                  // la colonne fait 64 px, on la décale de (64 − 48) / 2.
-                  child: Transform.translate(
-                    offset: const Offset(8, 0),
-                    child: rail,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                caption,
-              ],
-            ),
+            child: caption,
           ),
         ),
       ],

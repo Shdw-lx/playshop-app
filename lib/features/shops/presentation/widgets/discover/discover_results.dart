@@ -24,8 +24,6 @@ class DiscoverResults extends ConsumerWidget {
     final filter = ref.watch(discoverFilterProvider);
     final searching = query.isActive || filter.isActive;
 
-    void open(Offer o) => context.push(AppRoutes.offerPath(o.id));
-
     return ref
         .watch(offersProvider(query))
         .when(
@@ -40,6 +38,10 @@ class DiscoverResults extends ConsumerWidget {
           ),
           data: (all) {
             final offers = filter.apply(all);
+            // Ids des résultats affichés : on glisse de l'un à l'autre.
+            final ids = [for (final o in offers) o.id];
+            void open(Offer o) =>
+                context.push(AppRoutes.offerPath(o.id), extra: ids);
             if (offers.isEmpty) {
               return SliverToBoxAdapter(
                 child: _Empty(

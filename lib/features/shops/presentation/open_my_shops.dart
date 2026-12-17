@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 
-/// « Mes boutiques » : crée la première boutique, ou ouvre la vitrine.
+/// « Mes boutiques » : crée la première boutique, ou ouvre la liste.
 /// (Avec plusieurs boutiques, une liste viendra ; pour l'instant la première.)
 Future<void> openMyShops(BuildContext context) async {
   final router = GoRouter.of(context);
@@ -13,6 +13,6 @@ Future<void> openMyShops(BuildContext context) async {
   if (shops.isEmpty) {
     router.push(AppRoutes.createShop);
   } else {
-    router.push(AppRoutes.shopPath(shops.first.id));
+    router.push(AppRoutes.myShops);
   }
 }

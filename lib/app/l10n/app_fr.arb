@@ -607,6 +607,36 @@
   "chatImageLimit": "4 photos maximum par message.",
   "offerNewBadge": "Nouveau",
   "favoriteAddLabel": "Ajouter aux favoris",
-  "favoriteRemoveLabel": "Retirer des favoris"
+  "favoriteRemoveLabel": "Retirer des favoris",
+  "offerBuyVerb": "Acheter",
+  "offerReserveVerb": "Réserver",
+  "offerOrderVerb": "Commander",
+  "offerPhotoCounter": "Glisse · {current}/{total}",
+  "@offerPhotoCounter": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "myShopsTitle": "Mes boutiques",
+  "myShopsKindLine": "Boutique {kind}",
+  "@myShopsKindLine": { "placeholders": { "kind": { "type": "String" } } },
+  "shopStateActive": "Active",
+  "shopStateDraft": "Brouillon",
+  "shopStatePending": "En vérification",
+  "shopStateRestricted": "Restreinte",
+  "shopStateSuspended": "Suspendue",
+  "shopStateClosed": "Fermée",
+  "feedVisitorPrompt": "Connecte-toi pour aimer, acheter ou réserver.",
+  "feedVisitorCreate": "Créer un compte",
+  "createPostKindVideoHint": "Courte ou longue",
+  "createPostKindPhotoHint": "Une seule image",
+  "createPostKindCarouselHint": "Plusieurs photos",
+  "createPostKindTextHint": "Annonce ou conseil",
+  "createPostDraftSave": "Brouillon",
+  "studioCover": "Couverture",
+  "studioSoundTool": "Son",
+  "soundSearch": "Rechercher un son",
+  "soundUseOriginal": "Utiliser mon son original"
 }
 

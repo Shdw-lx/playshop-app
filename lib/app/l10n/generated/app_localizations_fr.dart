@@ -1919,4 +1919,78 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get favoriteRemoveLabel => 'Retirer des favoris';
+
+  @override
+  String get offerBuyVerb => 'Acheter';
+
+  @override
+  String get offerReserveVerb => 'Réserver';
+
+  @override
+  String get offerOrderVerb => 'Commander';
+
+  @override
+  String offerPhotoCounter(int current, int total) {
+    return 'Glisse · $current/$total';
+  }
+
+  @override
+  String get myShopsTitle => 'Mes boutiques';
+
+  @override
+  String myShopsKindLine(String kind) {
+    return 'Boutique $kind';
+  }
+
+  @override
+  String get shopStateActive => 'Active';
+
+  @override
+  String get shopStateDraft => 'Brouillon';
+
+  @override
+  String get shopStatePending => 'En vérification';
+
+  @override
+  String get shopStateRestricted => 'Restreinte';
+
+  @override
+  String get shopStateSuspended => 'Suspendue';
+
+  @override
+  String get shopStateClosed => 'Fermée';
+
+  @override
+  String get feedVisitorPrompt =>
+      'Connecte-toi pour aimer, acheter ou réserver.';
+
+  @override
+  String get feedVisitorCreate => 'Créer un compte';
+
+  @override
+  String get createPostKindVideoHint => 'Courte ou longue';
+
+  @override
+  String get createPostKindPhotoHint => 'Une seule image';
+
+  @override
+  String get createPostKindCarouselHint => 'Plusieurs photos';
+
+  @override
+  String get createPostKindTextHint => 'Annonce ou conseil';
+
+  @override
+  String get createPostDraftSave => 'Brouillon';
+
+  @override
+  String get studioCover => 'Couverture';
+
+  @override
+  String get studioSoundTool => 'Son';
+
+  @override
+  String get soundSearch => 'Rechercher un son';
+
+  @override
+  String get soundUseOriginal => 'Utiliser mon son original';
 }

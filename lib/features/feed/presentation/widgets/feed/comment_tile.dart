@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/domain/comment.dart';
@@ -17,50 +18,51 @@ class CommentTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     final me = comment.isMine ? ref.watch(myProfileProvider).value : null;
     final name = me?.displayName ?? comment.authorName;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 10,
+      spacing: 12,
       children: [
         FeedAvatar(
           name: name,
           bytes: me?.avatarBytes,
           url: me?.avatarUrl ?? comment.authorAvatarUrl,
-          size: 36,
+          size: 38,
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 2,
             children: [
               Text.rich(
                 TextSpan(
                   text: name,
-                  style: const TextStyle(
-                    fontSize: 14,
+                  style: PsText.caption.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: const Color(0xFFCBD5E1),
                   ),
                   children: [
                     TextSpan(
                       text: '  ${postTimeAgo(context, comment.createdAt)}',
-                      style: const TextStyle(
-                        fontSize: 12,
+                      style: PsText.caption.copyWith(
+                        fontSize: 11,
                         fontWeight: FontWeight.w400,
-                        color: PsBrand.fieldHint,
+                        color: p.textSecondary,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 2),
               Text(
                 comment.text,
-                style: const TextStyle(
-                  fontSize: 14.5,
+                style: PsText.body.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                   height: 1.35,
-                  color: Colors.white,
+                  color: p.textPrimary,
                 ),
               ),
             ],
@@ -71,10 +73,10 @@ class CommentTile extends ConsumerWidget {
             tooltip: l10n.commentsDelete,
             visualDensity: VisualDensity.compact,
             onPressed: onDelete,
-            icon: const Icon(
+            icon: Icon(
               Icons.delete_outline_rounded,
               size: 20,
-              color: PsBrand.fieldHint,
+              color: p.textSecondary,
             ),
           ),
       ],

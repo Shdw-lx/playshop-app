@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/shop_labels.dart';
@@ -18,13 +20,13 @@ class ShopEmptyTab extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(40, 36, 40, 0),
       child: Column(
+        spacing: 14,
         children: [
           PsIcon(icon, size: 48, outlined: true),
-          const SizedBox(height: 14),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: PsBrand.bodyText),
+            style: PsText.body.copyWith(color: context.ps.textSecondary),
           ),
         ],
       ),
@@ -41,6 +43,7 @@ class ShopAboutTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
+    final p = context.ps;
     final location = [
       shop.area,
       shop.city,
@@ -49,29 +52,18 @@ class ShopAboutTab extends StatelessWidget {
 
     Widget row(String label, String value) => Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: PsBrand.fieldFill,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: PsBrand.fieldBorder),
+        color: PsGlass.fill,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: PsGlass.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 4,
         children: [
-          Text(
-            label,
-            style: const TextStyle(fontSize: 12.5, color: PsBrand.fieldHint),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 15,
-              height: 1.4,
-              color: Colors.white,
-            ),
-          ),
+          Text(label, style: PsText.caption.copyWith(color: p.textSecondary)),
+          Text(value, style: PsText.body.copyWith(color: p.textPrimary)),
         ],
       ),
     );
@@ -79,6 +71,7 @@ class ShopAboutTab extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
+        spacing: 10,
         children: [
           if (shop.description != null)
             row(l10n.shopAboutDescription, shop.description!),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 
@@ -11,6 +12,7 @@ class ShopStatusBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     final text = switch (status) {
       ShopStatus.active => null,
       ShopStatus.draft => l10n.shopStatusDraft,
@@ -27,21 +29,20 @@ class ShopStatusBanner extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: PsBrand.amber.withValues(alpha: .12),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: PsBrand.amber.withValues(alpha: .45)),
+          color: p.warning.withValues(alpha: .12),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: p.warning.withValues(alpha: .45)),
         ),
         child: Row(
+          spacing: 10,
           children: [
-            const Icon(Icons.info_outline_rounded, color: PsBrand.amber),
-            const SizedBox(width: 10),
+            Icon(Icons.info_outline_rounded, color: p.warning),
             Expanded(
               child: Text(
                 text,
-                style: const TextStyle(
-                  fontSize: 13.5,
+                style: PsText.secondary.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: p.textPrimary,
                 ),
               ),
             ),

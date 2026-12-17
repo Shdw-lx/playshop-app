@@ -12,7 +12,7 @@ import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_ra
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_sheets.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_timeline.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_cta_bar.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:video_player/video_player.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_stub.dart'
@@ -191,54 +191,57 @@ class _VideoStudioPageState extends State<VideoStudioPage> {
             onMove: _moveText,
             onTap: _text,
           ),
+          const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x8C000000),
+                    Color(0x00000000),
+                    Color(0x00000000),
+                    Color(0xB3000000),
+                  ],
+                  stops: [0, .18, .55, 1],
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             child: Column(
               children: [
                 StudioTopBar(
                   onBack: () => Navigator.of(context).pop(),
                   onSound: () => showSoundSheet(context),
+                  onCover: () => showComingSoon(context),
                 ),
                 Expanded(
                   child: Align(
                     alignment: Alignment.topRight,
                     child: Padding(
-                      padding: const EdgeInsets.only(top: 12, right: 4),
+                      padding: const EdgeInsets.only(top: 54, right: 12),
                       child: StudioRail(
                         onText: _text,
                         onVoice: () => showComingSoon(context),
+                        onSound: () => showSoundSheet(context),
                         onFilter: _filter,
                         onSpeed: _speed,
                       ),
                     ),
                   ),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        PsBrand.welcomeBackgroundMid.withValues(alpha: .94),
-                      ],
-                    ),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(16, 28, 16, 16),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    spacing: 12,
                     children: [
                       StudioTimeline(edit: _edit, total: _total, onTrim: _trim),
-                      const SizedBox(height: 12),
-                      AnimatedOpacity(
-                        duration: const Duration(milliseconds: 180),
-                        opacity: _edit.isValid ? 1 : .5,
-                        child: PsGradientButton(
-                          label: l10n.studioNext,
-                          onPressed: _next,
-                          expanded: true,
-                          gradient: PsBrand.vivid,
-                          pill: true,
-                        ),
+                      PsCtaBar(
+                        label: l10n.studioNext,
+                        dimmed: !_edit.isValid,
+                        onPressed: _next,
                       ),
                     ],
                   ),

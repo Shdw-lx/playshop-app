@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Barre de découpe : toute la vidéo, la partie gardée entourée de blanc, les
 /// parties coupées assombries, et deux poignées à chevrons. Valeurs en secondes.
@@ -29,7 +28,7 @@ class StudioTrimBar extends StatelessWidget {
 
   static const _handle = 16.0;
   static const _minLength = .5;
-  static const _height = 44.0;
+  static const _height = 60.0;
 
   double _bound(double v, double lo, double hi) =>
       hi < lo ? lo : v.clamp(lo, hi).toDouble();
@@ -71,8 +70,11 @@ class StudioTrimBar extends StatelessWidget {
                 right: _handle,
                 top: 0,
                 bottom: 0,
-                child: const DecoratedBox(
-                  decoration: BoxDecoration(color: PsBrand.fieldFill),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0x29FFFFFF),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
               // Partie gardée.
@@ -83,9 +85,11 @@ class StudioTrimBar extends StatelessWidget {
                 bottom: 0,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: PsBrand.violet.withValues(alpha: .55),
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                    ),
                     border: const Border.symmetric(
-                      horizontal: BorderSide(color: Colors.white, width: 3),
+                      horizontal: BorderSide(color: Colors.white, width: 2),
                     ),
                   ),
                 ),
@@ -96,7 +100,7 @@ class StudioTrimBar extends StatelessWidget {
                 width: start * px,
                 top: 0,
                 bottom: 0,
-                child: const ColoredBox(color: Color(0xCC000000)),
+                child: const ColoredBox(color: Color(0x80000000)),
               ),
               Positioned(
                 left: x(end),
@@ -140,7 +144,7 @@ class _Handle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = Radius.circular(8);
+    const radius = Radius.circular(12);
     return Positioned(
       left: left,
       top: 0,

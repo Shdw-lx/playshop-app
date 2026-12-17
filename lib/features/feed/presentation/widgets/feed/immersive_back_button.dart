@@ -26,7 +26,10 @@ class ImmersiveBackButton extends StatelessWidget {
               height: 32,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0x80080518),
+                color: Color(0x991A1A22),
+                border: Border.fromBorderSide(
+                  BorderSide(color: Color(0x24FFFFFF)),
+                ),
               ),
               child: const Icon(
                 Icons.arrow_back_ios_new_rounded,

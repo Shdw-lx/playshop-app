@@ -8,22 +8,21 @@ import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
 import 'package:playshop_app/shared/utils/share_link.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-/// Panneau « Partager » (maquette 31) : lien, message, garder, autres.
+const _glass = Color(0x8C1A1A22); // rgba(26,26,34,.55)
+const _line = Color(0x1AFFFFFF); // blanc .10
+const _muted = Color(0xFF9CA3AF);
+
+/// Panneau « Partager » (maquette H2) : lien, message, garder, autres.
 Future<void> showShareSheet(
   BuildContext context, {
   required String path,
   required FavoriteRef item,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    useRootNavigator: true,
-    backgroundColor: PsBrand.welcomeBackgroundTop,
-    showDragHandle: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
+  return showPsSheet<void>(
+    context,
     builder: (_) => _ShareSheet(outer: context, path: path, item: item),
   );
 }
@@ -44,10 +43,11 @@ class _ShareSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final saved = ref.watch(isFavoriteProvider(item.key));
+    final link = shareLink(path);
 
     Future<void> copy() async {
       Navigator.of(context).pop();
-      await Clipboard.setData(ClipboardData(text: shareLink(path)));
+      await Clipboard.setData(ClipboardData(text: link));
       if (outer.mounted) PsToast.success(outer, l10n.shareLinkCopied);
     }
 
@@ -61,56 +61,56 @@ class _ShareSheet extends ConsumerWidget {
       if (outer.mounted) toggleFavorite(outer, ref, item);
     }
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.shareTitle,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.shareTitle,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFFF8FAFC),
               ),
             ),
-            const SizedBox(height: 18),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _Action(Icons.ios_share_rounded, l10n.shareLink, copy),
-                _Action(
-                  Icons.chat_bubble_outline_rounded,
-                  l10n.shareMessage,
-                  soon,
-                ),
-                _Action(
-                  saved
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_border_rounded,
-                  l10n.immersiveSave,
-                  keep,
-                ),
-                _Action(Icons.more_horiz_rounded, l10n.shareOthers, soon),
-              ],
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _Action(Icons.ios_share_rounded, l10n.shareLink, copy),
+              _Action(
+                Icons.chat_bubble_outline_rounded,
+                l10n.shareMessage,
+                soon,
+              ),
+              _Action(
+                saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                l10n.immersiveSave,
+                keep,
+                active: saved,
+              ),
+              _Action(Icons.more_vert_rounded, l10n.shareOthers, soon),
+            ],
+          ),
+          const SizedBox(height: 22),
+          _LinkField(link: link, onTap: copy),
+        ],
       ),
     );
   }
 }
 
 class _Action extends StatelessWidget {
-  const _Action(this.icon, this.label, this.onTap);
+  const _Action(this.icon, this.label, this.onTap, {this.active = false});
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool active;
 
   @override
   Widget build(BuildContext context) {
@@ -122,28 +122,83 @@ class _Action extends StatelessWidget {
         onTap: onTap,
         radius: 40,
         child: SizedBox(
-          width: 72,
+          width: 78,
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            spacing: 8,
+            spacing: 10,
             children: [
               Container(
-                width: 56,
-                height: 56,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: .08),
-                  border: Border.all(color: PsBrand.fieldBorder),
+                  color: _glass,
+                  border: Border.all(color: _line),
                 ),
-                child: Icon(icon, color: Colors.white, size: 26),
+                child: Icon(
+                  icon,
+                  size: 24,
+                  color: active ? PsBrand.link : const Color(0xFFF8FAFC),
+                ),
               ),
               Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12.5, color: Colors.white),
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFFF8FAFC),
+                ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Champ qui affiche le vrai lien ; un appui le copie.
+class _LinkField extends StatelessWidget {
+  const _LinkField({required this.link, required this.onTap});
+
+  final String link;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = link.replaceFirst(RegExp(r'^https?://'), '');
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Material(
+        color: _glass,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: const BorderSide(color: _line),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            height: 44,
+            width: double.infinity,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  shown,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: _muted,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

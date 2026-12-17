@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
-import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:video_player/video_player.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_video_layers.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_video_progress.dart';
 
 /// Vidéo en boucle, jouée seulement quand sa page est à l'écran, avec le son
 /// qu'on lui a posé dessus. Toucher = pause (⏸ affiché) / lecture (▶ qui
@@ -144,6 +145,41 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
     }
   }
 
+  bool _scrubResume = false;
+  DateTime _lastSeek = DateTime(0);
+
+  void _scrubStart() {
+    _scrubResume = _c?.value.isPlaying ?? false;
+    for (final p in _all) {
+      p.pause();
+    }
+  }
+
+  void _seekAll(Duration d) {
+    _c?.seekTo(d);
+    final a = _a;
+    if (a != null) {
+      final len = a.value.duration.inMilliseconds;
+      if (len > 0) a.seekTo(Duration(milliseconds: d.inMilliseconds % len));
+    }
+  }
+
+  void _scrub(Duration d) {
+    final now = DateTime.now();
+    if (now.difference(_lastSeek) < const Duration(milliseconds: 120)) return;
+    _lastSeek = now;
+    _seekAll(d);
+  }
+
+  void _scrubEnd(Duration d) {
+    _seekAll(d);
+    if (_scrubResume) {
+      for (final p in _all) {
+        p.play();
+      }
+    }
+  }
+
   void _toggleSound() {
     setState(() => _muted = !_muted);
     _applyVolume();
@@ -154,20 +190,15 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
     final l10n = AppLocalizations.of(context);
     final c = _c;
     final ready = c != null && c.value.isInitialized && !_failed;
+    final safe = MediaQuery.viewPaddingOf(context).top;
+    // Sous les onglets (maquette I1 : pastille à 108 px du haut).
+    final top = (safe < 44.0 ? 44.0 : safe) + 8 + 44 + 14;
 
     return Stack(
       fit: StackFit.expand,
       children: [
         if (!ready) ImmersiveMedia(id: widget.postId, url: widget.poster),
-        if (ready)
-          PsGlowBackground(
-            child: Center(
-              child: AspectRatio(
-                aspectRatio: c.value.aspectRatio,
-                child: VideoPlayer(c),
-              ),
-            ),
-          ),
+        if (ready) VideoStage(controller: c, poster: widget.poster),
         // Au-dessus de la vidéo (sur le web, elle capte sinon les clics).
         if (ready)
           GestureDetector(behavior: HitTestBehavior.opaque, onTap: _toggle),
@@ -190,26 +221,36 @@ class _ImmersiveVideoState extends State<ImmersiveVideo> {
             ),
           ),
         if (ready)
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topRight,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 64, right: 12),
-                child: Material(
-                  color: Colors.black45,
-                  shape: const CircleBorder(),
-                  child: IconButton(
-                    tooltip: _muted ? l10n.videoSoundOn : l10n.videoSoundOff,
-                    onPressed: _toggleSound,
-                    icon: Icon(
-                      _muted
-                          ? Icons.volume_off_rounded
-                          : Icons.volume_up_rounded,
-                      color: Colors.white,
-                    ),
-                  ),
+          Positioned(
+            left: 16,
+            right: 16,
+            top: top,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                VideoDurationPill(duration: c.value.duration),
+                VideoSoundButton(
+                  muted: _muted,
+                  label: _muted ? l10n.videoSoundOn : l10n.videoSoundOff,
+                  onTap: _toggleSound,
                 ),
-              ),
+              ],
+            ),
+          ),
+        if (ready)
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom:
+                (MediaQuery.viewPaddingOf(context).bottom < 24.0
+                    ? 24.0
+                    : MediaQuery.viewPaddingOf(context).bottom) +
+                12,
+            child: VideoProgressBar(
+              controller: c,
+              onScrubStart: _scrubStart,
+              onScrub: _scrub,
+              onScrubEnd: _scrubEnd,
             ),
           ),
       ],

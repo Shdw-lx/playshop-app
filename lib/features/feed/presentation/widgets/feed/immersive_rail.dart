@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Colonne verticale de boutons (cœur, commentaires, garder, partager).
+/// Pastille de verre verticale (cœur, commentaires, garder, partager).
 class ImmersiveRail extends StatelessWidget {
   const ImmersiveRail({super.key, required this.children});
 
@@ -8,10 +8,18 @@ class ImmersiveRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 18,
-      children: children,
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0x991A1A22),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: const Color(0x24FFFFFF)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 14,
+        children: children,
+      ),
     );
   }
 }
@@ -41,28 +49,82 @@ class RailButton extends StatelessWidget {
       excludeSemantics: true,
       child: InkResponse(
         onTap: onTap,
-        radius: 36,
+        radius: 32,
         child: SizedBox(
-          width: 64,
+          width: 52,
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            spacing: 3,
             children: [
               icon,
-              const SizedBox(height: 3),
               Text(
                 text,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w500,
                   color: Colors.white,
-                  shadows: [Shadow(blurRadius: 6, color: Colors.black87)],
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Avatar de l'auteur (46) avec le « + » bleu pour suivre, au-dessus de la
+/// colonne d'actions (maquette I1).
+class ImmersiveLeadAvatar extends StatelessWidget {
+  const ImmersiveLeadAvatar({
+    super.key,
+    required this.avatar,
+    required this.onOpen,
+    required this.onFollow,
+    required this.followLabel,
+  });
+
+  final Widget avatar;
+  final VoidCallback onOpen;
+  final VoidCallback onFollow;
+  final String followLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 46,
+      height: 52,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          GestureDetector(onTap: onOpen, child: avatar),
+          Positioned(
+            left: 14,
+            bottom: 0,
+            child: Semantics(
+              button: true,
+              label: followLabel,
+              child: GestureDetector(
+                onTap: onFollow,
+                child: Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF3B82F6),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: const Color(0xFF0B0B0F),
+                      width: 2,
+                    ),
+                  ),
+                  child: const Icon(Icons.add, size: 12, color: Colors.white),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

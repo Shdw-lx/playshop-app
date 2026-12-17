@@ -4,6 +4,7 @@ import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glass_card.dart';
+import 'package:playshop_app/shared/widgets/ps_shadow_frame.dart';
 
 enum PsDialogKind { confirm, danger, success, warning, info }
 
@@ -14,7 +15,7 @@ Future<bool?> showPsDialog(
   BuildContext context, {
   required PsDialogKind kind,
   required String title,
-  required String message,
+  String? message,
   required String confirmLabel,
   String? cancelLabel,
   IconData? icon,
@@ -50,7 +51,7 @@ class _PsDialog extends StatelessWidget {
 
   final PsDialogKind kind;
   final String title;
-  final String message;
+  final String? message;
   final String confirmLabel;
   final String? cancelLabel;
   final IconData? icon;
@@ -95,65 +96,102 @@ class _PsDialog extends StatelessWidget {
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 360),
-        child: PsGlassCard(
-          blur: true,
-          radius: PsGlass.radiusDialog,
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (showClose)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: IconButton(
-                    tooltip: 'Fermer',
-                    visualDensity: VisualDensity.compact,
-                    icon: Icon(Icons.close_rounded, color: p.textSecondary),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ),
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.withValues(alpha: 0.18),
-                  border: Border.all(color: color.withValues(alpha: 0.6)),
-                ),
-                child: Icon(_icon, color: color, size: 28),
-              ),
-              const SizedBox(height: PsSpacing.lg),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: PsText.section.copyWith(color: p.textPrimary),
-              ),
-              const SizedBox(height: PsSpacing.sm),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: PsText.secondary.copyWith(color: p.textSecondary),
-              ),
-              const SizedBox(height: PsSpacing.xl),
-              if (cancelLabel == null)
-                confirm
-              else
-                Row(
-                  children: [
-                    Expanded(
-                      child: PsButton(
-                        label: cancelLabel!,
-                        kind: PsButtonKind.secondary,
-                        onPressed: () => Navigator.of(context).pop(false),
-                      ),
+        child: _NeonFrame(
+          color: color,
+          child: PsGlassCard(
+            blur: true,
+            radius: PsGlass.radiusDialog,
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (showClose)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(Icons.close_rounded, color: p.textSecondary),
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
-                    const SizedBox(width: PsSpacing.md),
-                    Expanded(child: confirm),
-                  ],
+                  ),
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: color.withValues(alpha: 0.18),
+                    border: Border.all(color: color.withValues(alpha: 0.6)),
+                  ),
+                  child: Icon(_icon, color: color, size: 28),
                 ),
-            ],
+                const SizedBox(height: PsSpacing.lg),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: PsText.section.copyWith(color: p.textPrimary),
+                ),
+                if (message != null) ...[
+                  const SizedBox(height: PsSpacing.sm),
+                  Text(
+                    message!,
+                    textAlign: TextAlign.center,
+                    style: PsText.secondary.copyWith(color: p.textSecondary),
+                  ),
+                ],
+                const SizedBox(height: PsSpacing.xl),
+                if (cancelLabel == null)
+                  confirm
+                else
+                  Row(
+                    children: [
+                      Expanded(
+                        child: PsButton(
+                          label: cancelLabel!,
+                          kind: PsButtonKind.secondary,
+                          onPressed: () => Navigator.of(context).pop(false),
+                        ),
+                      ),
+                      const SizedBox(width: PsSpacing.md),
+                      Expanded(child: confirm),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Contour fin teinté + halo doux de la couleur du ton. Pas de flou
+/// supplémentaire : seulement une ombre colorée, légère pour les petits appareils.
+class _NeonFrame extends StatelessWidget {
+  const _NeonFrame({required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(PsGlass.radiusDialog);
+    return PsShadowFrame(
+      radius: PsGlass.radiusDialog,
+      shadows: [
+        BoxShadow(
+          color: color.withValues(alpha: 0.28),
+          blurRadius: 32,
+          spreadRadius: -2,
+        ),
+      ],
+      child: Container(
+        foregroundDecoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: color.withValues(alpha: 0.6)),
+        ),
+        child: child,
       ),
     );
   }

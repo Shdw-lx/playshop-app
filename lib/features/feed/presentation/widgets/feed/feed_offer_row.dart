@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
-import 'package:playshop_app/shared/widgets/ps_price_tag.dart';
 
-/// Une offre annoncée, sur toute la largeur de la grille.
+/// Une offre annoncée, sur toute la largeur de la grille (maquette F2).
 class FeedOfferRow extends StatelessWidget {
   const FeedOfferRow({super.key, required this.post, required this.onTap});
 
@@ -14,7 +14,7 @@ class FeedOfferRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     final locale = Localizations.localeOf(context).languageCode;
     final product = post.product!;
     final price = product.priceLabel(locale);
@@ -24,24 +24,25 @@ class FeedOfferRow extends StatelessWidget {
       label: '${product.name}, $price, ${post.authorName}',
       excludeSemantics: true,
       child: Material(
-        color: const Color(0xFF1B1240),
+        color: PsGlass.fill,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Color(0x593B2A8C)),
+          borderRadius: BorderRadius.circular(26),
+          side: const BorderSide(color: PsGlass.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              spacing: 14,
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
               children: [
                 SizedBox(
-                  width: 92,
-                  height: 92,
+                  height: 120,
+                  width: double.infinity,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(18),
                     child: PsMediaFrame(
                       gradient: PsBrand.fallbackMedia,
                       imageUrl: product.thumbnailUrl,
@@ -49,46 +50,39 @@ class FeedOfferRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 6,
+                    spacing: 4,
                     children: [
+                      Text(
+                        product.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PsText.bodyStrong.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: p.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        price,
+                        style: PsText.price.copyWith(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: p.warm,
+                        ),
+                      ),
                       Text(
                         post.authorName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: PsBrand.bodyText,
+                        style: PsText.caption.copyWith(
+                          fontSize: 11,
+                          color: p.textSecondary,
                         ),
                       ),
-                      Text(
-                        product.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
-                        ),
-                      ),
-                      PsPriceTag(price, fontSize: 13),
                     ],
-                  ),
-                ),
-                SizedBox(
-                  width: 62,
-                  child: Text(
-                    l10n.feedOfferView,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      height: 1.2,
-                      fontWeight: FontWeight.w700,
-                      color: PsBrand.link,
-                    ),
                   ),
                 ),
               ],

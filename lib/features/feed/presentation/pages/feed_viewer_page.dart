@@ -1,26 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_back_button.dart';
 
 /// Le fil en plein écran, à partir de la carte touchée. Le retour ramène à la grille.
 class FeedViewerPage extends ConsumerWidget {
   const FeedViewerPage({super.key, this.initialId});
 
   final String? initialId;
-
-  void _close(BuildContext context) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,28 +43,17 @@ class FeedViewerPage extends ConsumerWidget {
                     onNearEnd: controller.loadMore,
                   ),
           ),
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 20),
-                child: SizedBox(
-                  height: 44,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      const FeedTabs(),
-                      Positioned(
-                        left: 6,
-                        child: ImmersiveBackButton(
-                          onPressed: () => _close(context),
-                        ),
-                      ),
-                    ],
-                  ),
+          Builder(
+            builder: (context) {
+              final safe = MediaQuery.viewPaddingOf(context).top;
+              return Padding(
+                padding: EdgeInsets.only(top: (safe < 44.0 ? 44.0 : safe) + 8),
+                child: const Align(
+                  alignment: Alignment.topCenter,
+                  child: FeedTabs(maxWidth: 270),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),

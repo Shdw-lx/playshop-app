@@ -2,15 +2,18 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_linked_offer.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_media_strip.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/create/post_video_card.dart';
 
-/// Détails de la publication : média, légende, offre liée.
+const _glass = Color(0x8C1A1A22);
+const _line = Color(0x1AFFFFFF);
+const _muted = Color(0xFF9CA3AF);
+const _white = Color(0xFFF8FAFC);
+
+/// Détails de la publication (S5) : média + légende, offre liée, réglages.
 class PostDetailsForm extends StatelessWidget {
   const PostDetailsForm({
     super.key,
@@ -44,134 +47,258 @@ class PostDetailsForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const label = TextStyle(
-      fontSize: 13,
-      fontWeight: FontWeight.w600,
-      color: PsBrand.fieldHint,
-    );
+    final v = video;
+    final lead =
+        (kind == PostKind.video && v != null) ||
+        (kind == PostKind.photo && images.isNotEmpty);
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       children: [
-        if (kind.hasPhotos) ...[
-          PostMediaStrip(
-            images: images,
-            max: kind.maxPhotos,
-            hint: kind == PostKind.carousel ? l10n.createPostMaxPhotos : null,
-            onAdd: onAddPhoto,
-            onRemove: onRemovePhoto,
-          ),
-          const SizedBox(height: 14),
-        ],
-        if (kind == PostKind.video) ...[
-          PostVideoCard(
-            video: video,
-            onPick: onPickVideo,
-            onRemove: onRemoveVideo,
-            onEdit: onEditVideo,
-          ),
-
-          const SizedBox(height: 14),
-        ],
-        Container(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-          decoration: BoxDecoration(
-            color: PsBrand.fieldFill,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: TextField(
-            controller: text,
-            minLines: 4,
-            maxLines: 8,
-            maxLength: 1000,
-            textCapitalization: TextCapitalization.sentences,
-            style: const TextStyle(
-              fontSize: 16,
-              height: 1.4,
-              color: Colors.white,
+        if (lead)
+          SizedBox(
+            height: 128,
+            child: Row(
+              spacing: 12,
+              children: [
+                _LeadTile(
+                  image: kind == PostKind.photo ? images.first : null,
+                  video: v,
+                  removeLabel: kind == PostKind.video
+                      ? l10n.createPostVideoRemove
+                      : l10n.createPostRemovePhoto,
+                  onTap: kind == PostKind.video ? onEditVideo : null,
+                  onRemove: kind == PostKind.video
+                      ? onRemoveVideo
+                      : () => onRemovePhoto(0),
+                ),
+                Expanded(child: _Caption(controller: text, tall: true)),
+              ],
             ),
-            decoration: InputDecoration(
-              hintText: l10n.createPostHint,
-              hintStyle: const TextStyle(color: PsBrand.fieldHint),
-              filled: false,
-              fillColor: Colors.transparent,
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              counterStyle: const TextStyle(color: PsBrand.fieldHint),
+          )
+        else ...[
+          if (kind.hasPhotos)
+            PostMediaStrip(
+              images: images,
+              max: kind.maxPhotos,
+              hint: kind == PostKind.carousel ? l10n.createPostMaxPhotos : null,
+              onAdd: onAddPhoto,
+              onRemove: onRemovePhoto,
             ),
-          ),
-        ),
-        const SizedBox(height: 18),
+          if (kind == PostKind.video)
+            PostPickTile(
+              icon: Icons.videocam_outlined,
+              title: l10n.createPostVideoPick,
+              hint: l10n.createPostVideoMax,
+              onTap: onPickVideo,
+            ),
+          if (kind != PostKind.text) const SizedBox(height: 14),
+          _Caption(controller: text, tall: false),
+        ],
+        const SizedBox(height: 22),
         Padding(
-          padding: const EdgeInsets.only(left: 6, bottom: 8),
-          child: Text(l10n.createPostLinkedOffer, style: label),
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(
+            l10n.createPostLinkedOffer,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: _muted,
+            ),
+          ),
         ),
         PostLinkedOffer(offer: offer, onChanged: onOffer),
         const SizedBox(height: 12),
         _SoonRow(
           onTap: onSoon,
-          trailing: const Icon(
-            Icons.chevron_right_rounded,
-            color: PsBrand.fieldHint,
-          ),
-          child: Text(
-            l10n.createPostVisibility,
-            style: const TextStyle(fontSize: 15, color: Colors.white),
-          ),
+          title: l10n.createPostVisibility,
+          trailing: const Icon(Icons.chevron_right_rounded, color: _muted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         _SoonRow(
           onTap: onSoon,
+          title: l10n.createPostPartnership,
+          subtitle: l10n.createPostPartnershipSub,
           trailing: Switch(value: false, onChanged: (_) => onSoon()),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.createPostPartnership,
-                style: const TextStyle(fontSize: 15, color: Colors.white),
-              ),
-              Text(
-                l10n.createPostPartnershipSub,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  color: PsBrand.fieldHint,
-                ),
-              ),
-            ],
-          ),
         ),
       ],
     );
   }
 }
 
-class _SoonRow extends StatelessWidget {
-  const _SoonRow({
-    required this.child,
-    required this.trailing,
-    required this.onTap,
+class _LeadTile extends StatelessWidget {
+  const _LeadTile({
+    required this.image,
+    required this.video,
+    required this.removeLabel,
+    required this.onRemove,
+    this.onTap,
   });
 
-  final Widget child;
+  final Uint8List? image;
+  final PostVideo? video;
+  final String removeLabel;
+  final VoidCallback onRemove;
+  final VoidCallback? onTap;
+
+  String? get _duration {
+    final d = video?.edit?.output ?? video?.duration;
+    if (d == null) return null;
+    return '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final img = image;
+    return SizedBox(
+      width: 96,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          GestureDetector(
+            onTap: onTap,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: img != null
+                  ? Image.memory(img, fit: BoxFit.cover)
+                  : DecoratedBox(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFFF5B544), Color(0xFFB45309)],
+                        ),
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          const Icon(
+                            Icons.play_arrow_rounded,
+                            color: Colors.white,
+                            size: 40,
+                          ),
+                          if (_duration != null)
+                            Positioned(
+                              left: 10,
+                              bottom: 8,
+                              child: Text(
+                                _duration!,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+            ),
+          ),
+          Positioned(
+            top: 2,
+            right: 2,
+            child: RemoveDot(label: removeLabel, onTap: onRemove),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Caption extends StatelessWidget {
+  const _Caption({required this.controller, required this.tall});
+
+  final TextEditingController controller;
+  final bool tall;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      decoration: BoxDecoration(
+        color: _glass,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: _line),
+      ),
+      child: TextField(
+        controller: controller,
+        expands: tall,
+        minLines: tall ? null : 4,
+        maxLines: tall ? null : 8,
+        maxLength: 1000,
+        textAlignVertical: TextAlignVertical.top,
+        textCapitalization: TextCapitalization.sentences,
+        style: const TextStyle(fontSize: 14, height: 1.4, color: _white),
+        decoration: InputDecoration(
+          hintText: AppLocalizations.of(context).createPostHint,
+          hintStyle: const TextStyle(color: _muted),
+          filled: false,
+          fillColor: Colors.transparent,
+          isDense: true,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          counterStyle: const TextStyle(fontSize: 11, color: _muted),
+        ),
+      ),
+    );
+  }
+}
+
+class _SoonRow extends StatelessWidget {
+  const _SoonRow({
+    required this.title,
+    required this.trailing,
+    required this.onTap,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
   final Widget trailing;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    borderRadius: BorderRadius.circular(20),
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: PsBrand.fieldFill,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          Expanded(child: child),
-          trailing,
-        ],
+  Widget build(BuildContext context) => Material(
+    color: _glass,
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+      side: const BorderSide(color: _line),
+    ),
+    child: InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 58),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: _white,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: const TextStyle(fontSize: 12, color: _muted),
+                      ),
+                  ],
+                ),
+              ),
+              trailing,
+            ],
+          ),
+        ),
       ),
     ),
   );

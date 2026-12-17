@@ -20,6 +20,7 @@ class DiscoverSearchField extends ConsumerStatefulWidget {
 
 class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
   final _controller = TextEditingController();
+  final _focus = FocusNode();
   Timer? _debounce;
 
   void _apply(String value) {
@@ -39,6 +40,7 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
   void dispose() {
     _debounce?.cancel();
     _controller.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -55,32 +57,56 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
 
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: _controller,
-      builder: (_, value, _) => TextField(
-        controller: _controller,
-        onChanged: _apply,
-        textInputAction: TextInputAction.search,
-        cursorColor: p.accent,
-        style: PsText.body.copyWith(color: p.textPrimary),
-        decoration: InputDecoration(
-          hintText: l10n.discoverSearchHint,
-          hintStyle: PsText.body.copyWith(color: p.textSecondary),
-          filled: true,
-          fillColor: PsGlass.fill,
-          contentPadding: const EdgeInsets.symmetric(vertical: 16),
-          prefixIcon: const Padding(
-            padding: EdgeInsets.all(15),
-            child: PsIcon(PsIconName.search, size: 22, outlined: true),
+      builder: (_, value, _) => ListenableBuilder(
+        listenable: _focus,
+        builder: (_, _) => AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: _focus.hasFocus
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFF7C3AED).withValues(alpha: 0.35),
+                      blurRadius: 18,
+                    ),
+                  ]
+                : const [],
           ),
-          suffixIcon: value.text.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: l10n.discoverClear,
-                  onPressed: _clear,
-                  icon: Icon(Icons.close_rounded, color: p.textSecondary),
+          child: TextField(
+            controller: _controller,
+            focusNode: _focus,
+            onChanged: _apply,
+            textInputAction: TextInputAction.search,
+            cursorColor: p.accent,
+            style: PsText.body.copyWith(color: p.textPrimary),
+            decoration: InputDecoration(
+              hintText: l10n.discoverSearchHint,
+              hintStyle: PsText.body.copyWith(color: p.textSecondary),
+              filled: true,
+              fillColor: PsGlass.fill,
+              contentPadding: const EdgeInsets.symmetric(vertical: 16),
+              prefixIcon: const Padding(
+                padding: EdgeInsets.all(15),
+                child: PsIcon(PsIconName.search, size: 22, outlined: true),
+              ),
+              suffixIcon: value.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: l10n.discoverClear,
+                      onPressed: _clear,
+                      icon: Icon(Icons.close_rounded, color: p.textSecondary),
+                    ),
+              border: _border(PsGlass.border),
+              enabledBorder: _border(PsGlass.border),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(999),
+                borderSide: const BorderSide(
+                  color: Color(0xFF8B5CF6),
+                  width: 1.5,
                 ),
-          border: _border(PsGlass.border),
-          enabledBorder: _border(PsGlass.border),
-          focusedBorder: _border(p.accent, 1.5),
+              ),
+            ),
+          ),
         ),
       ),
     );

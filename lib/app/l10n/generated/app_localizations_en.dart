@@ -1893,11 +1893,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatImageLimit => 'Up to 4 photos per message.';
 
   @override
-  String get offerNewBadge => 'Nouveau';
+  String get offerNewBadge => 'New';
 
   @override
-  String get favoriteAddLabel => 'Ajouter aux favoris';
+  String get favoriteAddLabel => 'Add to favorites';
 
   @override
-  String get favoriteRemoveLabel => 'Retirer des favoris';
+  String get favoriteRemoveLabel => 'Remove from favorites';
+
+  @override
+  String get offerBuyVerb => 'Buy';
+
+  @override
+  String get offerReserveVerb => 'Book';
+
+  @override
+  String get offerOrderVerb => 'Order';
+
+  @override
+  String offerPhotoCounter(int current, int total) {
+    return 'Swipe · $current/$total';
+  }
+
+  @override
+  String get myShopsTitle => 'My shops';
+
+  @override
+  String myShopsKindLine(String kind) {
+    return '$kind shop';
+  }
+
+  @override
+  String get shopStateActive => 'Active';
+
+  @override
+  String get shopStateDraft => 'Draft';
+
+  @override
+  String get shopStatePending => 'Under review';
+
+  @override
+  String get shopStateRestricted => 'Restricted';
+
+  @override
+  String get shopStateSuspended => 'Suspended';
+
+  @override
+  String get shopStateClosed => 'Closed';
+
+  @override
+  String get feedVisitorPrompt => 'Sign in to like, buy or book.';
+
+  @override
+  String get feedVisitorCreate => 'Create an account';
+
+  @override
+  String get createPostKindVideoHint => 'Short or long';
+
+  @override
+  String get createPostKindPhotoHint => 'A single image';
+
+  @override
+  String get createPostKindCarouselHint => 'Several photos';
+
+  @override
+  String get createPostKindTextHint => 'Announcement or tip';
+
+  @override
+  String get createPostDraftSave => 'Draft';
+
+  @override
+  String get studioCover => 'Cover';
+
+  @override
+  String get studioSoundTool => 'Sound';
+
+  @override
+  String get soundSearch => 'Search sounds';
+
+  @override
+  String get soundUseOriginal => 'Use my original sound';
 }

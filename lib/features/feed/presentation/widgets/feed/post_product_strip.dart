@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
-/// L'offre annoncée par une publication : miniature, nom, prix, action.
+/// L'offre annoncée par une publication : miniature, nom, prix, bouton
+/// (maquettes I1 à I4).
 class PostProductStrip extends StatelessWidget {
   const PostProductStrip({super.key, required this.product});
 
@@ -15,6 +17,7 @@ class PostProductStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     final locale = Localizations.localeOf(context).languageCode;
     final price = product.priceLabel(locale);
 
@@ -23,87 +26,73 @@ class PostProductStrip extends StatelessWidget {
       label: '${product.name}, $price, ${l10n.feedOfferView}',
       excludeSemantics: true,
       child: Material(
-        color: const Color(0xEB1B1240),
+        color: const Color(0xB31A1A22),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: Color(0x663B2A8C)),
+          borderRadius: BorderRadius.circular(26),
+          side: const BorderSide(color: Color(0x24FFFFFF)),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.push(AppRoutes.offerPath(product.id)),
-          child: IntrinsicHeight(
+          child: Padding(
+            padding: const EdgeInsets.all(8),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
               children: [
-                Container(width: 5, color: PsBrand.amber),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      spacing: 12,
-                      children: [
-                        SizedBox(
-                          width: 56,
-                          height: 56,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: PsMediaFrame(
-                              gradient: PsBrand.fallbackMedia,
-                              imageUrl: product.thumbnailUrl,
-                              radius: 0,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                product.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 14.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: PsBrand.link,
-                                ),
-                              ),
-                              Text(
-                                price,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w800,
-                                  color: PsBrand.amber,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                SizedBox(
+                  width: 60,
+                  height: 60,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: PsMediaFrame(
+                      gradient: PsBrand.fallbackMedia,
+                      imageUrl: product.thumbnailUrl,
+                      radius: 0,
                     ),
                   ),
                 ),
-                const VerticalDivider(
-                  width: 1,
-                  thickness: 1,
-                  indent: 12,
-                  endIndent: 12,
-                  color: Colors.white30,
-                ),
-                SizedBox(
-                  width: 78,
-                  child: Center(
-                    child: Text(
-                      l10n.feedOfferView,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        height: 1.2,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 2,
+                    children: [
+                      Text(
+                        product.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PsText.bodyStrong.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: p.textPrimary,
+                        ),
                       ),
+                      Text(
+                        price,
+                        style: PsText.price.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: p.warm,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 40,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                    ),
+                  ),
+                  child: Text(
+                    l10n.feedOfferView,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
                     ),
                   ),
                 ),

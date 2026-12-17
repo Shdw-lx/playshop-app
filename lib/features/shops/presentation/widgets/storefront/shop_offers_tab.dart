@@ -64,6 +64,7 @@ class ShopOffersTab extends ConsumerWidget {
                     : l10n.shopEmptyProducts,
               );
             }
+            final ids = [for (final o in offers) o.id];
             return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -79,7 +80,8 @@ class ShopOffersTab extends ConsumerWidget {
                 key: ValueKey(offers[i].id),
                 offer: offers[i],
                 index: i,
-                onTap: () => context.push(AppRoutes.offerPath(offers[i].id)),
+                onTap: () =>
+                    context.push(AppRoutes.offerPath(offers[i].id), extra: ids),
               ),
             );
           },

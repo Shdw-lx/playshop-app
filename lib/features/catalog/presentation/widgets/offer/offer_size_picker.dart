@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 
-/// Choix de la taille : petits carrés S, M, L, XL…
+/// Choix de la taille : pilules S, M, L, XL… La choisie est claire.
 class OfferSizePicker extends StatelessWidget {
   const OfferSizePicker({
     super.key,
@@ -18,16 +19,21 @@ class OfferSizePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.offerSizeLabel,
-          style: const TextStyle(fontSize: 13, color: PsBrand.fieldHint),
+          style: PsText.caption.copyWith(
+            fontWeight: FontWeight.w600,
+            color: p.textSecondary,
+          ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         Wrap(
-          spacing: 6,
+          spacing: 8,
+          runSpacing: 8,
           children: [
             for (final size in sizes)
               Semantics(
@@ -36,33 +42,31 @@ class OfferSizePicker extends StatelessWidget {
                 label: size,
                 excludeSemantics: true,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(19),
                   onTap: () => onChanged(size),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: AnimatedContainer(
-                      duration: PsDurations.panel,
-                      width: 40,
-                      height: 34,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        gradient: size == selected ? PsBrand.vivid : null,
-                        color: size == selected ? null : PsBrand.fieldFill,
-                        border: size == selected
-                            ? null
-                            : Border.all(color: PsBrand.fieldBorder),
-                      ),
+                  child: AnimatedContainer(
+                    duration: PsDurations.panel,
+                    constraints: const BoxConstraints(minWidth: 58),
+                    height: 38,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(19),
+                      color: size == selected
+                          ? const Color(0xFFF8FAFC)
+                          : const Color(0xB32B2D37),
+                    ),
+                    child: Center(
+                      widthFactor: 1,
                       child: Text(
                         size,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: PsText.bodyStrong.copyWith(
                           fontSize: 14,
-                          fontWeight: size == selected
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          color: size == selected
+                              ? const Color(0xFF0B0B0F)
+                              : p.textPrimary,
                         ),
                       ),
                     ),

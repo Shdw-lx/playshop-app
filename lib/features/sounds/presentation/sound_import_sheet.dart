@@ -1,30 +1,22 @@
-import 'package:dio/dio.dart';
-
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 import 'package:playshop_app/features/sounds/domain/sound.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_cta_bar.dart';
+import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-Future<Sound?> showSoundImportSheet(BuildContext context) {
-  return showModalBottomSheet<Sound>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: PsBrand.welcomeBackgroundTop,
-    showDragHandle: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
-    builder: (_) => const _SoundImportSheet(),
-  );
-}
+const _glass = Color(0x8C1A1A22);
+const _line = Color(0x1AFFFFFF);
+const _white = Color(0xFFF8FAFC);
+
+Future<Sound?> showSoundImportSheet(BuildContext context) =>
+    showPsSheet<Sound>(context, builder: (_) => const _SoundImportSheet());
 
 class _SoundImportSheet extends ConsumerStatefulWidget {
   const _SoundImportSheet();
@@ -121,98 +113,153 @@ class _SoundImportSheetState extends ConsumerState<_SoundImportSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          0,
-          20,
-          16 + MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 13, 20, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
               l10n.soundImport,
               style: const TextStyle(
-                fontSize: 17,
+                fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: Colors.white,
+                color: _white,
               ),
             ),
-            const SizedBox(height: 14),
-            OutlinedButton.icon(
-              onPressed: _busy ? null : _pick,
-              icon: const Icon(Icons.audio_file_outlined),
-              label: Text(_file?.name ?? l10n.soundPickFile),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _title,
-              enabled: !_busy,
-              maxLength: 80,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                labelText: l10n.soundTitle,
-                counterText: '',
+          ),
+          const SizedBox(height: 4),
+          Material(
+            color: _glass,
+            clipBehavior: Clip.antiAlias,
+            shape: const StadiumBorder(side: BorderSide(color: _line)),
+            child: InkWell(
+              onTap: _busy ? null : _pick,
+              child: SizedBox(
+                height: 52,
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    const SizedBox(width: 8),
+                    const Icon(Icons.audio_file_outlined, color: _white),
+                    Expanded(
+                      child: Text(
+                        _file?.name ?? l10n.soundPickFile,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: _white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _artist,
-              enabled: !_busy,
-              maxLength: 80,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                labelText: l10n.soundArtist,
-                counterText: '',
+          ),
+          _Field(controller: _title, hint: l10n.soundTitle, enabled: !_busy),
+          _Field(controller: _artist, hint: l10n.soundArtist, enabled: !_busy),
+          Material(
+            color: _glass,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+              side: const BorderSide(color: _line),
+            ),
+            child: InkWell(
+              onTap: _busy ? null : () => setState(() => _rights = !_rights),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(6, 6, 16, 6),
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: _rights,
+                      activeColor: const Color(0xFF7C3AED),
+                      onChanged: _busy
+                          ? null
+                          : (v) => setState(() => _rights = v ?? false),
+                    ),
+                    Expanded(
+                      child: Text(
+                        l10n.soundRights,
+                        style: const TextStyle(fontSize: 13, color: _white),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: _rights,
-              onChanged: _busy
-                  ? null
-                  : (v) => setState(() => _rights = v ?? false),
-              title: Text(
-                l10n.soundRights,
-                style: const TextStyle(fontSize: 13, color: Colors.white),
-              ),
-            ),
-            const SizedBox(height: 8),
-            if (_busy)
-              Row(
+          ),
+          if (_busy)
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 10,
                 children: [
                   const SizedBox(
                     width: 18,
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
-                  const SizedBox(width: 10),
                   Text(
                     l10n.soundProcessing,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: _white),
                   ),
                 ],
-              )
-            else
-              AnimatedOpacity(
-                duration: const Duration(milliseconds: 180),
-                opacity: _ready ? 1 : .5,
-                child: PsGradientButton(
-                  label: l10n.soundSend,
-                  onPressed: _send,
-                  expanded: true,
-                  gradient: PsBrand.vivid,
-                  pill: true,
-                ),
               ),
-          ],
-        ),
+            )
+          else
+            PsCtaBar(label: l10n.soundSend, dimmed: !_ready, onPressed: _send),
+        ],
       ),
     );
   }
+}
+
+class _Field extends StatelessWidget {
+  const _Field({
+    required this.controller,
+    required this.hint,
+    required this.enabled,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 52,
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: _glass,
+      borderRadius: BorderRadius.circular(26),
+      border: Border.all(color: _line),
+    ),
+    child: TextField(
+      controller: controller,
+      enabled: enabled,
+      maxLength: 80,
+      style: const TextStyle(fontSize: 14, color: _white),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+        counterText: '',
+        filled: false,
+        fillColor: Colors.transparent,
+        isDense: true,
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        disabledBorder: InputBorder.none,
+      ),
+    ),
+  );
 }

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/data/comment_providers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comment_composer.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comment_tile.dart';
 
-/// Les commentaires d'une publication (maquette 30) : titre, liste, saisie.
+/// Les commentaires d'une publication (maquette H1) : titre, liste, saisie.
 /// Utilisé dans la feuille du bas (téléphone) et à côté du média (ordinateur).
 class CommentsPanel extends ConsumerWidget {
   const CommentsPanel({super.key, required this.postId});
@@ -16,16 +17,18 @@ class CommentsPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final p = context.ps;
     final comments = ref.watch(commentsProvider(postId));
     final items = comments.value ?? const [];
 
     Widget centered(Widget child) => Center(
       child: Padding(padding: const EdgeInsets.all(24), child: child),
     );
+    final hint = PsText.secondary.copyWith(color: p.textSecondary);
 
     Widget body() {
       if (comments.isLoading && items.isEmpty) {
-        return const Center(child: CircularProgressIndicator());
+        return Center(child: CircularProgressIndicator(color: p.accent));
       }
       if (comments.hasError && items.isEmpty) {
         return centered(
@@ -36,7 +39,7 @@ class CommentsPanel extends ConsumerWidget {
               Text(
                 l10n.commentsLoadError,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14.5, color: PsBrand.bodyText),
+                style: hint,
               ),
               TextButton(
                 onPressed: () => ref.invalidate(commentsProvider(postId)),
@@ -48,17 +51,13 @@ class CommentsPanel extends ConsumerWidget {
       }
       if (items.isEmpty) {
         return centered(
-          Text(
-            l10n.commentsEmpty,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14.5, color: PsBrand.bodyText),
-          ),
+          Text(l10n.commentsEmpty, textAlign: TextAlign.center, style: hint),
         );
       }
       return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
         itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 14),
+        separatorBuilder: (_, _) => const SizedBox(height: 18),
         itemBuilder: (_, i) {
           if (i == items.length - 1) {
             WidgetsBinding.instance.addPostFrameCallback(
@@ -77,20 +76,20 @@ class CommentsPanel extends ConsumerWidget {
 
     return Column(
       children: [
+        const SizedBox(height: 4),
         Semantics(
           header: true,
           child: Text(
             l10n.commentsTitle(items.length),
-            style: const TextStyle(
-              fontSize: 17,
+            style: PsText.section.copyWith(
+              fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: p.textPrimary,
             ),
           ),
         ),
         const SizedBox(height: 8),
         Expanded(child: body()),
-        const Divider(height: 1, color: PsBrand.fieldBorder),
         CommentComposer(postId: postId),
       ],
     );

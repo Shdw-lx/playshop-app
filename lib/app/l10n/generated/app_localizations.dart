@@ -3619,6 +3619,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Retirer des favoris'**
   String get favoriteRemoveLabel;
+
+  /// No description provided for @offerBuyVerb.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acheter'**
+  String get offerBuyVerb;
+
+  /// No description provided for @offerReserveVerb.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get offerReserveVerb;
+
+  /// No description provided for @offerOrderVerb.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commander'**
+  String get offerOrderVerb;
+
+  /// No description provided for @offerPhotoCounter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glisse · {current}/{total}'**
+  String offerPhotoCounter(int current, int total);
+
+  /// No description provided for @myShopsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes boutiques'**
+  String get myShopsTitle;
+
+  /// No description provided for @myShopsKindLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique {kind}'**
+  String myShopsKindLine(String kind);
+
+  /// No description provided for @shopStateActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active'**
+  String get shopStateActive;
+
+  /// No description provided for @shopStateDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get shopStateDraft;
+
+  /// No description provided for @shopStatePending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En vérification'**
+  String get shopStatePending;
+
+  /// No description provided for @shopStateRestricted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restreinte'**
+  String get shopStateRestricted;
+
+  /// No description provided for @shopStateSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suspendue'**
+  String get shopStateSuspended;
+
+  /// No description provided for @shopStateClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermée'**
+  String get shopStateClosed;
+
+  /// No description provided for @feedVisitorPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecte-toi pour aimer, acheter ou réserver.'**
+  String get feedVisitorPrompt;
+
+  /// No description provided for @feedVisitorCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get feedVisitorCreate;
+
+  /// No description provided for @createPostKindVideoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courte ou longue'**
+  String get createPostKindVideoHint;
+
+  /// No description provided for @createPostKindPhotoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule image'**
+  String get createPostKindPhotoHint;
+
+  /// No description provided for @createPostKindCarouselHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plusieurs photos'**
+  String get createPostKindCarouselHint;
+
+  /// No description provided for @createPostKindTextHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonce ou conseil'**
+  String get createPostKindTextHint;
+
+  /// No description provided for @createPostDraftSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get createPostDraftSave;
+
+  /// No description provided for @studioCover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couverture'**
+  String get studioCover;
+
+  /// No description provided for @studioSoundTool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son'**
+  String get studioSoundTool;
+
+  /// No description provided for @soundSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un son'**
+  String get soundSearch;
+
+  /// No description provided for @soundUseOriginal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser mon son original'**
+  String get soundUseOriginal;
 }
 
 class _AppLocalizationsDelegate

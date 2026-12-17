@@ -50,6 +50,7 @@ abstract final class AppRoutes {
   // Boutiques : les chemins précis (/shops/new) AVANT le chemin à paramètre
   // (/shops/:id) quand on les déclare dans le routeur.
   static const createShop = '/shops/new';
+  static const myShops = '/my-shops';
   static const shop = '/shops/:id';
   static String shopPath(String id) => '/shops/$id';
   static const editShop = '/shops/:id/edit';

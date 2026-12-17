@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/responsive/breakpoints.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_dock.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_panel.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
-import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_split_parts.dart';
+import 'package:playshop_app/shared/widgets/ps_background.dart';
 
 /// Le fil sur grand écran : cartes à gauche, visionneuse immersive à droite.
 /// Icône commentaire : les cartes se replient, les commentaires s'ouvrent à
@@ -65,12 +65,17 @@ class _FeedSplitViewState extends ConsumerState<FeedSplitView> {
                 alignment: Alignment.centerLeft,
                 minWidth: paneWidth,
                 maxWidth: paneWidth,
-                child: PsGlowBackground(child: widget.gridBuilder(_select)),
+                child: PsBackground(
+                  child: SafeArea(
+                    bottom: false,
+                    child: widget.gridBuilder(_select),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-        if (!open) const VerticalDivider(width: 1, color: PsBrand.fieldBorder),
+        if (!open) const VerticalDivider(width: 1, color: PsGlass.border),
         Expanded(child: _detail(size, open, duration)),
       ],
     );
@@ -128,7 +133,7 @@ class _FeedSplitViewState extends ConsumerState<FeedSplitView> {
                         alignment: Alignment.topLeft,
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(16, 20, 0, 0),
-                          child: _CardsButton(
+                          child: FeedCardsButton(
                             label: l10n.feedShowCards,
                             onTap: _toggleComments,
                           ),
@@ -154,7 +159,7 @@ class _FeedSplitViewState extends ConsumerState<FeedSplitView> {
                           minWidth: _commentsWidth,
                           maxWidth: _commentsWidth,
                           child: open
-                              ? _CommentsColumn(
+                              ? FeedCommentsColumn(
                                   postId: currentId,
                                   onClose: _toggleComments,
                                 )
@@ -167,91 +172,6 @@ class _FeedSplitViewState extends ConsumerState<FeedSplitView> {
               );
             },
           ),
-    );
-  }
-}
-
-class _CommentsColumn extends StatelessWidget {
-  const _CommentsColumn({required this.postId, required this.onClose});
-
-  final String postId;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: PsBrand.welcomeBackgroundTop,
-        border: Border(left: BorderSide(color: PsBrand.fieldBorder)),
-      ),
-      child: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              // Suit la publication affichée : se recharge quand elle change.
-              child: CommentsPanel(key: ValueKey(postId), postId: postId),
-            ),
-            Positioned(
-              top: 4,
-              right: 6,
-              child: IconButton(
-                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                onPressed: onClose,
-                icon: const Icon(Icons.close_rounded, color: Colors.white),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CardsButton extends StatelessWidget {
-  const _CardsButton({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: Material(
-        color: Colors.black.withValues(alpha: .45),
-        shape: StadiumBorder(
-          side: BorderSide(color: Colors.white.withValues(alpha: .2)),
-        ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 8,
-              children: [
-                const Icon(
-                  Icons.grid_view_rounded,
-                  size: 18,
-                  color: Colors.white,
-                ),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

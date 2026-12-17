@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_dialog.dart';
 
 /// Demande confirmation avant une action irréversible. Renvoie vrai si
 /// l'utilisateur confirme.
@@ -7,37 +7,15 @@ Future<bool> confirmDestructive(
   BuildContext context, {
   required String title,
   required String confirmLabel,
+  String? message,
 }) async {
-  final cancel = MaterialLocalizations.of(context).cancelButtonLabel;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: PsBrand.welcomeBackgroundTop,
-      title: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-          color: Colors.white,
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(cancel, style: const TextStyle(color: Colors.white)),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(
-            confirmLabel,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: PsBrand.error,
-            ),
-          ),
-        ),
-      ],
-    ),
+  final ok = await showPsDialog(
+    context,
+    kind: PsDialogKind.danger,
+    title: title,
+    message: message,
+    confirmLabel: confirmLabel,
+    cancelLabel: MaterialLocalizations.of(context).cancelButtonLabel,
   );
   return ok ?? false;
 }

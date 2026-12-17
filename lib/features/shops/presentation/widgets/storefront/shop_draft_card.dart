@@ -8,8 +8,9 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/shops/data/shop_lifecycle.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/shop_errors.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
+import 'package:playshop_app/shared/widgets/ps_button.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/ps_dialog.dart';
 
 /// Brouillon de boutique (propriétaire) : ce qui manque, envoi en
 /// vérification et suppression.
@@ -50,32 +51,13 @@ class _ShopDraftCardState extends ConsumerState<ShopDraftCard> {
 
   Future<void> _delete() async {
     final l10n = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF15123A),
-        title: Text(
-          l10n.shopDeleteDraft,
-          style: const TextStyle(color: Colors.white),
-        ),
-        content: Text(
-          l10n.shopDeleteDraftConfirm,
-          style: const TextStyle(color: PsBrand.bodyText),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.collectionsCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(
-              l10n.shopDeleteDraft,
-              style: const TextStyle(color: PsBrand.error),
-            ),
-          ),
-        ],
-      ),
+    final ok = await showPsDialog(
+      context,
+      kind: PsDialogKind.danger,
+      title: l10n.shopDeleteDraft,
+      message: l10n.shopDeleteDraftConfirm,
+      confirmLabel: l10n.shopDeleteDraft,
+      cancelLabel: l10n.collectionsCancel,
     );
     if (ok != true || !mounted) return;
     final life = ref.read(shopLifecycleProvider);
@@ -103,9 +85,9 @@ class _ShopDraftCardState extends ConsumerState<ShopDraftCard> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: PsBrand.amber.withValues(alpha: .12),
+        color: context.ps.warning.withValues(alpha: .12),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: PsBrand.amber.withValues(alpha: .45)),
+        border: Border.all(color: context.ps.warning.withValues(alpha: .45)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +96,7 @@ class _ShopDraftCardState extends ConsumerState<ShopDraftCard> {
           Row(
             spacing: 10,
             children: [
-              const Icon(Icons.info_outline_rounded, color: PsBrand.amber),
+              Icon(Icons.info_outline_rounded, color: context.ps.warning),
               Expanded(
                 child: Text(
                   l10n.shopStatusDraft,
@@ -138,12 +120,9 @@ class _ShopDraftCardState extends ConsumerState<ShopDraftCard> {
                 style: const TextStyle(fontSize: 13.5, color: Colors.white),
               ),
           ],
-          PsGradientButton(
+          PsButton(
             label: l10n.shopSubmitAction,
             onPressed: _busy || missing.isNotEmpty ? null : _submit,
-            expanded: true,
-            gradient: PsBrand.vivid,
-            pill: true,
           ),
           Center(
             child: TextButton(

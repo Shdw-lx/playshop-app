@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
@@ -23,6 +22,7 @@ import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/sounds/data/sound_providers.dart';
+import 'package:playshop_app/shared/widgets/ps_background.dart';
 
 /// Création d'une publication (Board A, écrans 21 et 23).
 class CreatePostScreen extends ConsumerStatefulWidget {
@@ -176,50 +176,54 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
-      child: Scaffold(
-        backgroundColor: PsBrand.welcomeBackgroundMid,
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                children: [
-                  PostCreateHeader(
-                    title: kind == null
-                        ? l10n.createPostTitle
-                        : l10n.createPostDetailsTitle,
-                    onBack: _back,
-                  ),
-                  Expanded(
-                    child: kind == null
-                        ? PostKindPicker(
-                            onKind: (k) => setState(() => _kind = k),
-                            onDrafts: () => showComingSoon(context),
-                            onOffers: () => context.push(AppRoutes.myOffers),
-                          )
-                        : PostDetailsForm(
-                            kind: kind,
-                            text: _text,
-                            images: _images,
-                            video: _video,
-                            offer: _offer,
-                            onAddPhoto: _addPhoto,
-                            onRemovePhoto: (i) =>
-                                setState(() => _images.removeAt(i)),
-                            onPickVideo: _pickVideo,
-                            onRemoveVideo: () => setState(() => _video = null),
-                            onOffer: (o) => setState(() => _offer = o),
-                            onSoon: () => showComingSoon(context),
-                            onEditVideo: _openStudio,
-                          ),
-                  ),
-                  if (kind != null)
-                    PostPublishBar(
-                      enabled: _canPublish,
-                      uploading: _busy && _video != null,
-                      onPressed: _publish,
+      child: PsBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  children: [
+                    PostCreateHeader(
+                      title: kind == null
+                          ? l10n.createPostTitle
+                          : l10n.createPostDetailsTitle,
+                      onBack: _back,
+                      onClose: kind == null ? _close : null,
                     ),
-                ],
+                    Expanded(
+                      child: kind == null
+                          ? PostKindPicker(
+                              onKind: (k) => setState(() => _kind = k),
+                              onDrafts: () => showComingSoon(context),
+                              onOffers: () => context.push(AppRoutes.myOffers),
+                            )
+                          : PostDetailsForm(
+                              kind: kind,
+                              text: _text,
+                              images: _images,
+                              video: _video,
+                              offer: _offer,
+                              onAddPhoto: _addPhoto,
+                              onRemovePhoto: (i) =>
+                                  setState(() => _images.removeAt(i)),
+                              onPickVideo: _pickVideo,
+                              onRemoveVideo: () =>
+                                  setState(() => _video = null),
+                              onOffer: (o) => setState(() => _offer = o),
+                              onSoon: () => showComingSoon(context),
+                              onEditVideo: _openStudio,
+                            ),
+                    ),
+                    if (kind != null)
+                      PostPublishBar(
+                        enabled: _canPublish,
+                        uploading: _busy && _video != null,
+                        onPressed: _publish,
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

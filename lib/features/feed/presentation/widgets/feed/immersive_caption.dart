@@ -1,43 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 const _shadow = [Shadow(blurRadius: 8, color: Colors.black87)];
-
-/// Pastille « Pourquoi cette publication ? ».
-class ImmersiveWhyPill extends StatelessWidget {
-  const ImmersiveWhyPill({super.key, required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = AppLocalizations.of(context).immersiveWhy;
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: .55),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Text(
-              label,
-              style: const TextStyle(fontSize: 12.5, color: Colors.white),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// Ligne de l'auteur : avatar, nom, « + Suivre », menu « ⋯ ».
 class ImmersiveAuthor extends StatelessWidget {
@@ -62,6 +26,7 @@ class ImmersiveAuthor extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Row(
+      spacing: 10,
       children: [
         Expanded(
           child: Align(
@@ -89,8 +54,8 @@ class ImmersiveAuthor extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
                                 color: Colors.white,
                                 shadows: _shadow,
                               ),
@@ -107,21 +72,22 @@ class ImmersiveAuthor extends StatelessWidget {
                     label: l10n.immersiveFollow,
                     excludeSemantics: true,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(16),
                       onTap: onFollow,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
+                          horizontal: 12,
+                          vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: PsBrand.violet.withValues(alpha: .9),
-                          borderRadius: BorderRadius.circular(14),
+                          color: const Color(0x807C3AED),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: const Color(0x33FFFFFF)),
                         ),
                         child: Text(
                           '+ ${l10n.immersiveFollow}',
                           style: const TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
@@ -133,10 +99,28 @@ class ImmersiveAuthor extends StatelessWidget {
             ),
           ),
         ),
-        IconButton(
-          tooltip: l10n.immersiveMore,
-          onPressed: onMore,
-          icon: const Icon(Icons.more_horiz_rounded, color: Colors.white),
+        Semantics(
+          button: true,
+          label: l10n.immersiveMore,
+          excludeSemantics: true,
+          child: InkResponse(
+            onTap: onMore,
+            radius: 22,
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0x991A1A22),
+                border: Border.all(color: const Color(0x24FFFFFF)),
+              ),
+              child: const Icon(
+                Icons.more_horiz_rounded,
+                size: 20,
+                color: Colors.white,
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -156,8 +140,9 @@ class ImmersiveText extends StatelessWidget {
       maxLines: 3,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 13,
         height: 1.4,
+        fontWeight: FontWeight.w400,
         color: Colors.white,
         shadows: _shadow,
       ),

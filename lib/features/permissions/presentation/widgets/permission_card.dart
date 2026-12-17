@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Une autorisation avec son interrupteur (maquette 29).
@@ -20,13 +22,15 @@ class PermissionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.ps;
+
     return MergeSemantics(
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: PsBrand.fieldFill,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: PsBrand.fieldBorder),
+          color: PsGlass.fill,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: PsGlass.border),
         ),
         child: Row(
           spacing: 14,
@@ -35,8 +39,12 @@ class PermissionCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                gradient: PsBrand.vivid,
                 borderRadius: BorderRadius.circular(14),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [PsGlass.haloViolet, PsGlass.haloBlue],
+                ),
               ),
               child: Icon(icon, color: Colors.white, size: 25),
             ),
@@ -47,18 +55,15 @@ class PermissionCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      fontSize: 16.5,
+                    style: PsText.bodyStrong.copyWith(
+                      fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: p.textPrimary,
                     ),
                   ),
                   Text(
                     body,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      color: PsBrand.bodyText,
-                    ),
+                    style: PsText.caption.copyWith(color: p.textSecondary),
                   ),
                 ],
               ),
@@ -68,8 +73,13 @@ class PermissionCard extends StatelessWidget {
               child: Switch(
                 value: value,
                 onChanged: onChanged,
-                activeTrackColor: const Color(0xFF7B3FE4),
+                activeTrackColor: PsGlass.haloViolet,
                 activeThumbColor: Colors.white,
+                inactiveTrackColor: const Color(0xFF2B2D37),
+                inactiveThumbColor: Colors.white,
+                trackOutlineColor: const WidgetStatePropertyAll(
+                  Colors.transparent,
+                ),
               ),
             ),
           ],

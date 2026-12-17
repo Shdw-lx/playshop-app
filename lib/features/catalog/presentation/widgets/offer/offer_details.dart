@@ -1,130 +1,107 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_pickup_note.dart';
-import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_quantity_picker.dart';
-import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_shop_card.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/offer/offer_size_picker.dart';
-import 'package:playshop_app/features/shops/data/shop_providers.dart';
-import 'package:playshop_app/features/shops/domain/shop.dart';
 
-/// Carte du bas de la fiche : nom, prix, boutique, taille, retrait.
-/// [header] s'affiche tout en haut (miniatures), [footer] tout en bas
-/// (autres articles de la boutique).
-class OfferDetails extends ConsumerWidget {
+/// Carte de verre de la fiche : nom, prix, taille, description, puis
+/// [actions] (bouton « Acheter » et « Message »).
+class OfferDetails extends StatelessWidget {
   const OfferDetails({
     super.key,
     required this.offer,
     required this.size,
     required this.onSize,
-    required this.quantity,
-    required this.onQuantity,
-    this.minHeight = 0,
-    this.header,
-    this.footer,
-    this.flat = false,
+    required this.actions,
   });
 
   final Offer offer;
   final String? size;
   final ValueChanged<String> onSize;
-  final double minHeight;
-  final int quantity;
-  final ValueChanged<int> onQuantity;
-  final Widget? header;
-  final Widget? footer;
-
-  /// Sans fond ni coins arrondis (colonne de droite sur grand écran).
-  final bool flat;
+  final Widget actions;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
+  Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).languageCode;
-    final shop = ref.watch(shopProvider(offer.shopId)).value;
-
-    final kindLabel = switch (shop?.kind) {
-      ShopKind.products => l10n.shopKindProducts,
-      ShopKind.services => l10n.shopKindServices,
-      ShopKind.mixed => l10n.shopKindMixed,
-      null => null,
-    };
-    final city = offer.shopCity;
-    final subtitle = [
-      ?kindLabel,
-      if (city != null && city.isNotEmpty) city,
-    ].join(' · ');
+    final p = context.ps;
+    final description = offer.description;
 
     return Container(
       width: double.infinity,
-      constraints: BoxConstraints(minHeight: minHeight),
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
-      decoration: flat
-          ? null
-          : const BoxDecoration(
-              gradient: PsBrand.cardFill,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-              border: Border(top: BorderSide(color: PsBrand.fieldBorder)),
-            ),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+      decoration: BoxDecoration(
+        // Un peu plus transparent que la maquette (.55) pour compenser la
+        // saturation du fond qu'on n'a pas : baisse/monte 0x73 si besoin.
+        color: const Color(0x731A1A22),
+        // Reflet léger en haut, comme le « inset 0 1px » de la maquette.
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x14FFFFFF), Color(0x00FFFFFF)],
+          stops: [0, .45],
+        ),
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(color: const Color(0x1AFFFFFF)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x66000000),
+            blurRadius: 28,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ?header,
-          Semantics(
-            header: true,
-            child: Text(
-              offer.name,
-              style: const TextStyle(
-                fontSize: 24,
-                height: 1.2,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    offer.name,
+                    style: PsText.title.copyWith(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: p.textPrimary,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-          if (offer.category != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              offer.category!,
-              style: const TextStyle(fontSize: 13.5, color: PsBrand.fieldHint),
-            ),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            offer.priceLabel(locale),
-            style: const TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              color: PsBrand.amber,
-            ),
-          ),
-          const SizedBox(height: 16),
-          OfferShopCard(
-            name: offer.shopName,
-            subtitle: subtitle,
-            onTap: () => context.push(AppRoutes.shopPath(offer.shopId)),
+              Text(
+                offer.priceLabel(locale),
+                style: PsText.price.copyWith(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: p.warm,
+                ),
+              ),
+            ],
           ),
           if (offer.sizes.isNotEmpty) ...[
-            const SizedBox(height: 18),
+            const SizedBox(height: 14),
             OfferSizePicker(
               sizes: offer.sizes,
               selected: size,
               onChanged: onSize,
             ),
           ],
-          if (offer.kind != OfferKind.service) ...[
+          if (description != null && description.isNotEmpty) ...[
             const SizedBox(height: 14),
-            OfferQuantityPicker(quantity: quantity, onChanged: onQuantity),
+            Text(
+              description,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: PsText.body.copyWith(
+                fontSize: 12,
+                color: const Color(0xFFCBD5E1),
+              ),
+            ),
           ],
-          if (offer.kind == OfferKind.product) ...[
-            const SizedBox(height: 18),
-            const OfferPickupNote(),
-          ],
-          ?footer,
+          const SizedBox(height: 20),
+          actions,
         ],
       ),
     );

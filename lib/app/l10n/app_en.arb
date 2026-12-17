@@ -604,5 +604,38 @@
   "messagesActionError": "Couldn't do that right now. Try again.",
   "chatImageLabel": "Photo",
   "chatImageRemove": "Remove photo",
-  "chatImageLimit": "Up to 4 photos per message."
+  "chatImageLimit": "Up to 4 photos per message.",
+  "offerNewBadge": "New",
+  "favoriteAddLabel": "Add to favorites",
+  "favoriteRemoveLabel": "Remove from favorites",
+  "offerBuyVerb": "Buy",
+  "offerReserveVerb": "Book",
+  "offerOrderVerb": "Order",
+  "offerPhotoCounter": "Swipe · {current}/{total}",
+  "@offerPhotoCounter": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "myShopsTitle": "My shops",
+  "myShopsKindLine": "{kind} shop",
+  "@myShopsKindLine": { "placeholders": { "kind": { "type": "String" } } },
+  "shopStateActive": "Active",
+  "shopStateDraft": "Draft",
+  "shopStatePending": "Under review",
+  "shopStateRestricted": "Restricted",
+  "shopStateSuspended": "Suspended",
+  "shopStateClosed": "Closed",
+  "feedVisitorPrompt": "Sign in to like, buy or book.",
+  "feedVisitorCreate": "Create an account",
+  "createPostKindVideoHint": "Short or long",
+  "createPostKindPhotoHint": "A single image",
+  "createPostKindCarouselHint": "Several photos",
+  "createPostKindTextHint": "Announcement or tip",
+  "createPostDraftSave": "Draft",
+  "studioCover": "Cover",
+  "studioSoundTool": "Sound",
+  "soundSearch": "Search sounds",
+  "soundUseOriginal": "Use my original sound"
 }

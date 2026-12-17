@@ -39,6 +39,7 @@ import 'package:playshop_app/features/services/presentation/screens/services_scr
 import 'package:playshop_app/features/shops/presentation/screens/discover_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/edit_shop_screen.dart';
+import 'package:playshop_app/features/shops/presentation/screens/my_shops_screen.dart';
 import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
@@ -214,6 +215,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const CreateShopScreen(),
       ),
       GoRoute(
+        path: AppRoutes.myShops,
+        builder: (_, _) => const MyShopsScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.shop,
         builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
       ),
@@ -241,7 +246,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.offer,
-        builder: (_, state) => OfferScreen(id: state.pathParameters['id']!),
+        builder: (_, state) => OfferScreen(
+          id: state.pathParameters['id']!,
+          ids: (state.extra as List<String>?) ?? const [],
+        ),
       ),
     ],
   );
