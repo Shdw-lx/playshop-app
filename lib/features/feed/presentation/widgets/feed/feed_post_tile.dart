@@ -4,9 +4,7 @@ import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_video_preview.dart';
-import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/media_ratio.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tile_media.dart';
 
 /// Une publication dans la grille : média, puis nom et prix si elle est liée
 /// à une offre, auteur et ♥ (maquettes F1/F2).
@@ -42,7 +40,7 @@ class FeedPostTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 8,
               children: [
-                _Media(post: post),
+                FeedTileMedia(post: post),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Column(
@@ -115,76 +113,6 @@ class FeedPostTile extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Media extends StatelessWidget {
-  const _Media({required this.post});
-  final Post post;
-
-  @override
-  Widget build(BuildContext context) {
-    final gradients = PsBrand.mediaGradients;
-    final gradient = gradients[post.id.hashCode.abs() % gradients.length];
-    final cover = post.imageUrls.firstOrNull;
-    final isVideo = post.videoUrl != null;
-
-    final base = PsMediaFrame(gradient: gradient, imageUrl: cover, radius: 0);
-
-    return MediaRatio(
-      url: cover,
-      builder: (_, ratio) => AspectRatio(
-        aspectRatio: ratio,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(18),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              isVideo
-                  ? FeedVideoPreview(
-                      id: post.id,
-                      url: post.videoUrl!,
-                      cover: base,
-                    )
-                  : base,
-              if (cover == null && post.text.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Center(
-                    child: Text(
-                      post.text,
-                      textAlign: TextAlign.center,
-                      maxLines: 6,
-                      overflow: TextOverflow.ellipsis,
-                      style: PsText.section.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              if (!isVideo && post.imageUrls.length > 1)
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color(0x8C0B0B0F),
-                    ),
-                    child: const Icon(
-                      Icons.collections_rounded,
-                      size: 14,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-            ],
           ),
         ),
       ),

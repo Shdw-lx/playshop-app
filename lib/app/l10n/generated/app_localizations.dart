@@ -3757,6 +3757,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Utiliser mon son original'**
   String get soundUseOriginal;
+
+  /// No description provided for @createPostSound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son'**
+  String get createPostSound;
+
+  /// No description provided for @createPostSoundHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un son à la publication'**
+  String get createPostSoundHint;
+
+  /// No description provided for @uploadSending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication en cours…'**
+  String get uploadSending;
+
+  /// No description provided for @uploadSendingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi et traitement en cours'**
+  String get uploadSendingHint;
+
+  /// No description provided for @uploadWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get uploadWaiting;
+
+  /// No description provided for @uploadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de l’envoi'**
+  String get uploadFailed;
+
+  /// No description provided for @uploadDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié !'**
+  String get uploadDone;
+
+  /// No description provided for @uploadDoneHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta publication est en ligne'**
+  String get uploadDoneHint;
+
+  /// No description provided for @uploadCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get uploadCancel;
+
+  /// No description provided for @uploadRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get uploadRetry;
+
+  /// No description provided for @uploadView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get uploadView;
+
+  /// No description provided for @uploadQueueTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envois en cours'**
+  String get uploadQueueTitle;
+
+  /// No description provided for @uploadRetryFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer les échecs'**
+  String get uploadRetryFailed;
+
+  /// No description provided for @uploadQueueNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les envois continuent en arrière-plan. Tu peux fermer cet écran.'**
+  String get uploadQueueNote;
+
+  /// No description provided for @uploadStatusSending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get uploadStatusSending;
+
+  /// No description provided for @uploadStatusFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec'**
+  String get uploadStatusFailed;
+
+  /// No description provided for @uploadStatusDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get uploadStatusDone;
+
+  /// No description provided for @uploadKindVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo'**
+  String get uploadKindVideo;
+
+  /// No description provided for @uploadKindPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get uploadKindPhoto;
+
+  /// No description provided for @uploadKindText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get uploadKindText;
+
+  /// No description provided for @uploadKindCarousel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carrousel · {count} photos'**
+  String uploadKindCarousel(int count);
+
+  /// No description provided for @uploadProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traitement sur le serveur…'**
+  String get uploadProcessing;
+
+  /// No description provided for @uploadSendingPct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi · {pct} %'**
+  String uploadSendingPct(int pct);
+
+  /// No description provided for @createPostLinkOfferHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif'**
+  String get createPostLinkOfferHint;
+
+  /// No description provided for @createPostLinkedPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix repris du catalogue'**
+  String get createPostLinkedPrice;
+
+  /// No description provided for @createPostLinkNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prix et la disponibilité viennent toujours du catalogue.'**
+  String get createPostLinkNote;
+
+  /// No description provided for @createPostLinkConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier cette offre'**
+  String get createPostLinkConfirm;
+
+  /// No description provided for @feedNewBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau'**
+  String get feedNewBadge;
+
+  /// No description provided for @uploadKindOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre'**
+  String get uploadKindOffer;
 }
 
 class _AppLocalizationsDelegate

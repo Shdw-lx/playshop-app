@@ -3,6 +3,7 @@ import 'package:playshop_app/core/network/api_endpoints.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Implémentation RÉELLE : /v1/products, /v1/discover/offers.
 /// Pour l'instant on lit la première page (50 offres) ; la pagination par
@@ -89,10 +90,19 @@ class DioOfferRepository implements OfferRepository {
   }
 
   @override
-  Future<Offer> create(OfferDraft d) async {
-    final mediaIds = await _media.uploadImages(d.photos);
+  Future<Offer> create(
+    OfferDraft d, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  }) async {
+    final mediaIds = await _media.uploadImages(
+      d.photos,
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
     final res = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.products,
+      cancelToken: cancelToken,
       data: {
         'shopId': d.shopId,
         'kind': _kindToApi[d.kind],

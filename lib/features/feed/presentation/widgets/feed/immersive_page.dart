@@ -23,6 +23,9 @@ import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
+import 'package:playshop_app/features/feed/domain/feed_rows.dart';
+import 'package:playshop_app/shared/widgets/blurred_cover.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_audio.dart';
 
 /// Une page plein écran du fil immersif (maquette 08).
 class ImmersivePage extends ConsumerWidget {
@@ -45,7 +48,8 @@ class ImmersivePage extends ConsumerWidget {
     final me = post.isMine ? ref.watch(myProfileProvider).value : null;
     final name = me?.displayName ?? post.authorName;
     final image = post.imageUrls.isEmpty ? null : post.imageUrls.first;
-    final hasMedia = image != null || post.videoUrl != null;
+    final textOffer = isTextWithOffer(post);
+    final hasMedia = !textOffer && (image != null || post.videoUrl != null);
     final product = post.product;
     final l10n = AppLocalizations.of(context);
     final item = FavoriteRef.post(post.id);
@@ -81,7 +85,16 @@ class ImmersivePage extends ConsumerWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            ImmersiveGallery(post: post, active: active),
+            if (textOffer) ...[
+              BlurredCover(url: post.product?.thumbnailUrl, decodeWidth: 64),
+              if (post.sound != null)
+                ImmersiveAudio(
+                  key: ValueKey(post.sound!.url),
+                  url: post.sound!.url,
+                  active: active,
+                ),
+            ] else
+              ImmersiveGallery(post: post, active: active),
             if (!hasMedia && post.text.isNotEmpty)
               Center(
                 child: Padding(
@@ -179,7 +192,19 @@ class ImmersivePage extends ConsumerWidget {
           ),
           if (hasMedia && post.text.isNotEmpty) ImmersiveText(post.text),
           if (post.sound != null) ImmersiveSoundPill(post.sound!.label),
-          if (product != null) PostProductStrip(product: product),
+          if (product != null)
+            PostProductStrip(
+              product: product,
+              shopName: post.authorIsShop ? name : null,
+              shopLogo: post.authorIsShop
+                  ? FeedAvatar(
+                      name: name,
+                      bytes: me?.avatarBytes,
+                      url: me?.avatarUrl ?? post.authorAvatarUrl,
+                      size: 16,
+                    )
+                  : null,
+            ),
         ],
       ),
     );

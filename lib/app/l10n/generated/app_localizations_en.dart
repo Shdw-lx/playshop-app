@@ -1973,4 +1973,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soundUseOriginal => 'Use my original sound';
+
+  @override
+  String get createPostSound => 'Sound';
+
+  @override
+  String get createPostSoundHint => 'Add a sound to your post';
+
+  @override
+  String get uploadSending => 'Publishing…';
+
+  @override
+  String get uploadSendingHint => 'Uploading and processing';
+
+  @override
+  String get uploadWaiting => 'Waiting';
+
+  @override
+  String get uploadFailed => 'Upload failed';
+
+  @override
+  String get uploadDone => 'Published!';
+
+  @override
+  String get uploadDoneHint => 'Your post is live';
+
+  @override
+  String get uploadCancel => 'Cancel';
+
+  @override
+  String get uploadRetry => 'Retry';
+
+  @override
+  String get uploadView => 'View';
+
+  @override
+  String get uploadQueueTitle => 'Uploads';
+
+  @override
+  String get uploadRetryFailed => 'Retry failed uploads';
+
+  @override
+  String get uploadQueueNote =>
+      'Uploads keep going in the background. You can close this screen.';
+
+  @override
+  String get uploadStatusSending => 'Sending';
+
+  @override
+  String get uploadStatusFailed => 'Failed';
+
+  @override
+  String get uploadStatusDone => 'Published';
+
+  @override
+  String get uploadKindVideo => 'Video';
+
+  @override
+  String get uploadKindPhoto => 'Photo';
+
+  @override
+  String get uploadKindText => 'Text';
+
+  @override
+  String uploadKindCarousel(int count) {
+    return 'Carousel · $count photos';
+  }
+
+  @override
+  String get uploadProcessing => 'Processing on the server…';
+
+  @override
+  String uploadSendingPct(int pct) {
+    return 'Uploading · $pct %';
+  }
+
+  @override
+  String get createPostLinkOfferHint => 'Optional';
+
+  @override
+  String get createPostLinkedPrice => 'Price taken from the catalog';
+
+  @override
+  String get createPostLinkNote =>
+      'Price and availability always come from the catalog.';
+
+  @override
+  String get createPostLinkConfirm => 'Link this offer';
+
+  @override
+  String get feedNewBadge => 'New';
+
+  @override
+  String get uploadKindOffer => 'Offer';
 }

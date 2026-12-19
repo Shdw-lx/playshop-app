@@ -5,6 +5,7 @@ import 'package:playshop_app/core/network/api_endpoints.dart';
 import 'package:playshop_app/features/feed/data/post_mapper.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Implémentation RÉELLE : /v1/feed et /v1/posts.
 class DioFeedRepository implements FeedRepository {
@@ -52,7 +53,11 @@ class DioFeedRepository implements FeedRepository {
   }
 
   @override
-  Future<Post> create(PostDraft draft) async {
+  Future<Post> create(
+    PostDraft draft, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  }) async {
     final video = draft.video;
     final mediaIds = video != null
         ? [
@@ -69,11 +74,17 @@ class DioFeedRepository implements FeedRepository {
               edit: video.edit != null && !video.edit!.isSimple
                   ? jsonEncode(video.edit!.toJson())
                   : null,
+              onProgress: onProgress,
+              cancelToken: cancelToken,
             )).id,
           ]
         : draft.images.isEmpty
         ? const <String>[]
-        : await _media.uploadImages(draft.images);
+        : await _media.uploadImages(
+            draft.images,
+            onProgress: onProgress,
+            cancelToken: cancelToken,
+          );
     final text = draft.text.trim();
     final res = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.posts,
@@ -84,6 +95,7 @@ class DioFeedRepository implements FeedRepository {
         'productId': ?draft.productId,
         'soundId': ?draft.soundId,
       },
+      cancelToken: cancelToken,
     );
     return postFromJson(res.data ?? const {}, _dio);
   }

@@ -10,9 +10,16 @@ import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 /// L'offre annoncée par une publication : miniature, nom, prix, bouton
 /// (maquettes I1 à I4).
 class PostProductStrip extends StatelessWidget {
-  const PostProductStrip({super.key, required this.product});
+  const PostProductStrip({
+    super.key,
+    required this.product,
+    this.shopName,
+    this.shopLogo,
+  });
 
   final PostProduct product;
+  final String? shopName;
+  final Widget? shopLogo;
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +81,25 @@ class PostProductStrip extends StatelessWidget {
                           color: p.warm,
                         ),
                       ),
+                      if (shopLogo != null && shopName != null)
+                        Row(
+                          spacing: 6,
+                          children: [
+                            shopLogo!,
+                            Flexible(
+                              child: Text(
+                                shopName!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: PsText.caption.copyWith(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: p.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),

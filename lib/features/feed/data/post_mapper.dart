@@ -19,11 +19,14 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
   // Une vidéo : on garde son adresse, et son aperçu sert d'image.
   final images = <String>[];
   String? videoUrl;
+  Duration? videoDuration;
   if (media is List) {
     for (final x in media) {
       if (x is! Map) continue;
       final url = _str(x['url']);
       if (x['kind']?.toString().toUpperCase() == 'VIDEO') {
+        final ms = x['durationMs'];
+        if (ms is num) videoDuration ??= Duration(milliseconds: ms.toInt());
         if (url != null) videoUrl ??= absoluteUrl(dio, url);
         final thumb = _str(x['thumbnailUrl']);
         if (thumb != null) images.add(absoluteUrl(dio, thumb));
@@ -60,6 +63,7 @@ Post postFromJson(Map<String, dynamic> m, Dio dio) {
     commentCount: (m['commentCount'] as num?)?.toInt() ?? 0,
     likedByMe: m['likedByMe'] as bool? ?? false,
     isMine: m['mine'] as bool? ?? false,
+    videoDuration: videoDuration,
   );
 }
 

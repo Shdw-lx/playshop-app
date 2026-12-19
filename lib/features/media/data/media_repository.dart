@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
 import 'package:playshop_app/core/network/image_form.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 enum VideoFailure { tooLong, tooLarge, unsupported, failed, timeout }
 
@@ -25,10 +26,16 @@ class MediaRepository {
   MediaRepository(this._dio);
   final Dio _dio;
 
-  Future<UploadedMedia> uploadImage(Uint8List bytes) async {
+  Future<UploadedMedia> uploadImage(
+    Uint8List bytes, {
+    ProgressCallback? onSendProgress,
+    CancelToken? cancelToken,
+  }) async {
     final res = await _dio.post<Map<String, dynamic>>(
       '/media/images',
       data: imageForm(bytes),
+      onSendProgress: onSendProgress,
+      cancelToken: cancelToken,
     );
     final data = res.data ?? const {};
     return UploadedMedia(
@@ -38,16 +45,25 @@ class MediaRepository {
   }
 
   /// Envoie plusieurs images dans l'ordre et renvoie leurs identifiants.
-  Future<List<String>> uploadImages(List<Uint8List> images) async {
+  Future<List<String>> uploadImages(
+    List<Uint8List> images, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  }) async {
     final ids = <String>[];
-    for (final bytes in images) {
-      ids.add((await uploadImage(bytes)).id);
+    for (var i = 0; i < images.length; i++) {
+      final media = await uploadImage(
+        images[i],
+        cancelToken: cancelToken,
+        onSendProgress: (sent, total) {
+          if (total > 0) onProgress?.call((i + sent / total) / images.length);
+        },
+      );
+      ids.add(media.id);
     }
     return ids;
   }
 
-  /// Envoie une vidéo (le serveur la traite en arrière-plan) puis attend
-  /// qu'elle soit prête.
   Future<UploadedMedia> uploadVideo({
     required Uint8List bytes,
     required String name,
@@ -55,6 +71,8 @@ class MediaRepository {
     double? start,
     double? end,
     String? edit,
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
   }) async {
     try {
       final res = await _dio.post<Map<String, dynamic>>(
@@ -69,13 +87,24 @@ class MediaRepository {
           'end': ?end,
           'edit': edit,
         }),
+        onSendProgress: (sent, total) {
+          if (total > 0) onProgress?.call(sent / total);
+        },
+        cancelToken: cancelToken,
         options: Options(
           sendTimeout: const Duration(minutes: 5),
           receiveTimeout: const Duration(minutes: 5),
         ),
       );
+      onProgress?.call(null); // envoyé : le serveur traite la vidéo
       var m = res.data ?? const <String, dynamic>{};
       for (var i = 0; i < 90; i++) {
+        if (cancelToken?.isCancelled ?? false) {
+          throw DioException.requestCancelled(
+            requestOptions: RequestOptions(path: '/media/videos'),
+            reason: cancelToken?.cancelError?.message,
+          );
+        }
         final status = (m['status'] as String? ?? '').toUpperCase();
         final url = m['url'] as String? ?? '';
         if (status.contains('FAIL') || status.contains('ERROR')) {
@@ -86,7 +115,10 @@ class MediaRepository {
           return UploadedMedia(id: m['id'] as String, url: _absolute(url));
         }
         await Future<void>.delayed(const Duration(seconds: 2));
-        final r = await _dio.get<Map<String, dynamic>>('/media/${m['id']}');
+        final r = await _dio.get<Map<String, dynamic>>(
+          '/media/${m['id']}',
+          cancelToken: cancelToken,
+        );
         m = r.data ?? const <String, dynamic>{};
       }
       throw const VideoUploadException(VideoFailure.timeout);

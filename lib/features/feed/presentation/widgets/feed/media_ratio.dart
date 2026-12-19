@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 
 /// Donne au `builder` le format (largeur / hauteur) d'une image du réseau,
-/// borné entre 3:4 (en hauteur) et 4:3 (en largeur). Tant qu'il est inconnu,
-/// la carte est carrée. Le format est mémorisé par adresse : pas de saut quand
-/// la carte revient à l'écran.
+/// borné entre [minRatio] (en hauteur) et 4:3 (en largeur). Tant qu'il est
+/// inconnu, la carte est carrée. Le format est mémorisé par adresse : pas de
+/// saut quand la carte revient à l'écran.
 class MediaRatio extends StatefulWidget {
-  const MediaRatio({super.key, required this.url, required this.builder});
+  const MediaRatio({
+    super.key,
+    required this.url,
+    required this.builder,
+    this.minRatio = 0.75,
+    this.maxRatio = 1.33,
+  });
 
   final String? url;
   final Widget Function(BuildContext context, double ratio) builder;
 
-  static const _min = 0.75;
-  static const _max = 1.33;
+  /// Plus petit format accepté : 0.75 pour une photo, 0.56 (9:16) pour une
+  /// vidéo verticale.
+  final double minRatio;
+  final double maxRatio;
+
   static final Map<String, double> _known = {};
 
   @override
@@ -22,10 +31,7 @@ class _MediaRatioState extends State<MediaRatio> {
   double? _ratio;
   ImageStream? _stream;
   late final ImageStreamListener _listener = ImageStreamListener((info, _) {
-    final r = (info.image.width / info.image.height).clamp(
-      MediaRatio._min,
-      MediaRatio._max,
-    );
+    final r = info.image.width / info.image.height;
     MediaRatio._known[widget.url!] = r;
     if (mounted && r != _ratio) setState(() => _ratio = r);
   });
@@ -59,11 +65,12 @@ class _MediaRatioState extends State<MediaRatio> {
 
   @override
   Widget build(BuildContext context) {
+    final ratio = (_ratio ?? 1).clamp(widget.minRatio, widget.maxRatio);
     return AnimatedSize(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       alignment: Alignment.topCenter,
-      child: widget.builder(context, _ratio ?? 1),
+      child: widget.builder(context, ratio),
     );
   }
 }

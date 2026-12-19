@@ -6,11 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/pages/video_studio_page.dart';
 import 'package:playshop_app/features/feed/presentation/pick_post_video.dart';
-import 'package:playshop_app/features/feed/presentation/post_errors.dart';
 import 'package:playshop_app/features/feed/presentation/post_video_errors.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_create_header.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_details_form.dart';
@@ -23,6 +21,8 @@ import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
+import 'package:playshop_app/features/sounds/presentation/sound_sheet.dart';
+import 'package:playshop_app/features/feed/data/upload_queue.dart';
 
 /// Création d'une publication (Board A, écrans 21 et 23).
 class CreatePostScreen extends ConsumerStatefulWidget {
@@ -40,10 +40,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   PostVideo? _video;
   PostKind? _kind;
   Offer? _offer;
-  bool _busy = false;
 
   bool get _canPublish {
-    if (_busy || _kind == null) return false;
+    if (_kind == null) return false;
     if (_kind == PostKind.video && _video == null) return false;
     return _text.text.trim().isNotEmpty ||
         _images.isNotEmpty ||
@@ -76,7 +75,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
   /// Dans les détails, « retour » ramène au choix du type.
   void _back() {
-    if (_busy) return;
     if (_kind == null) return _close();
     setState(() {
       _kind = null;
@@ -84,6 +82,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       _video = null;
       _images.clear();
       _text.clear();
+      ref.read(selectedSoundProvider.notifier).choose(null);
     });
   }
 
@@ -130,49 +129,34 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     if (edited != null && mounted) setState(() => _video = edited);
   }
 
-  Future<void> _publish() async {
+  void _publish() {
     if (!_canPublish) return;
-    final l10n = AppLocalizations.of(context);
     final offer = _offer;
-    setState(() => _busy = true);
-    try {
-      await ref
-          .read(feedControllerProvider.notifier)
-          .publish(
-            PostDraft(
-              text: _text.text,
-              images: List.of(_images),
-              video: _video,
-              shopId: offer?.shopId,
-              productId: offer?.id,
-              soundId: _video != null
-                  ? ref.read(selectedSoundProvider)?.id
-                  : null,
-            ),
-          );
-      if (offer != null) ref.invalidate(shopPostsProvider(offer.shopId));
-      if (!mounted) return;
-      PsToast.success(context, l10n.createPostPublished);
-      context.go(AppRoutes.feed);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      PsToast.error(
-        context,
-        e is VideoUploadException
-            ? videoFailureMessage(e.failure, l10n)
-            : postErrorMessage(e, l10n),
-      );
-    }
+    ref
+        .read(uploadQueueProvider.notifier)
+        .enqueue(
+          PostDraft(
+            text: _text.text,
+            images: List.of(_images),
+            video: _video,
+            shopId: offer?.shopId,
+            productId: offer?.id,
+            soundId: (_video != null || _images.isNotEmpty || offer != null)
+                ? ref.read(selectedSoundProvider)?.id
+                : null,
+          ),
+        );
+    context.go(AppRoutes.feed);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final kind = _kind;
+    final sound = ref.watch(selectedSoundProvider);
 
     return PopScope(
-      canPop: kind == null && !_busy,
+      canPop: kind == null,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -214,12 +198,14 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                               onOffer: (o) => setState(() => _offer = o),
                               onSoon: () => showComingSoon(context),
                               onEditVideo: _openStudio,
+                              sound: sound,
+                              onSound: () => showSoundSheet(context),
                             ),
                     ),
                     if (kind != null)
                       PostPublishBar(
                         enabled: _canPublish,
-                        uploading: _busy && _video != null,
+                        uploading: false,
                         onPressed: _publish,
                       ),
                   ],

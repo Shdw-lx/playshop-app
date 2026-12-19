@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:playshop_app/shared/utils/format_price.dart';
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Les trois familles de la maquette 10 : Produits / Services / Gastronomie.
 enum OfferKind { product, service, gastronomy }
@@ -116,7 +118,11 @@ abstract class OfferRepository {
   Future<List<Offer>> search(OfferQuery query);
   Future<Offer?> byId(String id);
   Future<List<Offer>> byShop(String shopId);
-  Future<Offer> create(OfferDraft draft);
+  Future<Offer> create(
+    OfferDraft draft, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  });
 
   /// « Supprimer » archive l'offre côté serveur.
   Future<void> delete(String id);

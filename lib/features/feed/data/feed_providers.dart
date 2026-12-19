@@ -6,6 +6,8 @@ import 'package:playshop_app/features/feed/data/dio_feed_repository.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 final feedRepositoryProvider = Provider<FeedRepository>(
   (ref) => DioFeedRepository(
@@ -78,10 +80,19 @@ class FeedController extends AsyncNotifier<List<Post>> {
     }
   }
 
-  Future<void> publish(PostDraft draft) async {
-    final post = await _repo.create(draft);
+  Future<Post> publish(
+    PostDraft draft, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  }) async {
+    final post = await _repo.create(
+      draft,
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
     state = AsyncData([post, ...state.value ?? const <Post>[]]);
     ref.invalidate(userPostsProvider);
+    return post;
   }
 
   /// J'aime « optimiste » : l'écran change tout de suite, et revient en

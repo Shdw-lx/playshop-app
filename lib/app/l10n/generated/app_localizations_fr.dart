@@ -1993,4 +1993,97 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get soundUseOriginal => 'Utiliser mon son original';
+
+  @override
+  String get createPostSound => 'Son';
+
+  @override
+  String get createPostSoundHint => 'Ajouter un son à la publication';
+
+  @override
+  String get uploadSending => 'Publication en cours…';
+
+  @override
+  String get uploadSendingHint => 'Envoi et traitement en cours';
+
+  @override
+  String get uploadWaiting => 'En attente';
+
+  @override
+  String get uploadFailed => 'Échec de l’envoi';
+
+  @override
+  String get uploadDone => 'Publié !';
+
+  @override
+  String get uploadDoneHint => 'Ta publication est en ligne';
+
+  @override
+  String get uploadCancel => 'Annuler';
+
+  @override
+  String get uploadRetry => 'Réessayer';
+
+  @override
+  String get uploadView => 'Voir';
+
+  @override
+  String get uploadQueueTitle => 'Envois en cours';
+
+  @override
+  String get uploadRetryFailed => 'Réessayer les échecs';
+
+  @override
+  String get uploadQueueNote =>
+      'Les envois continuent en arrière-plan. Tu peux fermer cet écran.';
+
+  @override
+  String get uploadStatusSending => 'En cours';
+
+  @override
+  String get uploadStatusFailed => 'Échec';
+
+  @override
+  String get uploadStatusDone => 'Publié';
+
+  @override
+  String get uploadKindVideo => 'Vidéo';
+
+  @override
+  String get uploadKindPhoto => 'Photo';
+
+  @override
+  String get uploadKindText => 'Texte';
+
+  @override
+  String uploadKindCarousel(int count) {
+    return 'Carrousel · $count photos';
+  }
+
+  @override
+  String get uploadProcessing => 'Traitement sur le serveur…';
+
+  @override
+  String uploadSendingPct(int pct) {
+    return 'Envoi · $pct %';
+  }
+
+  @override
+  String get createPostLinkOfferHint => 'Facultatif';
+
+  @override
+  String get createPostLinkedPrice => 'Prix repris du catalogue';
+
+  @override
+  String get createPostLinkNote =>
+      'Le prix et la disponibilité viennent toujours du catalogue.';
+
+  @override
+  String get createPostLinkConfirm => 'Lier cette offre';
+
+  @override
+  String get feedNewBadge => 'Nouveau';
+
+  @override
+  String get uploadKindOffer => 'Offre';
 }

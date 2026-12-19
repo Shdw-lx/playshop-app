@@ -9,6 +9,7 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_header
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_split_view.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/upload/upload_banner.dart';
 
 /// Fil d'accueil. Téléphone : en-tête, onglets et grille de cartes.
 /// Tablette / ordinateur : grille à gauche et visionneuse immersive à droite.
@@ -34,20 +35,22 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     bool tabs = true,
   }) {
     if (session == SessionStatus.unknown) return const SizedBox.shrink();
-    return FeedGridView(
-      controller: _scroll,
-      showBanner: session != SessionStatus.signedIn,
-      onOpen: onOpen,
-      header: Column(
-        children: [
-          const FeedHeader(),
-          if (tabs)
-            const Padding(
-              padding: EdgeInsets.only(top: 14),
-              child: FeedTabs(maxWidth: 480),
-            ),
-        ],
-      ),
+    return Column(
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: FeedHeader(),
+        ),
+        const UploadBanner(),
+        Expanded(
+          child: FeedGridView(
+            controller: _scroll,
+            showBanner: session != SessionStatus.signedIn,
+            onOpen: onOpen,
+            header: tabs ? const FeedTabs(maxWidth: 480) : null,
+          ),
+        ),
+      ],
     );
   }
 

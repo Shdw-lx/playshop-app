@@ -8,7 +8,7 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
-import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/features/shops/presentation/widgets/shop_logo.dart';
 
 /// Pastille de la boutique en haut de la fiche : touche-la pour ouvrir la
 /// vitrine.
@@ -50,17 +50,7 @@ class OfferShopPill extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: 8,
               children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: PsBrand.vivid,
-                  ),
-                  child: const Center(
-                    child: PsIcon(PsIconName.store, size: 18),
-                  ),
-                ),
+                ShopLogo(shopId: offer.shopId, name: offer.shopName, size: 32),
                 Flexible(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 200),

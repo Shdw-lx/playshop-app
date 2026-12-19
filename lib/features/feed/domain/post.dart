@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:playshop_app/features/feed/domain/video_edit.dart';
 import 'package:playshop_app/shared/utils/format_price.dart';
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Carte de l'offre annoncée par une publication.
 class PostProduct {
@@ -92,6 +94,7 @@ class Post {
     this.authorId,
     this.videoUrl,
     this.sound,
+    this.videoDuration,
   });
 
   final String id;
@@ -110,6 +113,7 @@ class Post {
   final String? authorId;
   final String? videoUrl;
   final PostSound? sound;
+  final Duration? videoDuration;
 
   Post copyWith({int? likeCount, bool? likedByMe, int? commentCount}) => Post(
     id: id,
@@ -127,6 +131,7 @@ class Post {
     isMine: isMine,
     videoUrl: videoUrl,
     sound: sound,
+    videoDuration: videoDuration,
   );
 }
 
@@ -178,7 +183,11 @@ abstract class FeedRepository {
   /// Publications d'un utilisateur (profil), plus récentes d'abord.
   Future<FeedPage> byUser(String userId, {String? cursor});
   Future<Post?> byId(String id);
-  Future<Post> create(PostDraft draft);
+  Future<Post> create(
+    PostDraft draft, {
+    UploadProgress? onProgress,
+    CancelToken? cancelToken,
+  });
   Future<InteractionState> setLiked(String id, bool active);
   Future<void> delete(String id);
 

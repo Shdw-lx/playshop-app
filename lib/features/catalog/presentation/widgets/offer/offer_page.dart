@@ -23,6 +23,7 @@ import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/blurred_cover.dart';
 
 /// Une fiche d'offre en mode immersif (maquette 2.1). Chaque page garde sa
 /// taille choisie et sa photo courante.
@@ -147,7 +148,7 @@ class _OfferPageState extends ConsumerState<OfferPage> {
       ),
     );
 
-    return wide
+    final content = wide
         ? OfferWideLayout(
             topBar: topBar,
             gallery: gallery,
@@ -160,5 +161,28 @@ class _OfferPageState extends ConsumerState<OfferPage> {
             thumbs: thumbs,
             details: details,
           );
+
+    // Fond : la photo affichée, en flou (elle change quand on glisse).
+    final photos = offer.photoUrls;
+    final url = photos.isEmpty
+        ? null
+        : photos[_photo.clamp(0, photos.length - 1)];
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: BlurredCover(
+              key: ValueKey(url),
+              url: url,
+              decodeWidth: 64,
+              dim: .5,
+            ),
+          ),
+        ),
+        content,
+      ],
+    );
   }
 }

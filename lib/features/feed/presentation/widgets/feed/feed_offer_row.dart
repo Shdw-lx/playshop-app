@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/glass_tokens.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/feed/domain/feed_rows.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tile_badges.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/media_ratio.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Une offre annoncée, sur toute la largeur de la grille (maquette F2).
+/// La hauteur de l'image suit le format de la photo.
 class FeedOfferRow extends StatelessWidget {
   const FeedOfferRow({super.key, required this.post, required this.onTap});
 
@@ -18,6 +22,7 @@ class FeedOfferRow extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final product = post.product!;
     final price = product.priceLabel(locale);
+    final image = post.imageUrls.firstOrNull ?? product.thumbnailUrl;
 
     return Semantics(
       button: true,
@@ -38,15 +43,30 @@ class FeedOfferRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 10,
               children: [
-                SizedBox(
-                  height: 120,
-                  width: double.infinity,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
-                    child: PsMediaFrame(
-                      gradient: PsBrand.fallbackMedia,
-                      imageUrl: product.thumbnailUrl,
-                      radius: 0,
+                MediaRatio(
+                  url: image,
+                  minRatio: .8,
+                  maxRatio: 1.6,
+                  builder: (_, ratio) => AspectRatio(
+                    aspectRatio: ratio,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          PsMediaFrame(
+                            gradient: PsBrand.fallbackMedia,
+                            imageUrl: image,
+                            radius: 0,
+                          ),
+                          if (isNewPost(post))
+                            const Positioned(
+                              top: 8,
+                              left: 8,
+                              child: NewBadge(),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

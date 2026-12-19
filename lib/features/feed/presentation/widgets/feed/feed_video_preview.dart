@@ -98,6 +98,32 @@ class _FeedVideoPreviewState extends State<FeedVideoPreview> {
                 ),
               ),
             ),
+          if (ready && _showing)
+            Positioned(
+              left: 10,
+              right: 10,
+              bottom: 10,
+              child: IgnorePointer(
+                child: ValueListenableBuilder<VideoPlayerValue>(
+                  valueListenable: c,
+                  builder: (_, v, _) {
+                    final total = v.duration.inMilliseconds;
+                    final f = total == 0
+                        ? 0.0
+                        : (v.position.inMilliseconds / total).clamp(0.0, 1.0);
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(2),
+                      child: LinearProgressIndicator(
+                        value: f,
+                        minHeight: 3,
+                        backgroundColor: const Color(0x40FFFFFF),
+                        color: const Color(0xFFF8FAFC),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
         ],
       ),
     );

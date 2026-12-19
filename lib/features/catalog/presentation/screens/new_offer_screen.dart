@@ -6,15 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
-import 'package:playshop_app/features/catalog/presentation/offer_errors.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/new_offer_no_shop.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/new_offer_save_bar.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/new_offer_top_bar.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_form_fields.dart';
 import 'package:playshop_app/features/catalog/presentation/widgets/new_offer/offer_photos_field.dart';
-import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/feed/data/upload_queue.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
@@ -41,7 +39,6 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
   OfferKind _kind = OfferKind.product;
   bool _trackStock = false;
   bool _photoError = false;
-  bool _busy = false;
 
   @override
   void dispose() {
@@ -80,9 +77,7 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
     }
   }
 
-  Future<void> _save() async {
-    if (_busy) return;
-    final l10n = AppLocalizations.of(context);
+  void _save() {
     final valid = _formKey.currentState!.validate();
     setState(() => _photoError = _photos.isEmpty);
     if (!valid || _photos.isEmpty) return;
@@ -91,47 +86,29 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
     final shops = ref.read(myShopsProvider).value;
     if (shops == null || shops.isEmpty) return;
 
-    setState(() => _busy = true);
-    try {
-      await ref
-          .read(offerRepositoryProvider)
-          .create(
-            OfferDraft(
-              shopId: shops.first.id,
-              kind: _kind,
-              name: _name.text,
-              category: _category.text,
-              price: int.parse(_price.text.trim()),
-              sizes: _kind != OfferKind.service
-                  ? [
-                      for (final s in _sizes.text.split(','))
-                        if (s.trim().isNotEmpty) s.trim(),
-                    ]
-                  : const [],
-              trackStock: _kind != OfferKind.service && _trackStock,
-              stockQuantity: _kind != OfferKind.service && _trackStock
-                  ? int.tryParse(_stock.text.trim())
-                  : null,
-              photos: List.of(_photos),
-            ),
-          );
-      ref
-        ..invalidate(offersProvider)
-        ..invalidate(shopOffersProvider)
-        ..invalidate(myOffersProvider)
-        ..invalidate(feedControllerProvider);
-      if (!mounted) return;
-      PsToast.success(context, l10n.newOfferSaved);
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go(AppRoutes.shops);
-      }
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      PsToast.error(context, offerErrorMessage(e, l10n));
-    }
+    ref
+        .read(uploadQueueProvider.notifier)
+        .enqueueOffer(
+          OfferDraft(
+            shopId: shops.first.id,
+            kind: _kind,
+            name: _name.text,
+            category: _category.text,
+            price: int.parse(_price.text.trim()),
+            sizes: _kind != OfferKind.service
+                ? [
+                    for (final s in _sizes.text.split(','))
+                      if (s.trim().isNotEmpty) s.trim(),
+                  ]
+                : const [],
+            trackStock: _kind != OfferKind.service && _trackStock,
+            stockQuantity: _kind != OfferKind.service && _trackStock
+                ? int.tryParse(_stock.text.trim())
+                : null,
+            photos: List.of(_photos),
+          ),
+        );
+    context.go(AppRoutes.feed);
   }
 
   @override
@@ -202,7 +179,7 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
         ),
         NewOfferSaveBar(
           label: l10n.newOfferSave,
-          busy: _busy,
+          busy: false,
           onPressed: _save,
         ),
       ],

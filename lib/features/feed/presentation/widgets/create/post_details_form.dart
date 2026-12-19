@@ -7,6 +7,7 @@ import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_linked_offer.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_media_strip.dart';
+import 'package:playshop_app/features/sounds/domain/sound.dart';
 
 const _glass = Color(0x8C1A1A22);
 const _line = Color(0x1AFFFFFF);
@@ -29,6 +30,8 @@ class PostDetailsForm extends StatelessWidget {
     required this.onOffer,
     required this.onSoon,
     required this.onEditVideo,
+    required this.sound,
+    required this.onSound,
   });
 
   final PostKind kind;
@@ -43,6 +46,8 @@ class PostDetailsForm extends StatelessWidget {
   final ValueChanged<Offer?> onOffer;
   final VoidCallback onSoon;
   final VoidCallback onEditVideo;
+  final Sound? sound;
+  final VoidCallback onSound;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +114,16 @@ class PostDetailsForm extends StatelessWidget {
         ),
         PostLinkedOffer(offer: offer, onChanged: onOffer),
         const SizedBox(height: 12),
+        // Le serveur refuse un son sur un texte seul (sans média ni offre).
+        if (kind != PostKind.text || offer != null) ...[
+          _SoonRow(
+            onTap: onSound,
+            title: l10n.createPostSound,
+            subtitle: sound?.label ?? l10n.createPostSoundHint,
+            trailing: const Icon(Icons.chevron_right_rounded, color: _muted),
+          ),
+          const SizedBox(height: 10),
+        ],
         _SoonRow(
           onTap: onSoon,
           title: l10n.createPostVisibility,
