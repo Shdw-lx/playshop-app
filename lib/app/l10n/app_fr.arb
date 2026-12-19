@@ -668,6 +668,25 @@
   "createPostLinkNote": "Le prix et la disponibilité viennent toujours du catalogue.",
   "createPostLinkConfirm": "Lier cette offre",
   "feedNewBadge": "Nouveau",
-  "uploadKindOffer": "Offre"
+  "uploadKindOffer": "Offre",
+  "createPostTextHint": "Écris ton message…",
+  "createPostBackground": "Fond",
+  "photoTitle": "Photo",
+  "photoReset": "Rétablir",
+  "photoDone": "Terminé",
+  "photoRatioOriginal": "Original",
+  "photoFilterBright": "Éclat",
+  "photoFilterWarm": "Chaud",
+  "photoFilterCool": "Frais",
+  "photoFilterMatte": "Mat",
+  "photoFilterMono": "N&B",
+  "photoToolCrop": "Recadrer",
+  "photoToolFilter": "Filtre",
+  "photoToolAdjust": "Ajuster",
+  "photoToolText": "Texte",
+  "photoToolEffects": "Effets",
+  "carouselTitle": "Carrousel",
+  "carouselReorderHint": "Maintiens et glisse pour changer l’ordre",
+  "carouselRemove": "Retirer"
 }
 

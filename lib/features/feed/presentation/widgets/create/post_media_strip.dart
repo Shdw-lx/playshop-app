@@ -16,6 +16,7 @@ class PostMediaStrip extends StatelessWidget {
     required this.onAdd,
     required this.onRemove,
     this.hint,
+    this.onEdit,
   });
 
   final List<Uint8List> images;
@@ -23,6 +24,7 @@ class PostMediaStrip extends StatelessWidget {
   final VoidCallback onAdd;
   final ValueChanged<int> onRemove;
   final String? hint;
+  final ValueChanged<int>? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -69,12 +71,15 @@ class PostMediaStrip extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.memory(
-                    images[i],
-                    fit: BoxFit.cover,
-                    semanticLabel: l10n.postImageSemantic,
+                GestureDetector(
+                  onTap: onEdit == null ? null : () => onEdit!(i),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: Image.memory(
+                      images[i],
+                      fit: BoxFit.cover,
+                      semanticLabel: l10n.postImageSemantic,
+                    ),
                   ),
                 ),
                 Positioned(

@@ -3931,6 +3931,120 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Offre'**
   String get uploadKindOffer;
+
+  /// No description provided for @createPostTextHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris ton message…'**
+  String get createPostTextHint;
+
+  /// No description provided for @createPostBackground.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fond'**
+  String get createPostBackground;
+
+  /// No description provided for @photoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get photoTitle;
+
+  /// No description provided for @photoReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir'**
+  String get photoReset;
+
+  /// No description provided for @photoDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get photoDone;
+
+  /// No description provided for @photoRatioOriginal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Original'**
+  String get photoRatioOriginal;
+
+  /// No description provided for @photoFilterBright.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éclat'**
+  String get photoFilterBright;
+
+  /// No description provided for @photoFilterWarm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaud'**
+  String get photoFilterWarm;
+
+  /// No description provided for @photoFilterCool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais'**
+  String get photoFilterCool;
+
+  /// No description provided for @photoFilterMatte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mat'**
+  String get photoFilterMatte;
+
+  /// No description provided for @photoFilterMono.
+  ///
+  /// In fr, this message translates to:
+  /// **'N&B'**
+  String get photoFilterMono;
+
+  /// No description provided for @photoToolCrop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recadrer'**
+  String get photoToolCrop;
+
+  /// No description provided for @photoToolFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtre'**
+  String get photoToolFilter;
+
+  /// No description provided for @photoToolAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster'**
+  String get photoToolAdjust;
+
+  /// No description provided for @photoToolText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get photoToolText;
+
+  /// No description provided for @photoToolEffects.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effets'**
+  String get photoToolEffects;
+
+  /// No description provided for @carouselTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carrousel'**
+  String get carouselTitle;
+
+  /// No description provided for @carouselReorderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintiens et glisse pour changer l’ordre'**
+  String get carouselReorderHint;
+
+  /// No description provided for @carouselRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get carouselRemove;
 }
 
 class _AppLocalizationsDelegate

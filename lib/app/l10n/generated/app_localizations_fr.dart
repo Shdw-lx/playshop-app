@@ -2086,4 +2086,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uploadKindOffer => 'Offre';
+
+  @override
+  String get createPostTextHint => 'Écris ton message…';
+
+  @override
+  String get createPostBackground => 'Fond';
+
+  @override
+  String get photoTitle => 'Photo';
+
+  @override
+  String get photoReset => 'Rétablir';
+
+  @override
+  String get photoDone => 'Terminé';
+
+  @override
+  String get photoRatioOriginal => 'Original';
+
+  @override
+  String get photoFilterBright => 'Éclat';
+
+  @override
+  String get photoFilterWarm => 'Chaud';
+
+  @override
+  String get photoFilterCool => 'Frais';
+
+  @override
+  String get photoFilterMatte => 'Mat';
+
+  @override
+  String get photoFilterMono => 'N&B';
+
+  @override
+  String get photoToolCrop => 'Recadrer';
+
+  @override
+  String get photoToolFilter => 'Filtre';
+
+  @override
+  String get photoToolAdjust => 'Ajuster';
+
+  @override
+  String get photoToolText => 'Texte';
+
+  @override
+  String get photoToolEffects => 'Effets';
+
+  @override
+  String get carouselTitle => 'Carrousel';
+
+  @override
+  String get carouselReorderHint => 'Maintiens et glisse pour changer l’ordre';
+
+  @override
+  String get carouselRemove => 'Retirer';
 }

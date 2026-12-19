@@ -16,7 +16,8 @@ import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind_picker.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_publish_bar.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
-import 'package:playshop_app/shared/utils/pick_post_image.dart';
+import 'package:playshop_app/features/feed/presentation/pages/carousel_editor_page.dart';
+import 'package:playshop_app/features/feed/presentation/photo_actions.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/sounds/data/sound_providers.dart';
@@ -33,8 +34,6 @@ class CreatePostScreen extends ConsumerStatefulWidget {
 }
 
 class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
-  static const _maxImageBytes = 5 * 1024 * 1024; // limite du serveur
-
   final _text = TextEditingController();
   final List<Uint8List> _images = [];
   PostVideo? _video;
@@ -87,18 +86,41 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   }
 
   Future<void> _addPhoto() async {
-    final l10n = AppLocalizations.of(context);
+    if (_kind == PostKind.carousel) return _carousel();
     if (_images.length >= (_kind?.maxPhotos ?? 0)) return;
-    try {
-      final bytes = await pickPostImage();
-      if (bytes == null || !mounted) return;
-      if (bytes.lengthInBytes > _maxImageBytes) {
-        PsToast.error(context, l10n.errorImageTooLarge);
-        return;
-      }
-      setState(() => _images.add(bytes));
-    } catch (_) {
-      if (mounted) PsToast.error(context, l10n.createPostPhotoError);
+    final picked = await pickCheckedPhoto(context);
+    if (picked == null || !mounted) return;
+    final bytes = await retouchPhoto(context, picked);
+    if (mounted) setState(() => _images.add(bytes));
+  }
+
+  Future<void> _editPhoto(int i) async {
+    if (_kind == PostKind.carousel) return _carousel();
+    final bytes = await retouchPhoto(context, _images[i]);
+    if (mounted && i < _images.length) setState(() => _images[i] = bytes);
+  }
+
+  /// Carrousel : l'éditeur (P2) gère l'ordre, la retouche et l'ajout.
+  Future<void> _carousel() async {
+    var start = List<Uint8List>.of(_images);
+    if (start.isEmpty) {
+      final first = await pickCheckedPhoto(context);
+      if (first == null || !mounted) return;
+      start = [first];
+    }
+    final out = await Navigator.of(context).push<List<Uint8List>>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) =>
+            CarouselEditorPage(images: start, max: PostKind.carousel.maxPhotos),
+      ),
+    );
+    if (out != null && mounted) {
+      setState(
+        () => _images
+          ..clear()
+          ..addAll(out),
+      );
     }
   }
 
@@ -190,6 +212,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                               video: _video,
                               offer: _offer,
                               onAddPhoto: _addPhoto,
+                              onEditPhoto: _editPhoto,
                               onRemovePhoto: (i) =>
                                   setState(() => _images.removeAt(i)),
                               onPickVideo: _pickVideo,
