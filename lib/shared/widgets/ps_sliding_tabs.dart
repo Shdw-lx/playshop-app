@@ -71,7 +71,7 @@ class _PsSlidingTabsState extends State<PsSlidingTabs> {
       decoration: BoxDecoration(
         color: PsGlass.fill,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0x24FFFFFF)),
+        border: Border.all(color: PsColors.white14),
       ),
       child: Stack(
         children: [
@@ -124,7 +124,7 @@ class _PsSlidingTabsState extends State<PsSlidingTabs> {
                                                 : FontWeight.w600,
                                             color: _visual == i
                                                 ? p.textPrimary
-                                                : const Color(0xFFCBD5E1),
+                                                : PsColors.slate300,
                                           ),
                                         ),
                                         child: Text(
@@ -168,7 +168,7 @@ class _Pill extends StatelessWidget {
       radius: 17,
       shadows: const [
         BoxShadow(
-          color: Color(0x66000000),
+          color: PsColors.black40,
           blurRadius: 12,
           offset: Offset(0, 4),
         ),
@@ -178,7 +178,7 @@ class _Pill extends StatelessWidget {
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: const Color(0x4D7C3AED),
+                color: PsColors.accent30,
                 borderRadius: BorderRadius.circular(17),
                 border: Border.all(color: const Color(0x2EFFFFFF)),
               ),

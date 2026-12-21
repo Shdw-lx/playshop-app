@@ -1,10 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _line = Color(0x24FFFFFF);
-const _violet = Color(0xFF7C3AED);
-const _white = Color(0xFFF8FAFC);
+const _line = PsColors.white14;
+const _violet = PsColors.accent;
+const _white = PsColors.textPrimary;
 
 /// Miniatures du carrousel (P2) : touche pour choisir, maintiens et glisse
 /// pour changer l'ordre. La tuile « + » est en bout de ligne.
@@ -93,7 +94,7 @@ class _Thumb extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: selected ? _violet : const Color(0xB31A1A22),
+                color: selected ? _violet : PsColors.surfaceGlassSolid,
               ),
               child: Text(
                 '$number',
@@ -124,9 +125,13 @@ class _AddTile extends StatelessWidget {
       height: 104,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(width: 2, color: const Color(0x40FFFFFF)),
+        border: Border.all(width: 2, color: PsColors.white25),
       ),
-      child: const Icon(Icons.add_rounded, color: Color(0xFF9CA3AF), size: 26),
+      child: const Icon(
+        Icons.add_rounded,
+        color: PsColors.textSecondary,
+        size: 26,
+      ),
     ),
   );
 }

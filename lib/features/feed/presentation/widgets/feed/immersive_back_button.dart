@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Retour des visionneuses plein écran : petit rond (32 px), zone de toucher
 /// de 44 px pour rester facile à atteindre.
@@ -26,9 +27,9 @@ class ImmersiveBackButton extends StatelessWidget {
               height: 32,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0x991A1A22),
+                color: PsColors.surfaceGlassStrong,
                 border: Border.fromBorderSide(
-                  BorderSide(color: Color(0x24FFFFFF)),
+                  BorderSide(color: PsColors.white14),
                 ),
               ),
               child: const Icon(

@@ -148,7 +148,7 @@ class _Glow extends StatelessWidget {
           gradient: RadialGradient(
             center: Alignment(0, 1),
             radius: 1,
-            colors: [Color(0x663A1FA8), Color(0x00000000)],
+            colors: [Color(0x663A1FA8), PsColors.clear],
           ),
         ),
       ),

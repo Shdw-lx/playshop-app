@@ -96,7 +96,7 @@ class _Row extends StatelessWidget {
     final p = context.ps;
     final status = job.status;
     final color = switch (status) {
-      UploadStatus.sending => const Color(0xFF7C3AED),
+      UploadStatus.sending => PsColors.accent,
       UploadStatus.failed => p.danger,
       UploadStatus.done => const Color(0xFF22C55E),
       UploadStatus.waiting => p.textSecondary,

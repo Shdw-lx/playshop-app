@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Aperçu muet de quelques secondes dans une carte, puis retour à l'image.
 /// Deux aperçus au maximum en même temps (données et mémoire).
@@ -116,8 +117,8 @@ class _FeedVideoPreviewState extends State<FeedVideoPreview> {
                       child: LinearProgressIndicator(
                         value: f,
                         minHeight: 3,
-                        backgroundColor: const Color(0x40FFFFFF),
-                        color: const Color(0xFFF8FAFC),
+                        backgroundColor: PsColors.white25,
+                        color: PsColors.textPrimary,
                       ),
                     );
                   },

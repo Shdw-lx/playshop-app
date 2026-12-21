@@ -33,7 +33,7 @@ class _NameDialogState extends State<_NameDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      backgroundColor: const Color(0xFF15123A),
+      backgroundColor: PsColors.indigoInk,
       title: Text(
         l10n.favoritesNewCollection,
         style: const TextStyle(color: Colors.white),
@@ -106,14 +106,17 @@ class _PickerSheet extends ConsumerWidget {
                   c.name,
                   style: const TextStyle(color: Colors.white),
                 ),
-                activeColor: const Color(0xFF7B3FE4),
+                activeColor: PsColors.violetDeep,
                 controlAffinity: ListTileControlAffinity.leading,
               ),
             ListTile(
-              leading: const Icon(Icons.add_rounded, color: Color(0xFF9B7CFF)),
+              leading: const Icon(
+                Icons.add_rounded,
+                color: PsColors.violetSoft,
+              ),
               title: Text(
                 l10n.favoritesNewCollection,
-                style: const TextStyle(color: Color(0xFF9B7CFF)),
+                style: const TextStyle(color: PsColors.violetSoft),
               ),
               onTap: () async {
                 final name = await askCollectionName(context);

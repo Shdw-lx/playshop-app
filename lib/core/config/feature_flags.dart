@@ -15,4 +15,6 @@ class FeatureFlags {
   final bool sponsoredAds;
 }
 
-final featureFlagsProvider = Provider<FeatureFlags>((ref) => const FeatureFlags());
+final featureFlagsProvider = Provider<FeatureFlags>(
+  (ref) => const FeatureFlags(),
+);

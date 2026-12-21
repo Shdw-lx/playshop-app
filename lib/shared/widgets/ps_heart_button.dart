@@ -40,11 +40,11 @@ class PsHeartButton extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: active
                     ? p.danger.withValues(alpha: 0.22)
-                    : const Color(0x66000000),
+                    : PsColors.black40,
                 border: Border.all(
                   color: active
                       ? p.danger.withValues(alpha: 0.6)
-                      : const Color(0x33FFFFFF),
+                      : PsColors.white20,
                 ),
               ),
               child: AnimatedSwitcher(

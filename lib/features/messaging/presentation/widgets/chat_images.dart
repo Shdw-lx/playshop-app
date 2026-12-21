@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/network/absolute_url.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Les photos d'un message : une grande, ou une grille de deux colonnes.
 /// `bytes` (photos de l'appareil) passe avant `urls` (photos du serveur).
@@ -33,7 +34,7 @@ class ChatImages extends ConsumerWidget {
                   url!,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => const ColoredBox(
-                    color: Color(0x33FFFFFF),
+                    color: PsColors.white20,
                     child: Icon(
                       Icons.broken_image_outlined,
                       color: Colors.white54,

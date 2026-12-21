@@ -9,9 +9,10 @@ import 'package:playshop_app/features/feed/presentation/widgets/carousel/carouse
 import 'package:playshop_app/features/feed/presentation/widgets/photo/photo_done_bar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/photo/photo_filters.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
 
 /// Éditeur de carrousel (P2) : ordre, retouche et retrait de chaque photo.
 /// Renvoie la liste finale ; avec « retour », il ne change rien.
@@ -116,7 +117,7 @@ class _CarouselEditorPageState extends State<CarouselEditorPage> {
                     l10n.carouselReorderHint,
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF9CA3AF),
+                      color: PsColors.textSecondary,
                     ),
                   ),
                   Padding(
@@ -173,7 +174,7 @@ class _CarouselEditorPageState extends State<CarouselEditorPage> {
                 height: 26,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xB31A1A22),
+                  color: PsColors.surfaceGlassSolid,
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Text(
@@ -181,7 +182,7 @@ class _CarouselEditorPageState extends State<CarouselEditorPage> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFF8FAFC),
+                    color: PsColors.textPrimary,
                   ),
                 ),
               ),

@@ -39,7 +39,7 @@ class PsButton extends StatelessWidget {
         deco = BoxDecoration(
           borderRadius: shape,
           gradient: PsGradients.primary,
-          border: Border.all(color: const Color(0x40FFFFFF)),
+          border: Border.all(color: PsColors.white25),
           boxShadow: [
             BoxShadow(
               color: PsGlass.haloViolet.withValues(alpha: 0.45),
@@ -57,7 +57,7 @@ class PsButton extends StatelessWidget {
         deco = BoxDecoration(
           borderRadius: shape,
           gradient: LinearGradient(colors: [p.danger, const Color(0xFFE11D48)]),
-          border: Border.all(color: const Color(0x40FFFFFF)),
+          border: Border.all(color: PsColors.white25),
           boxShadow: [
             BoxShadow(color: p.danger.withValues(alpha: 0.4), blurRadius: 20),
           ],

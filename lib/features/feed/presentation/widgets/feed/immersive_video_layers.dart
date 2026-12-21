@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Vidéo nette, centrée ; si elle ne remplit pas l'écran, la même vidéo
 /// floutée occupe tout le fond (web : l'image d'aperçu floutée).
@@ -45,7 +46,7 @@ class VideoStage extends StatelessWidget {
                         ),
                 ),
               ),
-              const ColoredBox(color: Color(0x66000000)),
+              const ColoredBox(color: PsColors.black40),
             ],
             Center(
               child: AspectRatio(
@@ -73,9 +74,9 @@ class VideoDurationPill extends StatelessWidget {
       height: 32,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: const Color(0x8C1A1A22),
+        color: PsColors.surfaceGlass,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        border: Border.all(color: PsColors.white10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -120,8 +121,8 @@ class VideoSoundButton extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: const Color(0x8C1A1A22),
-          border: Border.all(color: const Color(0x1AFFFFFF)),
+          color: PsColors.surfaceGlass,
+          border: Border.all(color: PsColors.white10),
         ),
         child: Icon(
           muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,

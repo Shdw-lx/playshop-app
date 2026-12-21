@@ -109,7 +109,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 4,
                 activeTrackColor: p.accentBlue,
-                inactiveTrackColor: const Color(0x1FFFFFFF),
+                inactiveTrackColor: PsColors.white12,
                 thumbColor: Colors.white,
                 overlayColor: p.accent.withValues(alpha: 0.2),
                 rangeThumbShape: const RoundRangeSliderThumbShape(
@@ -211,7 +211,7 @@ class _SwitchRow extends StatelessWidget {
               onChanged: onChanged,
               thumbColor: const WidgetStatePropertyAll(Colors.white),
               activeTrackColor: p.accent,
-              inactiveTrackColor: const Color(0x33FFFFFF),
+              inactiveTrackColor: PsColors.white20,
               trackOutlineColor: const WidgetStatePropertyAll(
                 Colors.transparent,
               ),

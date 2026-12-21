@@ -20,10 +20,10 @@ class MinTouchTarget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-        constraints: const BoxConstraints(
-          minWidth: A11y.minTouchTarget,
-          minHeight: A11y.minTouchTarget,
-        ),
-        child: Center(child: child),
-      );
+    constraints: const BoxConstraints(
+      minWidth: A11y.minTouchTarget,
+      minHeight: A11y.minTouchTarget,
+    ),
+    child: Center(child: child),
+  );
 }

@@ -75,10 +75,7 @@ class OfferThumbStrip extends StatelessWidget {
                       color: i == selected ? p.textPrimary : null,
                       border: i == selected
                           ? null
-                          : Border.all(
-                              width: 1.5,
-                              color: const Color(0xFF6B7280),
-                            ),
+                          : Border.all(width: 1.5, color: PsColors.slate500),
                     ),
                   ),
               ],

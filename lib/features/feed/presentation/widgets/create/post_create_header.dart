@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// En-tête du studio : retour à gauche, titre centré, fermer à droite (S1, S5).
 class PostCreateHeader extends StatelessWidget {
@@ -36,7 +37,7 @@ class PostCreateHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
             ),

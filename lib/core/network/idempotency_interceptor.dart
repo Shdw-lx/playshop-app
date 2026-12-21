@@ -23,7 +23,8 @@ class IdempotencyInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     if (_mutating.contains(options.method.toUpperCase()) &&
         !options.headers.containsKey(header)) {
-      options.headers[header] = (options.extra[extraKey] as String?) ?? newKey();
+      options.headers[header] =
+          (options.extra[extraKey] as String?) ?? newKey();
     }
     handler.next(options);
   }

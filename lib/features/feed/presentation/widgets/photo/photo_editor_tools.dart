@@ -3,12 +3,13 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/photo/photo_filters.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _muted = Color(0xFF9CA3AF);
-const _white = Color(0xFFF8FAFC);
-const _violet = Color(0xFF7C3AED);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _muted = PsColors.textSecondary;
+const _white = PsColors.textPrimary;
+const _violet = PsColors.accent;
 
 const _icons = {
   PhotoTool.crop: Icons.crop_rounded,
@@ -157,7 +158,7 @@ class PhotoFilterStrip extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         width: 2,
-                        color: f == filter ? _white : const Color(0x1FFFFFFF),
+                        color: f == filter ? _white : PsColors.white12,
                       ),
                     ),
                     child: ColorFiltered(
@@ -175,7 +176,7 @@ class PhotoFilterStrip extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
-                      color: f == filter ? _white : const Color(0xFFCBD5E1),
+                      color: f == filter ? _white : PsColors.slate300,
                     ),
                   ),
                 ],

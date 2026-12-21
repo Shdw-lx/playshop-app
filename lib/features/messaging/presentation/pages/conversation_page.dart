@@ -7,6 +7,7 @@ import 'package:playshop_app/core/responsive/breakpoints.dart';
 import 'package:playshop_app/features/messaging/data/selected_conversation.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/conversation_view.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/messaging_backdrop.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Route d'une conversation. Téléphone : plein écran. Grand écran : on bascule
 /// sur la vue en deux panneaux, avec cette conversation sélectionnée.
@@ -14,9 +15,6 @@ class ConversationPage extends ConsumerWidget {
   const ConversationPage({super.key, required this.conversationId});
 
   final String conversationId;
-
-  void _close(BuildContext context) =>
-      context.canPop() ? context.pop() : context.go(AppRoutes.messaging);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +32,7 @@ class ConversationPage extends ConsumerWidget {
       body: MessagingBackdrop(
         child: ConversationView(
           conversationId: conversationId,
-          onBack: () => _close(context),
+          onBack: () => closeOrGo(context, AppRoutes.messaging),
         ),
       ),
     );

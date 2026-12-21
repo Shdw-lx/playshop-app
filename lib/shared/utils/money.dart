@@ -11,7 +11,13 @@ class Money {
 // Devises connues. Une devise absente lève une erreur : ne jamais deviner
 // un format (barèmes par pays/devise encore à arbitrer).
 const _decimals = {'XAF': 0, 'XOF': 0, 'CAD': 2, 'EUR': 2, 'USD': 2};
-const _symbols = {'XAF': 'FCFA', 'XOF': 'FCFA', 'CAD': 'CAD', 'EUR': '€', 'USD': 'USD'};
+const _symbols = {
+  'XAF': 'FCFA',
+  'XOF': 'FCFA',
+  'CAD': 'CAD',
+  'EUR': '€',
+  'USD': 'USD',
+};
 
 String formatMoney(Money money, {required String locale}) {
   final digits = _decimals[money.currency];

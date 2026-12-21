@@ -36,8 +36,8 @@ class ImmersiveFrame extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   Color(0x80000000),
-                  Color(0x00000000),
-                  Color(0x00000000),
+                  PsColors.clear,
+                  PsColors.clear,
                   Color(0xD9000000),
                 ],
                 stops: [0, .15, .5, 1],

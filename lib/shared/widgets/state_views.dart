@@ -43,7 +43,11 @@ class _MessageView extends StatelessWidget {
               Text(title, style: text.titleMedium, textAlign: TextAlign.center),
               if (message != null) ...[
                 const SizedBox(height: PsSpacing.sm),
-                Text(message!, style: text.bodyMedium, textAlign: TextAlign.center),
+                Text(
+                  message!,
+                  style: text.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
               ],
               if (action != null) ...[
                 const SizedBox(height: PsSpacing.lg),
@@ -64,9 +68,9 @@ class EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _MessageView(
-        title: title ?? AppLocalizations.of(context).stateEmptyTitle,
-        message: message,
-      );
+    title: title ?? AppLocalizations.of(context).stateEmptyTitle,
+    message: message,
+  );
 }
 
 class UnavailableView extends StatelessWidget {
@@ -75,9 +79,9 @@ class UnavailableView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _MessageView(
-        title: AppLocalizations.of(context).stateUnavailableTitle,
-        message: message,
-      );
+    title: AppLocalizations.of(context).stateUnavailableTitle,
+    message: message,
+  );
 }
 
 class ErrorView extends StatelessWidget {

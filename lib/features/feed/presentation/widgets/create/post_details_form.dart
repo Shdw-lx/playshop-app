@@ -10,8 +10,9 @@ import 'package:playshop_app/features/feed/presentation/widgets/create/post_link
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_media_strip.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_text_composer.dart';
 import 'package:playshop_app/features/sounds/domain/sound.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _muted = Color(0xFF9CA3AF);
+const _muted = PsColors.textSecondary;
 const _chevron = Icon(Icons.chevron_right_rounded, color: _muted);
 
 /// Détails de la publication (S5, P4) : média ou texte, offre liée, réglages.

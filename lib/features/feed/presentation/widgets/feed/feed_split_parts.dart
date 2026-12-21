@@ -60,8 +60,8 @@ class FeedCardsButton extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: const Color(0x991A1A22),
-        shape: const StadiumBorder(side: BorderSide(color: Color(0x24FFFFFF))),
+        color: PsColors.surfaceGlassStrong,
+        shape: const StadiumBorder(side: BorderSide(color: PsColors.white14)),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,

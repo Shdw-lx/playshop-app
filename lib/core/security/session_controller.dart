@@ -21,7 +21,10 @@ class SessionController extends Notifier<SessionStatus> {
     state = token == null ? SessionStatus.signedOut : SessionStatus.signedIn;
   }
 
-  Future<void> signIn({required String accessToken, String? refreshToken}) async {
+  Future<void> signIn({
+    required String accessToken,
+    String? refreshToken,
+  }) async {
     await _tokens.save(accessToken: accessToken, refreshToken: refreshToken);
     state = SessionStatus.signedIn;
   }

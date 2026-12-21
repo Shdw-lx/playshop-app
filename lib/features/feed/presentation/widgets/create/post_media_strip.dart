@@ -2,10 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _muted = Color(0xFF9CA3AF);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _muted = PsColors.textSecondary;
 
 /// Photos choisies (retirables). Vide : une grande tuile « Ajouter ».
 class PostMediaStrip extends StatelessWidget {
@@ -175,7 +176,7 @@ class PostPickTile extends StatelessWidget {
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                    colors: [PsColors.accent, PsColors.accentBlue],
                   ),
                 ),
                 child: Icon(icon, size: 26, color: Colors.white),
@@ -185,7 +186,7 @@ class PostPickTile extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
               if (hint != null)

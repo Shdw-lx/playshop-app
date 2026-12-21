@@ -181,14 +181,14 @@ class _ProfilePill extends StatelessWidget {
               child: Row(
                 spacing: 10,
                 children: [
-                  Icon(icon, size: 20, color: const Color(0xFF9B7CFF)),
+                  Icon(icon, size: 20, color: PsColors.violetSoft),
                   Expanded(
                     child: Text(
                       label,
                       style: const TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF9B7CFF),
+                        color: PsColors.violetSoft,
                       ),
                     ),
                   ),

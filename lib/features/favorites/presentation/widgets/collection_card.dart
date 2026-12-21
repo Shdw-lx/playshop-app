@@ -41,7 +41,7 @@ class CollectionCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0xCC000000)],
+                  colors: [PsColors.clear, PsColors.black80],
                   stops: [.4, 1],
                 ),
               ),
@@ -123,7 +123,7 @@ class NewCollectionCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF9B7CFF),
+                  color: PsColors.violetSoft,
                 ),
               ),
             ),

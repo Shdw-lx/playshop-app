@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _muted = Color(0xFF9CA3AF);
-const _white = Color(0xFFF8FAFC);
+const _muted = PsColors.textSecondary;
+const _white = PsColors.textPrimary;
 const _max = 1000;
 
 // Les 5 fonds de la maquette P4 (le premier est celui utilisé aujourd'hui).
 const _backgrounds = <List<Color>>[
-  [Color(0xFF7C3AED), Color(0xFF1E1B4B)],
-  [Color(0xFFF5B544), Color(0xFFB45309)],
-  [Color(0xFF3B82F6), Color(0xFF1E1B4B)],
-  [Color(0xFFB45309), Color(0xFF2B2D37)],
-  [Color(0xFF7C3AED), Color(0xFFF5B544)],
+  [PsColors.accent, PsColors.indigoDeep],
+  [PsColors.warm, PsColors.amberDeep],
+  [PsColors.accentBlue, PsColors.indigoDeep],
+  [PsColors.amberDeep, Color(0xFF2B2D37)],
+  [PsColors.accent, PsColors.warm],
 ];
 
 /// Publication texte (P4) : grande carte à écrire, compteur et choix du fond.
@@ -106,7 +107,7 @@ class _Card extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment(.6, -.8),
                   radius: 1.1,
-                  colors: [Color(0x38FFFFFF), Color(0x00FFFFFF)],
+                  colors: [Color(0x38FFFFFF), PsColors.whiteClear],
                 ),
               ),
             ),

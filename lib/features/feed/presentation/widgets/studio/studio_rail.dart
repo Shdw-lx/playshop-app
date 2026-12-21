@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
 
 /// Retour, son choisi (s'il y en a un) et « Couverture » (maquette S3).
 class StudioTopBar extends ConsumerWidget {
@@ -77,7 +78,7 @@ class _Chip extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
             ),
@@ -150,7 +151,7 @@ class _Tool extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 4,
             children: [
-              Icon(icon, color: const Color(0xFFF8FAFC), size: 24),
+              Icon(icon, color: PsColors.textPrimary, size: 24),
               Text(
                 label,
                 maxLines: 1,
@@ -158,7 +159,7 @@ class _Tool extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
             ],

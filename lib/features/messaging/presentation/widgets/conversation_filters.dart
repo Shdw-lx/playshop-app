@@ -95,7 +95,7 @@ class _Chip extends StatelessWidget {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF7B3FE4),
+                        color: PsColors.violetDeep,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(

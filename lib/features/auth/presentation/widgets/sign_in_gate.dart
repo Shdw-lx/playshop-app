@@ -100,7 +100,7 @@ class _SignInSheet extends StatelessWidget {
           Text(
             l10n.gateBody,
             textAlign: TextAlign.center,
-            style: PsText.body.copyWith(color: const Color(0xFFCBD5E1)),
+            style: PsText.body.copyWith(color: PsColors.slate300),
           ),
           const SizedBox(height: 22),
           PsButton(label: l10n.authSignInSubmit, onPressed: onSignIn),
@@ -137,9 +137,9 @@ class _GlassButton extends StatelessWidget {
     return Semantics(
       button: true,
       child: Material(
-        color: const Color(0x8C1A1A22), // rgba(26,26,34,.55)
+        color: PsColors.surfaceGlass, // rgba(26,26,34,.55)
         shape: const StadiumBorder(
-          side: BorderSide(color: Color(0x1FFFFFFF)), // blanc .12
+          side: BorderSide(color: PsColors.white12), // blanc .12
         ),
         child: InkWell(
           customBorder: const StadiumBorder(),

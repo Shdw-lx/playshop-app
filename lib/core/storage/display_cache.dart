@@ -29,7 +29,8 @@ class SharedPrefsDisplayCache implements DisplayCache {
 
 /// Surchargé dans bootstrap() après `SharedPreferences.getInstance()`.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
-  (ref) => throw UnimplementedError('sharedPreferencesProvider must be overridden'),
+  (ref) =>
+      throw UnimplementedError('sharedPreferencesProvider must be overridden'),
 );
 
 final displayCacheProvider = Provider<DisplayCache>(

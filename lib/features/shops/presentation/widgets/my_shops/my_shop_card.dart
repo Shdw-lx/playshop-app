@@ -115,9 +115,9 @@ class _StatePill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
-        color: const Color(0x66000000),
+        color: PsColors.black40,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0x24FFFFFF)),
+        border: Border.all(color: PsColors.white14),
       ),
       child: Text(
         label,

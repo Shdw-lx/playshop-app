@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22); // rgba(26,26,34,.55)
-const _line = Color(0x1AFFFFFF); // blanc .10
-const _muted = Color(0xFF9CA3AF);
-const _violet = Color(0xFF7C3AED);
-const _blue = Color(0xFF3B82F6);
+const _glass = PsColors.surfaceGlass; // rgba(26,26,34,.55)
+const _line = PsColors.white10; // blanc .10
+const _muted = PsColors.textSecondary;
+const _violet = PsColors.accent;
+const _blue = PsColors.accentBlue;
 
 /// « Que veux-tu publier ? » (S1) : quatre tuiles, brouillons, mes offres.
 class PostKindPicker extends StatelessWidget {
@@ -61,7 +62,7 @@ class PostKindPicker extends StatelessWidget {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
-              color: Color(0xFFF8FAFC),
+              color: PsColors.textPrimary,
             ),
           ),
         ),
@@ -86,7 +87,7 @@ class PostKindPicker extends StatelessWidget {
         const SizedBox(height: 20),
         _Row(
           icon: Icons.bookmark_border_rounded,
-          iconColor: const Color(0xFFF5B544),
+          iconColor: PsColors.warm,
           title: l10n.createPostDrafts,
           subtitle: l10n.createPostSoon,
           onTap: onDrafts,
@@ -94,7 +95,7 @@ class PostKindPicker extends StatelessWidget {
         const SizedBox(height: 12),
         _Row(
           icon: Icons.sell_outlined,
-          iconColor: const Color(0xFFA78BFA),
+          iconColor: PsColors.violet400,
           title: l10n.createPostOffers,
           subtitle: l10n.createPostOffersSub,
           onTap: onOffers,
@@ -156,7 +157,7 @@ class _KindTile extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFF8FAFC),
+                    color: PsColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -227,7 +228,7 @@ class _Row extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFF8FAFC),
+                          color: PsColors.textPrimary,
                         ),
                       ),
                       Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 const _shadow = [Shadow(blurRadius: 8, color: Colors.black87)];
 
@@ -82,7 +83,7 @@ class ImmersiveAuthor extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0x807C3AED),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0x33FFFFFF)),
+                          border: Border.all(color: PsColors.white20),
                         ),
                         child: Text(
                           '+ ${l10n.immersiveFollow}',
@@ -111,8 +112,8 @@ class ImmersiveAuthor extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0x991A1A22),
-                border: Border.all(color: const Color(0x24FFFFFF)),
+                color: PsColors.surfaceGlassStrong,
+                border: Border.all(color: PsColors.white14),
               ),
               child: const Icon(
                 Icons.more_horiz_rounded,

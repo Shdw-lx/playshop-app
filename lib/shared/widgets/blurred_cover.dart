@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Fond flou fait avec une image (celle de l'offre) : décodée en miniature
 /// puis agrandie, assombrie pour garder le texte lisible.
@@ -20,7 +21,7 @@ class BlurredCover extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: Color(0xFF1E1B4B)),
+        const ColoredBox(color: PsColors.indigoDeep),
         if (u != null)
           Image.network(
             u,

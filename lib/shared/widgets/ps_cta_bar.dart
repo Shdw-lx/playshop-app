@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Bouton principal dans une pilule de verre (« Suivant », « Publier »).
 class PsCtaBar extends StatelessWidget {
@@ -20,9 +21,9 @@ class PsCtaBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: const Color(0x8C1A1A22),
+        color: PsColors.surfaceGlass,
         borderRadius: BorderRadius.circular(34),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        border: Border.all(color: PsColors.white10),
       ),
       child: Opacity(
         opacity: dimmed ? .5 : 1,
@@ -37,7 +38,7 @@ class PsCtaBar extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                  colors: [PsColors.accent, PsColors.accentBlue],
                 ),
               ),
               child: InkWell(
@@ -51,7 +52,7 @@ class PsCtaBar extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFFF8FAFC),
+                        color: PsColors.textPrimary,
                       ),
                     ),
                   ),

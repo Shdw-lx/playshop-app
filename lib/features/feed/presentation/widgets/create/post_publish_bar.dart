@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
 
 /// Barre du bas (S5) : « Brouillon » et « Publier » dans une pilule en verre.
 class PostPublishBar extends StatelessWidget {
@@ -42,7 +43,7 @@ class PostPublishBar extends StatelessWidget {
                   Flexible(
                     child: Text(
                       l10n.createPostUploading,
-                      style: const TextStyle(color: Color(0xFF9CA3AF)),
+                      style: const TextStyle(color: PsColors.textSecondary),
                     ),
                   ),
                 ],
@@ -100,14 +101,14 @@ class _Pill extends StatelessWidget {
     button: true,
     enabled: onTap != null,
     child: Material(
-      color: gradient ? null : const Color(0x14FFFFFF),
+      color: gradient ? null : PsColors.white8,
       clipBehavior: Clip.antiAlias,
       shape: const StadiumBorder(),
       child: Ink(
         decoration: gradient
             ? const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                  colors: [PsColors.accent, PsColors.accentBlue],
                 ),
               )
             : null,
@@ -121,7 +122,7 @@ class _Pill extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
             ),

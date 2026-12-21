@@ -65,7 +65,7 @@ class _CommentComposerState extends ConsumerState<CommentComposer> {
             border: Border.all(
               color: _focus.hasFocus
                   ? const Color(0xFF8B5CF6)
-                  : const Color(0x24FFFFFF),
+                  : PsColors.white14,
               width: _focus.hasFocus ? 1.5 : 1,
             ),
           ),
@@ -114,7 +114,7 @@ class _CommentComposerState extends ConsumerState<CommentComposer> {
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                          colors: [PsColors.accent, PsColors.accentBlue],
                         ),
                       ),
                       child: const Icon(

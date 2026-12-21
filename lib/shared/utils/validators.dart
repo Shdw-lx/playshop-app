@@ -27,8 +27,8 @@ abstract final class Validators {
 
 extension FieldErrorMessage on FieldError {
   String message(AppLocalizations l10n) => switch (this) {
-        FieldError.required => l10n.fieldRequired,
-        FieldError.invalidEmail => l10n.fieldInvalidEmail,
-        FieldError.invalidPhone => l10n.fieldInvalidPhone,
-      };
+    FieldError.required => l10n.fieldRequired,
+    FieldError.invalidEmail => l10n.fieldInvalidEmail,
+    FieldError.invalidPhone => l10n.fieldInvalidPhone,
+  };
 }

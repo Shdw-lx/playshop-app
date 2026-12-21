@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// « ♪ titre · artiste », sous la légende d'une publication.
 class ImmersiveSoundPill extends StatelessWidget {
@@ -11,8 +12,8 @@ class ImmersiveSoundPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: const Color(0x991A1A22),
-        border: Border.all(color: const Color(0x24FFFFFF)),
+        color: PsColors.surfaceGlassStrong,
+        border: Border.all(color: PsColors.white14),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

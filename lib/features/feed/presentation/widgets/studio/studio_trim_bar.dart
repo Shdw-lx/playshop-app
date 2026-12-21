@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Barre de découpe : toute la vidéo, la partie gardée entourée de blanc, les
 /// parties coupées assombries, et deux poignées à chevrons. Valeurs en secondes.
@@ -86,7 +87,7 @@ class StudioTrimBar extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                      colors: [PsColors.accent, PsColors.accentBlue],
                     ),
                     border: const Border.symmetric(
                       horizontal: BorderSide(color: Colors.white, width: 2),
@@ -107,7 +108,7 @@ class StudioTrimBar extends StatelessWidget {
                 right: _handle,
                 top: 0,
                 bottom: 0,
-                child: const ColoredBox(color: Color(0xCC000000)),
+                child: const ColoredBox(color: PsColors.black80),
               ),
               _Handle(
                 left: x(start) - _handle,

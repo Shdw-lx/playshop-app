@@ -1,25 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/favorites/data/favorite_posts_controller.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_back_button.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Mes publications gardées, en plein écran, à partir de celle touchée.
 class FavoritePostsViewerPage extends ConsumerWidget {
   const FavoritePostsViewerPage({super.key, this.initialId});
 
   final String? initialId;
-
-  void _close(BuildContext context) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.favorites);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,7 +61,7 @@ class FavoritePostsViewerPage extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 6),
                     child: ImmersiveBackButton(
-                      onPressed: () => _close(context),
+                      onPressed: () => closeOrGo(context, AppRoutes.favorites),
                     ),
                   ),
                 ),

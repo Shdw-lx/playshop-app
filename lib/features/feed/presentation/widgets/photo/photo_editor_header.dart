@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// En-tête de l'éditeur photo : fermer, titre, « Rétablir ».
 class PhotoEditorHeader extends StatelessWidget {
@@ -32,7 +33,7 @@ class PhotoEditorHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),

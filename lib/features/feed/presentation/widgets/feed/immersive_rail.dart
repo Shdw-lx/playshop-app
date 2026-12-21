@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Pastille de verre verticale (cœur, commentaires, garder, partager).
 class ImmersiveRail extends StatelessWidget {
@@ -11,9 +12,9 @@ class ImmersiveRail extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0x991A1A22),
+        color: PsColors.surfaceGlassStrong,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: const Color(0x24FFFFFF)),
+        border: Border.all(color: PsColors.white14),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -112,7 +113,7 @@ class ImmersiveLeadAvatar extends StatelessWidget {
                   width: 18,
                   height: 18,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF3B82F6),
+                    color: PsColors.accentBlue,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: const Color(0xFF0B0B0F),

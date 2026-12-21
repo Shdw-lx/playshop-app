@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
@@ -10,20 +9,13 @@ import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_card.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une publication seule (ouverte par un lien partagé ou depuis les favoris).
 class PostDetailPage extends ConsumerWidget {
   const PostDetailPage({super.key, required this.id});
 
   final String id;
-
-  void _close(BuildContext context) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,7 +51,7 @@ class PostDetailPage extends ConsumerWidget {
                       child: PsRoundButton(
                         icon: Icons.chevron_left_rounded,
                         label: l10n.actionGoBack,
-                        onPressed: () => _close(context),
+                        onPressed: () => closeOrGo(context, AppRoutes.feed),
                       ),
                     ),
                   ),

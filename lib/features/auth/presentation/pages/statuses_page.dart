@@ -12,23 +12,12 @@ import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 13 : les statuts du compte et celui qu'on peut viser.
 class StatusesPage extends ConsumerWidget {
   const StatusesPage({super.key});
-
-  void _close(BuildContext context) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.profile);
-    }
-  }
-
-  void _soon(BuildContext context) {
-    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,7 +48,8 @@ class StatusesPage extends ConsumerWidget {
                           label: MaterialLocalizations.of(context)
                               .backButtonTooltip,
                           circled: true,
-                          onPressed: () => _close(context),
+                          onPressed: () =>
+                              closeOrGo(context, AppRoutes.profile),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -97,7 +87,7 @@ class StatusesPage extends ConsumerWidget {
                                       ? () => roles.contains(role)
                                             ? context.push(AppRoutes.myOffers)
                                             : openMyShops(context)
-                                      : () => _soon(context),
+                                      : () => showComingSoon(context),
                                 ),
                                 const SizedBox(height: 12),
                               ],

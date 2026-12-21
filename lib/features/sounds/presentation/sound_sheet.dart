@@ -6,12 +6,13 @@ import 'package:playshop_app/features/sounds/domain/sound.dart';
 import 'package:playshop_app/features/sounds/presentation/sound_import_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _white = Color(0xFFF8FAFC);
-const _muted = Color(0xFF9CA3AF);
-const _violet = Color(0xFFA78BFA);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _white = PsColors.textPrimary;
+const _muted = PsColors.textSecondary;
+const _violet = PsColors.violet400;
 
 /// « Choisir un son » (maquette S4) : mes sons, ou en importer un.
 Future<void> showSoundSheet(BuildContext context) =>
@@ -166,7 +167,7 @@ class _Search extends StatelessWidget {
             style: const TextStyle(fontSize: 14, color: _white),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+              hintStyle: const TextStyle(color: PsColors.slate500),
               filled: false,
               fillColor: Colors.transparent,
               isDense: true,
@@ -227,7 +228,7 @@ class _SoundRow extends StatelessWidget {
                   height: 40,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0x4D7C3AED),
+                    color: PsColors.accent30,
                   ),
                   child: const Icon(
                     Icons.play_arrow_rounded,
@@ -247,7 +248,7 @@ class _SoundRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: ready ? _white : const Color(0xFF6B7280),
+                          color: ready ? _white : PsColors.slate500,
                         ),
                       ),
                       Text(
@@ -289,7 +290,7 @@ class _StatusPill extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 12),
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: const Color(0x942B2D37),
+      color: PsColors.surfaceRaisedGlass,
       borderRadius: BorderRadius.circular(14),
       border: Border.all(color: _line),
     ),
@@ -298,7 +299,7 @@ class _StatusPill extends StatelessWidget {
       style: TextStyle(
         fontSize: 10,
         fontWeight: FontWeight.w700,
-        color: failed ? const Color(0xFFF43F5E) : _muted,
+        color: failed ? PsColors.danger : _muted,
       ),
     ),
   );

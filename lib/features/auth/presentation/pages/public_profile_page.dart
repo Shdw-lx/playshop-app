@@ -10,9 +10,10 @@ import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_stats.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/public_profile_header.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/public_profile_identity.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 12 : le profil d'un autre utilisateur, ouvert par son @pseudo.
 class PublicProfilePage extends ConsumerStatefulWidget {
@@ -48,17 +49,6 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
     super.dispose();
   }
 
-  void _soon() =>
-      PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
-
-  void _back() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -68,7 +58,10 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
       backgroundColor: PsBrand.welcomeBackgroundMid,
       body: profile.when(
         data: (p) => p == null
-            ? _NotFound(message: l10n.profileNotFound, onBack: _back)
+            ? _NotFound(
+                message: l10n.profileNotFound,
+                onBack: () => closeOrGo(context, AppRoutes.feed),
+              )
             : _content(p),
         loading: () => _content(null),
         error: (_, _) => ProfileErrorView(
@@ -89,9 +82,9 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
           child: PublicProfileHeader(
             wave: _wave,
             profile: p,
-            onBack: _back,
-            onShare: _soon,
-            onFollow: _soon,
+            onBack: () => closeOrGo(context, AppRoutes.feed),
+            onShare: () => showComingSoon(context),
+            onFollow: () => showComingSoon(context),
           ),
         ),
         SliverToBoxAdapter(
@@ -129,7 +122,11 @@ class _PublicProfilePageState extends ConsumerState<PublicProfilePage>
                   ),
                 ],
                 const SizedBox(height: 18),
-                ProfileStats(profile: p, locale: locale, onTap: _soon),
+                ProfileStats(
+                  profile: p,
+                  locale: locale,
+                  onTap: () => showComingSoon(context),
+                ),
                 const SizedBox(height: 18),
                 Semantics(
                   header: true,

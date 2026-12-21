@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
@@ -22,8 +21,9 @@ import 'package:playshop_app/features/favorites/presentation/widgets/favorite_ac
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/blurred_cover.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une fiche d'offre en mode immersif (maquette 2.1). Chaque page garde sa
 /// taille choisie et sa photo courante.
@@ -46,17 +46,6 @@ class _OfferPageState extends ConsumerState<OfferPage> {
     _gallery.dispose();
     super.dispose();
   }
-
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.shops);
-    }
-  }
-
-  void _soon() =>
-      PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +71,9 @@ class _OfferPageState extends ConsumerState<OfferPage> {
           bottom: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: OfferTopBar(onBack: _close),
+            child: OfferTopBar(
+              onBack: () => closeOrGo(context, AppRoutes.shops),
+            ),
           ),
         ),
         Expanded(child: Center(child: child)),
@@ -122,7 +113,7 @@ class _OfferPageState extends ConsumerState<OfferPage> {
       ),
     );
     final topBar = OfferTopBar(
-      onBack: _close,
+      onBack: () => closeOrGo(context, AppRoutes.shops),
       favorite: favorite,
       onFavorite: () =>
           toggleFavorite(context, ref, FavoriteRef.offer(widget.id)),
@@ -144,7 +135,7 @@ class _OfferPageState extends ConsumerState<OfferPage> {
                 id: offer.shopId,
                 offerId: offer.id,
               ),
-        onBuy: _soon,
+        onBuy: () => showComingSoon(context),
       ),
     );
 

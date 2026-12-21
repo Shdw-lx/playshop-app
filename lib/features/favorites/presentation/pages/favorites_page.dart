@@ -15,13 +15,11 @@ import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 75 : mes favoris, rangés en collections (privées).
 class FavoritesPage extends ConsumerWidget {
   const FavoritesPage({super.key});
-
-  void _close(BuildContext context) =>
-      context.canPop() ? context.pop() : context.go(AppRoutes.profile);
 
   /// Photo du premier élément, pour la couverture d'une collection.
   String? _cover(WidgetRef ref, String? key) {
@@ -96,7 +94,8 @@ class FavoritesPage extends ConsumerWidget {
                         PsBackButton(
                           label: l10n.actionGoBack,
                           circled: true,
-                          onPressed: () => _close(context),
+                          onPressed: () =>
+                              closeOrGo(context, AppRoutes.profile),
                         ),
                         Semantics(
                           header: true,

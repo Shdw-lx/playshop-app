@@ -198,9 +198,9 @@ class _VideoStudioPageState extends State<VideoStudioPage> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0x8C000000),
-                    Color(0x00000000),
-                    Color(0x00000000),
+                    PsColors.black55,
+                    PsColors.clear,
+                    PsColors.clear,
                     Color(0xB3000000),
                   ],
                   stops: [0, .18, .55, 1],

@@ -4,9 +4,9 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 
-const _glass = Color(0x8C1A1A22); // rgba(26,26,34,.55)
-const _line = Color(0x1AFFFFFF); // blanc .10
-const _muted = Color(0xFF9CA3AF);
+const _glass = PsColors.surfaceGlass; // rgba(26,26,34,.55)
+const _line = PsColors.white10; // blanc .10
+const _muted = PsColors.textSecondary;
 
 /// Options d'un contenu en mode immersif (maquette H4). « Supprimer » n'est
 /// proposé qu'à son propriétaire ; les autres actions, qu'aux autres.
@@ -53,7 +53,7 @@ Future<void> showImmersiveOptions(
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),
@@ -115,7 +115,7 @@ class _OptionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = danger ? PsBrand.error : const Color(0xFFF8FAFC);
+    final tone = danger ? PsBrand.error : PsColors.textPrimary;
     return Semantics(
       button: true,
       child: Material(

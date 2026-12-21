@@ -33,10 +33,10 @@ class PostProductStrip extends StatelessWidget {
       label: '${product.name}, $price, ${l10n.feedOfferView}',
       excludeSemantics: true,
       child: Material(
-        color: const Color(0xB31A1A22),
+        color: PsColors.surfaceGlassSolid,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(26),
-          side: const BorderSide(color: Color(0x24FFFFFF)),
+          side: const BorderSide(color: PsColors.white14),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -110,7 +110,7 @@ class PostProductStrip extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+                      colors: [PsColors.accent, PsColors.accentBlue],
                     ),
                   ),
                   child: Text(

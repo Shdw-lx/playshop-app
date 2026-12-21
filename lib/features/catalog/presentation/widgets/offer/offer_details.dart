@@ -37,14 +37,14 @@ class OfferDetails extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0x14FFFFFF), Color(0x00FFFFFF)],
+          colors: [PsColors.white8, PsColors.whiteClear],
           stops: [0, .45],
         ),
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        border: Border.all(color: PsColors.white10),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x66000000),
+            color: PsColors.black40,
             blurRadius: 28,
             offset: Offset(0, 10),
           ),
@@ -96,7 +96,7 @@ class OfferDetails extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: PsText.body.copyWith(
                 fontSize: 12,
-                color: const Color(0xFFCBD5E1),
+                color: PsColors.slate300,
               ),
             ),
           ],

@@ -179,10 +179,16 @@ class _DropPainter extends CustomPainter {
     final start = position.floor().clamp(0, count - 1);
     final end = math.min(start + 1, count - 1);
     final progress = position - start;
-    final left = centerX(start) - diameter / 2 +
-        (centerX(end) - centerX(start)) * Curves.easeInCubic.transform(progress);
-    final right = centerX(start) + diameter / 2 +
-        (centerX(end) - centerX(start)) * Curves.easeOutCubic.transform(progress);
+    final left =
+        centerX(start) -
+        diameter / 2 +
+        (centerX(end) - centerX(start)) *
+            Curves.easeInCubic.transform(progress);
+    final right =
+        centerX(start) +
+        diameter / 2 +
+        (centerX(end) - centerX(start)) *
+            Curves.easeOutCubic.transform(progress);
     final height = diameter * (1 - 0.28 * math.sin(progress * math.pi)) + 2;
     final rect = RRect.fromLTRBR(
       left - 1,
@@ -387,7 +393,10 @@ class OnboardingSparklePainter extends CustomPainter {
       final intensity = 0.5 + 0.5 * math.sin(phase);
       final drift = math.sin(phase) * 5;
       final px = spot.$5;
-      final center = Offset(size.width * spot.$1, size.height * spot.$2 + drift);
+      final center = Offset(
+        size.width * spot.$1,
+        size.height * spot.$2 + drift,
+      );
       final filled = spot.$6 == 3;
       final alpha = 0.10 + 0.22 * intensity;
 
@@ -410,8 +419,11 @@ class OnboardingSparklePainter extends CustomPainter {
             ..strokeWidth = 1.5 / px
             ..strokeJoin = StrokeJoin.round
             ..strokeCap = StrokeCap.round
-            ..color = Color.lerp(Colors.white, color, .45)!
-                .withValues(alpha: alpha + .1),
+            ..color = Color.lerp(
+              Colors.white,
+              color,
+              .45,
+            )!.withValues(alpha: alpha + .1),
         );
       }
       canvas.restore();

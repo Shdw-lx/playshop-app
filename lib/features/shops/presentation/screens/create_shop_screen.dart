@@ -13,6 +13,7 @@ import 'package:playshop_app/features/shops/presentation/widgets/create/draft_re
 import 'package:playshop_app/features/shops/presentation/widgets/create/leave_draft_dialog.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/shop_place_step.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Créer une boutique, en 3 étapes : type, présentation, lieu.
 /// Le brouillon est gardé sur l'appareil jusqu'à la création ; en quittant,
@@ -60,14 +61,6 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
     _save();
   }
 
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.profile);
-    }
-  }
-
   void _back() {
     if (_saving) return;
     if (_form.step > 0) {
@@ -79,13 +72,13 @@ class _CreateShopScreenState extends ConsumerState<CreateShopScreen> {
 
   /// Quitter : s'il y a quelque chose à garder, on demande quoi en faire.
   Future<void> _leave() async {
-    if (!_form.hasProgress) return _close();
+    if (!_form.hasProgress) return closeOrGo(context, AppRoutes.profile);
     final choice = await showLeaveDraftDialog(context);
     if (!mounted || choice == null || choice == LeaveDraftChoice.stay) return;
     if (choice == LeaveDraftChoice.discard) {
       await ref.read(shopDraftStoreProvider).clear();
     }
-    if (mounted) _close();
+    if (mounted) closeOrGo(context, AppRoutes.profile);
   }
 
   Future<void> _restart() async {

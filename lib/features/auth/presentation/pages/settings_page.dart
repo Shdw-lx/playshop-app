@@ -8,6 +8,7 @@ import 'package:playshop_app/features/auth/presentation/widgets/settings/setting
 import 'package:playshop_app/features/auth/presentation/widgets/settings/settings_sections.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Paramètres (maquette 42). Téléphone : la liste, chaque section s'ouvre en
 /// page. Grand écran : liste à gauche, section choisie à droite.
@@ -23,9 +24,6 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   SettingsSection _selected = SettingsSection.account;
-
-  void _back() =>
-      context.canPop() ? context.pop() : context.go(AppRoutes.profile);
 
   void _open(SettingsSection s, {required bool wide}) {
     final route = s.route;
@@ -58,7 +56,8 @@ class _SettingsPageState extends State<SettingsPage> {
                       children: [
                         IconButton(
                           tooltip: l10n.actionGoBack,
-                          onPressed: _back,
+                          onPressed: () =>
+                              closeOrGo(context, AppRoutes.profile),
                           icon: const Icon(
                             Icons.arrow_back_rounded,
                             color: Colors.white,

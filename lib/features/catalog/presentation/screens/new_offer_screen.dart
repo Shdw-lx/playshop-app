@@ -17,6 +17,7 @@ import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/shared/utils/pick_post_image.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 59 : création d'un produit dans la boutique de l'utilisateur.
 class NewOfferScreen extends ConsumerStatefulWidget {
@@ -48,14 +49,6 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
     _sizes.dispose();
     _stock.dispose();
     super.dispose();
-  }
-
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
   }
 
   Future<void> _addPhoto() async {
@@ -125,7 +118,10 @@ class _NewOfferScreenState extends ConsumerState<NewOfferScreen> {
               constraints: const BoxConstraints(maxWidth: 560),
               child: Column(
                 children: [
-                  NewOfferTopBar(title: l10n.newOfferTitle, onBack: _close),
+                  NewOfferTopBar(
+                    title: l10n.newOfferTitle,
+                    onBack: () => closeOrGo(context, AppRoutes.feed),
+                  ),
                   Expanded(
                     child: shops.when(
                       loading: () =>

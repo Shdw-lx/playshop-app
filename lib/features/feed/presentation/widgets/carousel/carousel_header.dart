@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// En-tête du carrousel (P2) : retour, titre et compteur « n / max ».
 class CarouselHeader extends StatelessWidget {
@@ -34,7 +35,7 @@ class CarouselHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),
@@ -43,16 +44,16 @@ class CarouselHeader extends StatelessWidget {
             height: 44,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0x8C1A1A22),
+              color: PsColors.surfaceGlass,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0x1AFFFFFF)),
+              border: Border.all(color: PsColors.white10),
             ),
             child: Text(
               '$count / $max',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),

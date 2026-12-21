@@ -11,9 +11,9 @@ import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-const _glass = Color(0x8C1A1A22); // rgba(26,26,34,.55)
-const _line = Color(0x1AFFFFFF); // blanc .10
-const _muted = Color(0xFF9CA3AF);
+const _glass = PsColors.surfaceGlass; // rgba(26,26,34,.55)
+const _line = PsColors.white10; // blanc .10
+const _muted = PsColors.textSecondary;
 
 /// Panneau « Partager » (maquette H2) : lien, message, garder, autres.
 Future<void> showShareSheet(
@@ -73,7 +73,7 @@ class _ShareSheet extends ConsumerWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),
@@ -138,7 +138,7 @@ class _Action extends StatelessWidget {
                 child: Icon(
                   icon,
                   size: 24,
-                  color: active ? PsBrand.link : const Color(0xFFF8FAFC),
+                  color: active ? PsBrand.link : PsColors.textPrimary,
                 ),
               ),
               Text(
@@ -148,7 +148,7 @@ class _Action extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFFF8FAFC),
+                  color: PsColors.textPrimary,
                 ),
               ),
             ],

@@ -10,10 +10,11 @@ import 'package:playshop_app/features/sounds/domain/sound.dart';
 import 'package:playshop_app/shared/widgets/ps_cta_bar.dart';
 import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _white = Color(0xFFF8FAFC);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _white = PsColors.textPrimary;
 
 Future<Sound?> showSoundImportSheet(BuildContext context) =>
     showPsSheet<Sound>(context, builder: (_) => const _SoundImportSheet());
@@ -179,7 +180,7 @@ class _SoundImportSheetState extends ConsumerState<_SoundImportSheet> {
                   children: [
                     Checkbox(
                       value: _rights,
-                      activeColor: const Color(0xFF7C3AED),
+                      activeColor: PsColors.accent,
                       onChanged: _busy
                           ? null
                           : (v) => setState(() => _rights = v ?? false),
@@ -250,7 +251,7 @@ class _Field extends StatelessWidget {
       style: const TextStyle(fontSize: 14, color: _white),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+        hintStyle: const TextStyle(color: PsColors.slate500),
         counterText: '',
         filled: false,
         fillColor: Colors.transparent,

@@ -2,7 +2,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
@@ -15,6 +14,7 @@ import 'package:playshop_app/features/shops/presentation/widgets/edit/edit_shop_
 import 'package:playshop_app/shared/utils/pick_image.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Modifier ma boutique : logo, couverture, présentation, lieu.
 class EditShopScreen extends ConsumerStatefulWidget {
@@ -43,14 +43,6 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   void dispose() {
     _form.dispose();
     super.dispose();
-  }
-
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.shopPath(widget.shopId));
-    }
   }
 
   Future<void> _pick({required bool logo}) async {
@@ -121,7 +113,7 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
         ..invalidate(shopProvider(id));
       if (!mounted) return;
       PsToast.success(context, l10n.shopSaved);
-      _close();
+      closeOrGo(context, AppRoutes.shopPath(widget.shopId));
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = shopErrorMessage(e, l10n));
@@ -176,7 +168,12 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
                     CreateShopTopBar(
                       title: l10n.editShopTitle,
                       backLabel: l10n.actionGoBack,
-                      onBack: () => _saving ? null : _close(),
+                      onBack: () => _saving
+                          ? null
+                          : closeOrGo(
+                              context,
+                              AppRoutes.shopPath(widget.shopId),
+                            ),
                     ),
                     Expanded(
                       child: shop.when(

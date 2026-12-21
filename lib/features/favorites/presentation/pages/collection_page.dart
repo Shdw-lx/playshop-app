@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
@@ -11,6 +10,7 @@ import 'package:playshop_app/features/favorites/presentation/widgets/favorite_gr
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une collection de favoris. [collectionId] == 'all' : tous les favoris.
 class CollectionPage extends ConsumerWidget {
@@ -18,15 +18,12 @@ class CollectionPage extends ConsumerWidget {
 
   final String collectionId;
 
-  void _close(BuildContext context) =>
-      context.canPop() ? context.pop() : context.go(AppRoutes.favorites);
-
   Future<void> _delete(BuildContext context, WidgetRef ref, String name) async {
     final l10n = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF15123A),
+        backgroundColor: PsColors.indigoInk,
         title: Text(
           l10n.collectionsDelete,
           style: const TextStyle(color: Colors.white),
@@ -53,7 +50,7 @@ class CollectionPage extends ConsumerWidget {
         .delete(collectionId);
     if (!context.mounted) return;
     if (deleted) {
-      _close(context);
+      closeOrGo(context, AppRoutes.favorites);
     } else {
       PsToast.error(context, l10n.errorNetwork);
     }
@@ -94,7 +91,8 @@ class CollectionPage extends ConsumerWidget {
                         PsBackButton(
                           label: l10n.actionGoBack,
                           circled: true,
-                          onPressed: () => _close(context),
+                          onPressed: () =>
+                              closeOrGo(context, AppRoutes.favorites),
                         ),
                         Expanded(
                           child: Semantics(

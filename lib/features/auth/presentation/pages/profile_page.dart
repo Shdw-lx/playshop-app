@@ -13,9 +13,10 @@ import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_posts.dart';
 import 'package:playshop_app/features/shops/presentation/open_my_shops.dart';
 import 'package:playshop_app/shared/widgets/ps_shortcut_row.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_guest_view.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Onglet « Profil » : visiteur => invitation à se connecter ;
 /// connecté => son profil (bannière, avatar, compteurs, publications).
@@ -32,18 +33,6 @@ class ProfilePage extends ConsumerWidget {
         backgroundColor: PsBrand.welcomeBackgroundMid,
       ),
     };
-  }
-}
-
-void _soon(BuildContext context) {
-  PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
-}
-
-void _goBack(BuildContext context) {
-  if (context.canPop()) {
-    context.pop();
-  } else {
-    context.go(AppRoutes.feed);
   }
 }
 
@@ -113,8 +102,8 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
           child: ProfileHeader(
             wave: _wave,
             profile: profile,
-            onBack: () => _goBack(context),
-            onShare: () => _soon(context),
+            onBack: () => closeOrGo(context, AppRoutes.feed),
+            onShare: () => showComingSoon(context),
             onEditProfile: _edit,
             onMenu: _onMenu,
           ),
@@ -130,7 +119,7 @@ class _SignedInProfileState extends ConsumerState<_SignedInProfile>
                 ProfileStats(
                   profile: profile,
                   locale: locale,
-                  onTap: () => _soon(context),
+                  onTap: () => showComingSoon(context),
                 ),
                 const SizedBox(height: 12),
                 ProfileRoleChips(

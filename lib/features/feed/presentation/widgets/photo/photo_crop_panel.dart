@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/photo/photo_editor_tools.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/photo/photo_filters.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _muted = Color(0xFF9CA3AF);
-const _violet = Color(0xFF7C3AED);
+const _muted = PsColors.textSecondary;
+const _violet = PsColors.accent;
 
 /// Outil Recadrer : curseur de zoom (au cas où on ne peut pas pincer) et
 /// choix du format. Le zoom se fait autour du centre du cadre.
@@ -52,7 +53,7 @@ class PhotoCropPanel extends StatelessWidget {
                       min: 1,
                       max: 4,
                       activeColor: _violet,
-                      inactiveColor: const Color(0x33FFFFFF),
+                      inactiveColor: PsColors.white20,
                       onChanged: _zoom,
                     ),
                   ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _white = Color(0xFFF8FAFC);
+const _white = PsColors.textPrimary;
 
 /// Pastille « ▶ 0:18 » d'une carte vidéo (la durée vient du serveur).
 class VideoDurationBadge extends StatelessWidget {
@@ -17,9 +18,9 @@ class VideoDurationBadge extends StatelessWidget {
     final d = duration;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0x8C1A1A22),
+        color: PsColors.surfaceGlass,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        border: Border.all(color: PsColors.white10),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -51,9 +52,9 @@ class NewBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0x4D7C3AED),
+      color: PsColors.accent30,
       borderRadius: BorderRadius.circular(13),
-      border: Border.all(color: const Color(0x1AFFFFFF)),
+      border: Border.all(color: PsColors.white10),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),

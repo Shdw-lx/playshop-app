@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _white = Color(0xFFF8FAFC);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _white = PsColors.textPrimary;
 
 /// Les trois actions sur la photo choisie : Recadrer, Filtre, Retirer.
 class CarouselActions extends StatelessWidget {

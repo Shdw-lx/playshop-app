@@ -33,7 +33,7 @@ class PsChip extends StatelessWidget {
           borderRadius: shape,
           gradient: selected ? PsGradients.primary : null,
           color: selected ? null : PsGlass.fill,
-          border: selected ? null : Border.all(color: const Color(0x1FFFFFFF)),
+          border: selected ? null : Border.all(color: PsColors.white12),
         ),
         child: Material(
           type: MaterialType.transparency,

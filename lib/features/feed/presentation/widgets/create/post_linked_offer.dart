@@ -10,8 +10,8 @@ import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 import 'package:playshop_app/shared/widgets/ps_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
-const _violet = Color(0xFF7C3AED);
-const _blue = Color(0xFF3B82F6);
+const _violet = PsColors.accent;
+const _blue = PsColors.accentBlue;
 
 /// « Offre liée » : choisit l'une de MES offres disponibles (S5 / S6).
 class PostLinkedOffer extends ConsumerWidget {
@@ -270,7 +270,7 @@ class _OfferSheetState extends State<_OfferSheet> {
                       style: PsText.bodyStrong.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFFF8FAFC),
+                        color: PsColors.textPrimary,
                       ),
                     ),
                   ),
@@ -295,7 +295,7 @@ class _Check extends StatelessWidget {
     decoration: BoxDecoration(
       shape: BoxShape.circle,
       gradient: on ? const LinearGradient(colors: [_violet, _blue]) : null,
-      border: on ? null : Border.all(color: const Color(0x40FFFFFF), width: 2),
+      border: on ? null : Border.all(color: PsColors.white25, width: 2),
     ),
     child: on
         ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)

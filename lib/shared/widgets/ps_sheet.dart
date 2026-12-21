@@ -1,12 +1,13 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 // Valeurs de la maquette M01 (playshop-modals-glass-14).
 const _scrim = Color(0xA306060A); // rgba(6,6,10,.64)
 const _fill = Color(0xD620212C); // rgba(32,33,44,.84)
-const _border = Color(0x24FFFFFF); // blanc .14
-const _shadow = Color(0x8C000000); // noir .55
+const _border = PsColors.white14; // blanc .14
+const _shadow = PsColors.black55; // noir .55
 const _radius = BorderRadius.all(Radius.circular(34));
 
 /// Feuille flottante en verre. Le contenu doit pouvoir défiler.
@@ -66,7 +67,7 @@ class _PsSheetFrame extends StatelessWidget {
                         width: 60,
                         height: 5,
                         decoration: BoxDecoration(
-                          color: const Color(0x40FFFFFF),
+                          color: PsColors.white25,
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -84,9 +85,9 @@ class _PsSheetFrame extends StatelessWidget {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              Color(0x00FFFFFF),
-                              Color(0x33FFFFFF),
-                              Color(0x00FFFFFF),
+                              PsColors.whiteClear,
+                              PsColors.white20,
+                              PsColors.whiteClear,
                             ],
                           ),
                         ),

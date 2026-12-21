@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Photo de la visionneuse : plein cadre si elle est en hauteur,
 /// entière sur un fond flouté si elle est en largeur.
@@ -72,7 +73,7 @@ class _ImmersivePhotoState extends State<ImmersivePhoto> {
           imageFilter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
           child: image(BoxFit.cover),
         ),
-        const ColoredBox(color: Color(0x66000000)),
+        const ColoredBox(color: PsColors.black40),
         Center(child: image(BoxFit.contain)),
       ],
     );

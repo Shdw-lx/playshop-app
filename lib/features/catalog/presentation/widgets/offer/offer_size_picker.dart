@@ -52,7 +52,7 @@ class OfferSizePicker extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(19),
                       color: size == selected
-                          ? const Color(0xFFF8FAFC)
+                          ? PsColors.textPrimary
                           : const Color(0xB32B2D37),
                     ),
                     child: Center(

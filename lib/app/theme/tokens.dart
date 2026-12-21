@@ -260,3 +260,39 @@ abstract final class PsBrand {
     colors: [vividStart, vividEnd],
   );
 }
+
+/// Raw colour constants that used to be copy-pasted as literals across the
+/// app. Theme-agnostic on purpose (behaviour-preserving). Next step: move the
+/// ones that should follow light/dark into PsPalette.
+abstract final class PsColors {
+  static const textPrimary = Color(0xFFF8FAFC);
+  static const textSecondary = Color(0xFF9CA3AF);
+  static const accent = Color(0xFF7C3AED);
+  static const accentBlue = Color(0xFF3B82F6);
+  static const warm = Color(0xFFF5B544);
+  static const danger = Color(0xFFF43F5E);
+  static const slate300 = Color(0xFFCBD5E1);
+  static const slate500 = Color(0xFF6B7280);
+  static const violetSoft = Color(0xFF9B7CFF);
+  static const violet400 = Color(0xFFA78BFA);
+  static const violetDeep = Color(0xFF7B3FE4);
+  static const amberDeep = Color(0xFFB45309);
+  static const indigoDeep = Color(0xFF1E1B4B);
+  static const indigoInk = Color(0xFF15123A);
+  static const surfaceGlass = Color(0x8C1A1A22);
+  static const surfaceGlassStrong = Color(0x991A1A22);
+  static const surfaceGlassSolid = Color(0xB31A1A22);
+  static const surfaceRaisedGlass = Color(0x942B2D37);
+  static const white8 = Color(0x14FFFFFF);
+  static const white10 = Color(0x1AFFFFFF);
+  static const white12 = Color(0x1FFFFFFF);
+  static const white14 = Color(0x24FFFFFF);
+  static const white20 = Color(0x33FFFFFF);
+  static const white25 = Color(0x40FFFFFF);
+  static const whiteClear = Color(0x00FFFFFF);
+  static const clear = Color(0x00000000);
+  static const black40 = Color(0x66000000);
+  static const black55 = Color(0x8C000000);
+  static const black80 = Color(0xCC000000);
+  static const accent30 = Color(0x4D7C3AED);
+}

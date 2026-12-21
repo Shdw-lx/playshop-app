@@ -14,6 +14,7 @@ import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 58 : gestion du catalogue (Produits / Services).
 class MyOffersScreen extends ConsumerStatefulWidget {
@@ -25,14 +26,6 @@ class MyOffersScreen extends ConsumerStatefulWidget {
 
 class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
   bool? _services; // null = choisi automatiquement
-
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.profile);
-    }
-  }
 
   void _add() => context.push(AppRoutes.newOffer);
 
@@ -93,7 +86,8 @@ class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
                           label: MaterialLocalizations.of(context)
                               .backButtonTooltip,
                           circled: true,
-                          onPressed: _close,
+                          onPressed: () =>
+                              closeOrGo(context, AppRoutes.profile),
                         ),
                         const SizedBox(width: 8),
                         Expanded(

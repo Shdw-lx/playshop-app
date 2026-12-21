@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_media_strip.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _muted = Color(0xFF9CA3AF);
-const _white = Color(0xFFF8FAFC);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _muted = PsColors.textSecondary;
+const _white = PsColors.textPrimary;
 
 /// Vignette du média principal (photo ou vidéo) avec sa croix de retrait.
 class PostLeadTile extends StatelessWidget {
@@ -53,7 +54,7 @@ class PostLeadTile extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFFF5B544), Color(0xFFB45309)],
+                          colors: [PsColors.warm, PsColors.amberDeep],
                         ),
                       ),
                       child: Stack(

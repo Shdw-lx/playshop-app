@@ -13,13 +13,13 @@ class AuthInterceptor extends QueuedInterceptor {
     required this.onUnauthorized,
     required String baseUrl,
   }) : _plain = Dio(
-    BaseOptions(
-      baseUrl: baseUrl,
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 20),
-      headers: const {'Accept': 'application/json'},
-    ),
-  );
+         BaseOptions(
+           baseUrl: baseUrl,
+           connectTimeout: const Duration(seconds: 10),
+           receiveTimeout: const Duration(seconds: 20),
+           headers: const {'Accept': 'application/json'},
+         ),
+       );
 
   final TokenStorage tokens;
   final void Function() onUnauthorized;
@@ -37,9 +37,9 @@ class AuthInterceptor extends QueuedInterceptor {
 
   @override
   Future<void> onRequest(
-      RequestOptions options,
-      RequestInterceptorHandler handler,
-      ) async {
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     if (!_isPublic(options)) {
       final token = await tokens.readAccessToken();
       if (token != null) options.headers['Authorization'] = 'Bearer $token';
@@ -48,7 +48,10 @@ class AuthInterceptor extends QueuedInterceptor {
   }
 
   @override
-  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
     final req = err.requestOptions;
 
     if (err.response?.statusCode != 401 ||

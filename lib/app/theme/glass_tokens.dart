@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Tokens du style « verre dépoli » des maquettes glass.
 abstract final class PsGlass {
-  static const fill = Color(0x8C1A1A22); // #1A1A22 à 55 %
-  static const border = Color(0x1AFFFFFF); // blanc 10 %
+  static const fill = PsColors.surfaceGlass; // #1A1A22 à 55 %
+  static const border = PsColors.white10; // blanc 10 %
   static const highlight = Color(0x29FFFFFF); // liseré du haut, blanc 16 %
-  static const shadow = Color(0x66000000); // noir 40 %
+  static const shadow = PsColors.black40; // noir 40 %
   static const double blur = 22;
   static const double radiusTile = 26;
 
@@ -17,7 +18,7 @@ abstract final class PsGlass {
   static const double radiusSheet = 32;
 
   // Halos du fond (violet, bleu, ambre).
-  static const haloViolet = Color(0xFF7C3AED);
-  static const haloBlue = Color(0xFF3B82F6);
-  static const haloAmber = Color(0xFFF5B544);
+  static const haloViolet = PsColors.accent;
+  static const haloBlue = PsColors.accentBlue;
+  static const haloAmber = PsColors.warm;
 }

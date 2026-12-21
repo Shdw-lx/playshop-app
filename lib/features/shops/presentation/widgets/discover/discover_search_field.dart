@@ -66,7 +66,7 @@ class _DiscoverSearchFieldState extends ConsumerState<DiscoverSearchField> {
             boxShadow: _focus.hasFocus
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF7C3AED).withValues(alpha: 0.35),
+                      color: PsColors.accent.withValues(alpha: 0.35),
                       blurRadius: 18,
                     ),
                   ]

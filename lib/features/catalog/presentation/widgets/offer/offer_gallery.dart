@@ -125,8 +125,8 @@ class _Arrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: Material(
-        color: const Color(0x942B2D37),
-        shape: const CircleBorder(side: BorderSide(color: Color(0x1AFFFFFF))),
+        color: PsColors.surfaceRaisedGlass,
+        shape: const CircleBorder(side: BorderSide(color: PsColors.white10)),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,

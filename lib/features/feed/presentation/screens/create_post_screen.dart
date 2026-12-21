@@ -24,6 +24,7 @@ import 'package:playshop_app/features/sounds/data/sound_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
 import 'package:playshop_app/features/sounds/presentation/sound_sheet.dart';
 import 'package:playshop_app/features/feed/data/upload_queue.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Création d'une publication (Board A, écrans 21 et 23).
 class CreatePostScreen extends ConsumerStatefulWidget {
@@ -64,17 +65,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     super.dispose();
   }
 
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
-  }
-
   /// Dans les détails, « retour » ramène au choix du type.
   void _back() {
-    if (_kind == null) return _close();
+    if (_kind == null) return closeOrGo(context, AppRoutes.feed);
     setState(() {
       _kind = null;
       _offer = null;
@@ -196,7 +189,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                           ? l10n.createPostTitle
                           : l10n.createPostDetailsTitle,
                       onBack: _back,
-                      onClose: kind == null ? _close : null,
+                      onClose: kind == null
+                          ? () => closeOrGo(context, AppRoutes.feed)
+                          : null,
                     ),
                     Expanded(
                       child: kind == null

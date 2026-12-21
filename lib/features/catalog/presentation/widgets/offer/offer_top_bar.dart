@@ -79,8 +79,8 @@ class _RoundButton extends StatelessWidget {
       selected: selected,
       excludeSemantics: true,
       child: Material(
-        color: const Color(0x8C1A1A22),
-        shape: const CircleBorder(side: BorderSide(color: Color(0x1AFFFFFF))),
+        color: PsColors.surfaceGlass,
+        shape: const CircleBorder(side: BorderSide(color: PsColors.white10)),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,

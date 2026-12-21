@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/features/feed/domain/video_edit.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_trim_bar.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Une seule découpe : ce qui est entre les poignées est ce qui sera publié.
 /// Carte de verre sous la vidéo (maquette S3).
@@ -26,15 +27,15 @@ class StudioTimeline extends StatelessWidget {
     const muted = TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w500,
-      color: Color(0xFF9CA3AF),
+      color: PsColors.textSecondary,
     );
 
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
       decoration: BoxDecoration(
-        color: const Color(0x8C1A1A22),
+        color: PsColors.surfaceGlass,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        border: Border.all(color: PsColors.white10),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -63,9 +64,7 @@ class StudioTimeline extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: tooLong
-                        ? const Color(0xFFF43F5E)
-                        : const Color(0xFFF8FAFC),
+                    color: tooLong ? PsColors.danger : PsColors.textPrimary,
                   ),
                 ),
                 Text(_t(_s(clip.end)), style: muted),

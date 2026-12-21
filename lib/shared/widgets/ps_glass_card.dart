@@ -36,7 +36,7 @@ class PsGlassCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0x1FFFFFFF), Color(0x00FFFFFF)],
+          colors: [PsColors.white12, PsColors.whiteClear],
           stops: [0, 0.35],
         ),
         border: Border.all(

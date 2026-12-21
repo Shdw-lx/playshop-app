@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Règle des tiers et angles blancs de la maquette (dessinés hors de la
 /// capture : ils ne finissent pas dans la photo).
@@ -8,7 +9,7 @@ class PhotoGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final thin = Paint()
-      ..color = const Color(0x40FFFFFF)
+      ..color = PsColors.white25
       ..strokeWidth = 1;
     for (var i = 1; i < 3; i++) {
       final x = size.width * i / 3;

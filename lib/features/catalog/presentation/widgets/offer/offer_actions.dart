@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/ps_ticket_button.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Bas de la carte : bouton ticket « Acheter · prix » et « Message » (icône).
 class OfferActions extends StatelessWidget {
@@ -33,10 +34,10 @@ class OfferActions extends StatelessWidget {
             label: l10n.offerMessage,
             excludeSemantics: true,
             child: Material(
-              color: const Color(0x942B2D37),
+              color: PsColors.surfaceRaisedGlass,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
-                side: const BorderSide(color: Color(0x1AFFFFFF)),
+                side: const BorderSide(color: PsColors.white10),
               ),
               child: InkWell(
                 customBorder: RoundedRectangleBorder(

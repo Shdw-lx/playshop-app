@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 
-const _violet = Color(0xFF7C3AED);
-const _blue = Color(0xFF3B82F6);
+const _violet = PsColors.accent;
+const _blue = PsColors.accentBlue;
 const _priceColor = Color(0xFFFDE68A);
 
 /// Bouton « ticket » des maquettes : pointe trouée à gauche, pilule à droite,

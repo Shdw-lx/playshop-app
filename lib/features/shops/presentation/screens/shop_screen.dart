@@ -21,6 +21,7 @@ import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop
 import 'package:playshop_app/shared/widgets/ps_background.dart';
 import 'package:playshop_app/shared/widgets/ps_button.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Vitrine d'une boutique (maquettes 1.4 et V04).
 class ShopScreen extends ConsumerStatefulWidget {
@@ -33,14 +34,6 @@ class ShopScreen extends ConsumerStatefulWidget {
 
 class _ShopScreenState extends ConsumerState<ShopScreen> {
   int _tab = 0;
-
-  void _goBack() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.feed);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +55,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
               ? _Message(
                   text: l10n.shopNotFound,
                   action: l10n.actionGoBack,
-                  onAction: _goBack,
+                  onAction: () => closeOrGo(context, AppRoutes.feed),
                 )
               : _content(shop),
         ),
@@ -96,7 +89,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
         SliverToBoxAdapter(
           child: ShopHeader(
             shop: shop,
-            onBack: _goBack,
+            onBack: () => closeOrGo(context, AppRoutes.feed),
             onEdit: shop.isEditable
                 ? () => context.push(AppRoutes.editShopPath(shop.id))
                 : null,

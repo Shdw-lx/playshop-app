@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _glass = Color(0x8C1A1A22);
-const _line = Color(0x1AFFFFFF);
-const _white = Color(0xFFF8FAFC);
-const _violet = Color(0xFF7C3AED);
-const _blue = Color(0xFF3B82F6);
+const _glass = PsColors.surfaceGlass;
+const _line = PsColors.white10;
+const _white = PsColors.textPrimary;
+const _violet = PsColors.accent;
+const _blue = PsColors.accentBlue;
 
 /// Bouton « Terminé » dans sa pilule en verre.
 class PhotoDoneBar extends StatelessWidget {

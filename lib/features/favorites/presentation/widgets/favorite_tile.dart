@@ -54,7 +54,7 @@ class FavoriteTile extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0xCC000000)],
+                  colors: [PsColors.clear, PsColors.black80],
                   stops: [.45, 1],
                 ),
               ),

@@ -42,7 +42,7 @@ class CommentTile extends ConsumerWidget {
                   text: name,
                   style: PsText.caption.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFFCBD5E1),
+                    color: PsColors.slate300,
                   ),
                   children: [
                     TextSpan(

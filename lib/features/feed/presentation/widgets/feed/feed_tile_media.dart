@@ -47,7 +47,7 @@ class FeedTileMedia extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x00000000), Color(0x73000000)],
+                      colors: [PsColors.clear, Color(0x73000000)],
                     ),
                   ),
                 ),

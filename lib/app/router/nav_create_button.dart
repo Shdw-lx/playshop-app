@@ -33,7 +33,7 @@ class NavCreateButton extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: PsGradients.primary,
               borderRadius: BorderRadius.circular(height / 2),
-              border: Border.all(color: const Color(0x40FFFFFF)),
+              border: Border.all(color: PsColors.white25),
               boxShadow: [
                 BoxShadow(
                   color: PsGlass.haloViolet.withValues(alpha: 0.45),

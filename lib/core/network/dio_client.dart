@@ -42,7 +42,8 @@ final dioProvider = Provider<Dio>((ref) {
     AuthInterceptor(
       tokens: ref.watch(tokenStorageProvider),
       baseUrl: baseUrl,
-      onUnauthorized: () => ref.read(sessionControllerProvider.notifier).expire(),
+      onUnauthorized: () =>
+          ref.read(sessionControllerProvider.notifier).expire(),
     ),
     IdempotencyInterceptor(),
     if (config.enableNetworkLogs)

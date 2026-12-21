@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/features/feed/domain/upload_job.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
-const _violet = Color(0xFF7C3AED);
-const _blue = Color(0xFF3B82F6);
+const _violet = PsColors.accent;
+const _blue = PsColors.accentBlue;
 
 /// Verre un peu plus clair que les cartes : rgba(43,45,55,.58).
-const uploadFill = Color(0x942B2D37);
-const uploadLine = Color(0x1AFFFFFF);
+const uploadFill = PsColors.surfaceRaisedGlass;
+const uploadLine = PsColors.white10;
 
 /// Miniature : première photo, sinon une vignette de couleur.
 class UploadThumb extends StatelessWidget {
@@ -44,7 +45,7 @@ class UploadThumb extends StatelessWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: video
-                        ? const [Color(0xFFF5B544), Color(0xFFB45309)]
+                        ? const [PsColors.warm, PsColors.amberDeep]
                         : const [_violet, _blue],
                   ),
                 ),
@@ -73,13 +74,13 @@ class UploadBar extends StatelessWidget {
         height: 5,
         child: v == null
             ? const LinearProgressIndicator(
-                backgroundColor: Color(0x24FFFFFF),
+                backgroundColor: PsColors.white14,
                 color: _violet,
               )
             : Stack(
                 children: [
                   const Positioned.fill(
-                    child: ColoredBox(color: Color(0x24FFFFFF)),
+                    child: ColoredBox(color: PsColors.white14),
                   ),
                   Positioned.fill(
                     child: FractionallySizedBox(
@@ -132,8 +133,8 @@ class UploadPill extends StatelessWidget {
             gradient: filled
                 ? const LinearGradient(colors: [_violet, _blue])
                 : null,
-            color: filled ? null : const Color(0x8C1A1A22),
-            border: filled ? null : Border.all(color: const Color(0x1FFFFFFF)),
+            color: filled ? null : PsColors.surfaceGlass,
+            border: filled ? null : Border.all(color: PsColors.white12),
           ),
           child: Center(
             child: Text(
@@ -141,7 +142,7 @@ class UploadPill extends StatelessWidget {
               style: PsText.caption.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFFF8FAFC),
+                color: PsColors.textPrimary,
               ),
             ),
           ),

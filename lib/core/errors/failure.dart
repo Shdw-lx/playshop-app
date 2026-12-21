@@ -39,7 +39,11 @@ final class ConflictFailure extends Failure {
 
 /// 400/422 : champs invalides ; [fieldErrors] = champ -> codes d'erreur.
 final class ValidationFailure extends Failure {
-  const ValidationFailure({this.fieldErrors = const {}, super.code, super.statusCode});
+  const ValidationFailure({
+    this.fieldErrors = const {},
+    super.code,
+    super.statusCode,
+  });
   final Map<String, List<String>> fieldErrors;
 }
 

@@ -13,10 +13,10 @@ import 'package:playshop_app/features/auth/presentation/widgets/auth_mode_switch
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/ps_waving_hand.dart';
 import 'package:playshop_app/app/router/auth_navigation.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 
 /// Connexion (maquette 05). Sans Facebook ni Apple : seul Google est proposé.
 class SignInPage extends ConsumerStatefulWidget {
@@ -83,10 +83,6 @@ class _SignInPageState extends ConsumerState<SignInPage> {
         AuthErrorCode.network => l10n.authErrorNetwork,
         _ => l10n.authErrorGeneric,
       };
-
-  void _soon() {
-    PsToast.info(context, AppLocalizations.of(context).commonComingSoon);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +176,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
               const SizedBox(height: 22),
               AuthGoogleButton(
                 label: l10n.authContinueWithGoogle,
-                onPressed: _soon,
+                onPressed: () => showComingSoon(context),
               ),
               const SizedBox(height: 22),
               Wrap(

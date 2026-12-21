@@ -173,7 +173,7 @@ class _ToastBody extends StatelessWidget {
       radius: 32,
       shadows: const [
         BoxShadow(
-          color: Color(0x8C000000),
+          color: PsColors.black55,
           blurRadius: 60,
           offset: Offset(0, 24),
         ),

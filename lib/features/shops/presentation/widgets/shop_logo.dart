@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Logo rond d'une boutique ; à défaut, sa première lettre.
 class ShopLogo extends ConsumerWidget {
@@ -25,7 +26,7 @@ class ShopLogo extends ConsumerWidget {
     final fallback = DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF7C3AED), Color(0xFF3B82F6)],
+          colors: [PsColors.accent, PsColors.accentBlue],
         ),
       ),
       child: Center(
