@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 
 /// En-tête de conversation (maquette 17).

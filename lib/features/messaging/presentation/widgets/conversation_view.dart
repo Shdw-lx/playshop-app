@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/messaging/data/chat_controller.dart';
 import 'package:playshop_app/features/messaging/data/messaging_providers.dart';
 import 'package:playshop_app/features/messaging/data/pending_offer.dart';
@@ -16,6 +15,7 @@ import 'package:playshop_app/features/messaging/presentation/widgets/message_bub
 import 'package:playshop_app/features/messaging/presentation/widgets/messaging_notice.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/size_reporter.dart';
 import 'package:playshop_app/features/profile/data/profile_providers.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 
 /// Une conversation (maquette 17), sans page autour : utilisable plein écran
 /// (téléphone) ou dans le panneau de droite (tablette, ordinateur).

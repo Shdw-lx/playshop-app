@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
+import 'package:playshop_app/shared/widgets/auth_scaffold.dart';
 
 /// Titre et sous-titre d'un formulaire d'authentification : alignés à gauche
 /// quand la colonne d'accueil est affichée (maquettes), centrés sinon.

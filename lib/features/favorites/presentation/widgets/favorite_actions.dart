@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/sign_in_gate.dart';
 
 /// Garde ou retire un élément, puis le confirme par une petite notification.
 /// Un visiteur voit d'abord la fenêtre « Connecte-toi pour continuer » ; après

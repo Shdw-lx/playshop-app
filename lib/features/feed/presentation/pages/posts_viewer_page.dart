@@ -4,9 +4,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/feed/data/post_list_controller.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_back_button.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
 import 'package:playshop_app/shared/utils/navigation.dart';
+import 'package:playshop_app/shared/widgets/immersive_back_button.dart';
 
 /// Les publications d'un profil ou d'une boutique, en plein écran, à partir
 /// de celle qu'on a touchée. Le retour ramène à la grille.

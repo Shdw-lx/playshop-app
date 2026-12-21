@@ -9,9 +9,9 @@ import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/auth/data/auth_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/sign_up_form.dart';
+import 'package:playshop_app/shared/widgets/auth_scaffold.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 
 /// Inscription (maquette 06), sans « confirmer le mot de passe ».

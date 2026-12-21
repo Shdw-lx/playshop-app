@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_photo.dart';
+import 'package:playshop_app/shared/widgets/immersive_photo.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Média plein écran + voiles + colonne d'actions + légende (maquette I1).

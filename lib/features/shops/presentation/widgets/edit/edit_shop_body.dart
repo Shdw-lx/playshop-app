@@ -2,12 +2,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_form.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_steps.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/shop_place_step.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/edit/shop_image_slot.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 
 /// Contenu de « Modifier ma boutique » : images, présentation, lieu et le
 /// bouton « Enregistrer ». L'état (images choisies, envoi) reste dans l'écran.

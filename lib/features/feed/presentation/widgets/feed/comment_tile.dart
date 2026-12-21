@@ -4,9 +4,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/comment.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_time.dart';
 import 'package:playshop_app/features/profile/data/profile_providers.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 
 /// Un commentaire : avatar, nom, temps, texte, et « supprimer » si c'est le mien.
 class CommentTile extends ConsumerWidget {

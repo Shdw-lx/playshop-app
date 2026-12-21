@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/create/create_shop_header.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_auth_background.dart';
 
 /// Cadre de l'écran de création : barre du haut, étapes, contenu animé,

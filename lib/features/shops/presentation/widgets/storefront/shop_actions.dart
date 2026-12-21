@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/shared/widgets/ps_button.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
+import 'package:playshop_app/shared/widgets/sign_in_gate.dart';
 
 /// « Suivre » et « Message » sur la vitrine d'une boutique (pas la sienne).
 class ShopActions extends ConsumerWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
+import 'package:playshop_app/shared/widgets/immersive_frame.dart';
 
 /// Plusieurs photos : glisser, flèches gauche et droite, points.
 class ImmersiveCarousel extends StatefulWidget {

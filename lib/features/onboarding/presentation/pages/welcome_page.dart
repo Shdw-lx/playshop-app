@@ -6,9 +6,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/a11y/a11y.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/onboarding/data/onboarding_store.dart';
 import 'package:playshop_app/features/onboarding/presentation/widgets/onboarding_widgets.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_lattice.dart';
 

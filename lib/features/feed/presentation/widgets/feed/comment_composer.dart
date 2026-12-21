@@ -4,9 +4,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/glass_tokens.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 import 'package:playshop_app/features/feed/data/comment_providers.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/sign_in_gate.dart';
 
 /// Champ « Ajouter un commentaire » + bouton d'envoi (maquette H1).
 class CommentComposer extends ConsumerStatefulWidget {

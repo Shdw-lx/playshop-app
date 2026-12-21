@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_backdrop_image.dart';
 
 /// Panneau du formulaire (maquettes 05 et 06) : coins gauches arrondis, posé

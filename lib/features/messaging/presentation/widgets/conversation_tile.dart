@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 
 /// Heure du jour, sinon date courte.
 String messageTime(BuildContext context, DateTime when) {

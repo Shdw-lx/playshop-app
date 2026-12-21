@@ -4,13 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 import 'package:playshop_app/features/messaging/data/messaging_providers.dart';
 import 'package:playshop_app/features/messaging/data/pending_offer.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/domain/messaging_repository.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
+import 'package:playshop_app/shared/widgets/sign_in_gate.dart';
 
 /// Ouvre la conversation avec une boutique ou une personne (compte requis).
 /// Avec `offerId`, le produit est joint au premier message.

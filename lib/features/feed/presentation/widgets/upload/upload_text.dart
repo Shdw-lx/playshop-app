@@ -1,10 +1,10 @@
 import 'package:characters/characters.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/catalog/presentation/offer_errors.dart';
 import 'package:playshop_app/features/feed/domain/upload_job.dart';
 import 'package:playshop_app/features/feed/presentation/post_errors.dart';
 import 'package:playshop_app/features/feed/presentation/post_video_errors.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
+import 'package:playshop_app/shared/utils/offer_errors.dart';
 
 /// « Vidéo · Nouvelle collection », « Carrousel · 4 photos »…
 String uploadTitle(UploadJob j, AppLocalizations l10n) {

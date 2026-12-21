@@ -3,8 +3,8 @@ import 'package:playshop_app/app/theme/glass_tokens.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tile_media.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 
 /// Une publication dans la grille : média, puis nom et prix si elle est liée
 /// à une offre, auteur et ♥ (maquettes F1/F2).

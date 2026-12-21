@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_audio.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_carousel.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_video.dart';
+import 'package:playshop_app/shared/widgets/immersive_frame.dart';
 
 /// Le média d'une publication : vidéo, carrousel de photos ou photo seule.
 class ImmersiveGallery extends StatelessWidget {

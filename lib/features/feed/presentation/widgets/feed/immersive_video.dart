@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_video_layers.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_video_progress.dart';
+import 'package:playshop_app/shared/widgets/immersive_frame.dart';
 import 'package:video_player/video_player.dart';
 
 /// Vidéo en boucle, jouée seulement quand sa page est à l'écran, avec le son

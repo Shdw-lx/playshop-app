@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/features/profile/data/handle_checker.dart';
 import 'package:playshop_app/features/profile/domain/profile_repository.dart';
 import 'package:playshop_app/features/profile/presentation/widgets/profile_edit_fields.dart';
@@ -9,6 +8,7 @@ import 'package:playshop_app/features/profile/presentation/widgets/profile_edit_
 import 'package:playshop_app/features/profile/presentation/widgets/profile_edit_wide.dart';
 import 'package:playshop_app/features/profile/presentation/widgets/profile_handle_status.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_country_field.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 

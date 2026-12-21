@@ -4,9 +4,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_time.dart';
 import 'package:playshop_app/features/profile/data/profile_providers.dart';
+import 'package:playshop_app/shared/widgets/feed_avatar.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Auteur, @pseudo, date et menu (supprimer) d'une publication.

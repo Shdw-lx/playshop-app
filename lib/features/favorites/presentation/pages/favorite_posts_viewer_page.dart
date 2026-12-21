@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/features/favorites/data/favorite_posts_controller.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_back_button.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
 import 'package:playshop_app/shared/utils/navigation.dart';
+import 'package:playshop_app/shared/widgets/immersive_back_button.dart';
 
 /// Mes publications gardées, en plein écran, à partir de celle touchée.
 class FavoritePostsViewerPage extends ConsumerWidget {

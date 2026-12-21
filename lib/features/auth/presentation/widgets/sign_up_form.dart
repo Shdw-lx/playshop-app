@@ -4,9 +4,9 @@ import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_form_heading.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_mode_switch.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
+import 'package:playshop_app/shared/widgets/auth_scaffold.dart';
+import 'package:playshop_app/shared/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 
 /// Form presentation for account creation. Submission and auth state are owned
