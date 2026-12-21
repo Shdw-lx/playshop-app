@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
+import 'package:playshop_app/shared/widgets/ps_gradient_button.dart';
 
 /// Bouton retour rond « verre dépoli » (maquettes).
 /// Bouton retour des écrans d'authentification (voir PsBackButton).

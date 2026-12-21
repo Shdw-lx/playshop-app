@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:playshop_app/core/network/api_endpoints.dart';
-import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
+import 'package:playshop_app/features/profile/data/profile_providers.dart';
 
 /// Implémentation RÉELLE : appelle le backend Spring (/v1/auth/*).
 class DioAuthRepository implements AuthRepository {

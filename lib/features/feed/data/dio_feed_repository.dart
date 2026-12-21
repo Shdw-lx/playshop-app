@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:playshop_app/core/network/api_endpoints.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
 import 'package:playshop_app/features/feed/data/post_mapper.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
-import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Implémentation RÉELLE : /v1/feed et /v1/posts.
 class DioFeedRepository implements FeedRepository {

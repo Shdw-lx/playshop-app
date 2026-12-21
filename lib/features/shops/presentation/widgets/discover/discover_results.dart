@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/app/theme/ps_assets.dart';
+import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
@@ -10,8 +12,6 @@ import 'package:playshop_app/features/shops/data/discover_filter.dart';
 import 'package:playshop_app/features/shops/data/discover_providers.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_offer_tile.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/discover/discover_result_row.dart';
-import 'package:playshop_app/app/theme/ps_assets.dart';
-import 'package:playshop_app/app/theme/ps_text.dart';
 
 /// Résultats : chargement, erreur, vide, grille (10) ou liste filtrée (33).
 class DiscoverResults extends ConsumerWidget {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
+import 'package:playshop_app/core/responsive/breakpoints.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/feed_rows.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
@@ -10,7 +11,6 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_empty.
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_offer_row.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_post_tile.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_visitor_banner.dart';
-import 'package:playshop_app/core/responsive/breakpoints.dart';
 
 /// Fil d'accueil : publications deux par ligne, offres seules sur une ligne.
 /// Toucher une carte ouvre la visionneuse immersive.

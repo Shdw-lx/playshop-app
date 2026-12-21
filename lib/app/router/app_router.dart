@@ -6,45 +6,45 @@ import 'package:playshop_app/app/router/guards.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/affiliates/presentation/pages/affiliates_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/public_profile_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/statuses_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/edit_profile_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/forgot_password_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/profile_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:playshop_app/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:playshop_app/features/bookings/presentation/pages/bookings_page.dart';
 import 'package:playshop_app/features/catalog/presentation/pages/catalog_page.dart';
-import 'package:playshop_app/features/catalog/presentation/screens/my_offers_screen.dart';
-import 'package:playshop_app/features/catalog/presentation/screens/new_offer_screen.dart';
+import 'package:playshop_app/features/catalog/presentation/pages/my_offers_page.dart';
+import 'package:playshop_app/features/catalog/presentation/pages/new_offer_page.dart';
 import 'package:playshop_app/features/catalog/presentation/screens/offer_screen.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/collection_page.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/favorite_posts_viewer_page.dart';
 import 'package:playshop_app/features/favorites/presentation/pages/favorites_page.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';
+import 'package:playshop_app/features/feed/presentation/pages/create_post_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/feed_viewer_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/post_detail_page.dart';
 import 'package:playshop_app/features/feed/presentation/pages/posts_viewer_page.dart';
+import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
 import 'package:playshop_app/features/interests/presentation/pages/interests_page.dart';
 import 'package:playshop_app/features/loyalty/presentation/pages/loyalty_page.dart';
 import 'package:playshop_app/features/messaging/presentation/pages/conversation_page.dart';
 import 'package:playshop_app/features/messaging/presentation/pages/messaging_page.dart';
 import 'package:playshop_app/features/notifications/presentation/pages/notifications_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/welcome_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/splash_page.dart';
+import 'package:playshop_app/features/onboarding/presentation/pages/splash_page.dart';
+import 'package:playshop_app/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:playshop_app/features/orders/presentation/pages/orders_page.dart';
 import 'package:playshop_app/features/payments/presentation/pages/payments_page.dart';
 import 'package:playshop_app/features/permissions/presentation/pages/permissions_page.dart';
+import 'package:playshop_app/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:playshop_app/features/profile/presentation/pages/profile_page.dart';
+import 'package:playshop_app/features/profile/presentation/pages/public_profile_page.dart';
+import 'package:playshop_app/features/profile/presentation/pages/statuses_page.dart';
 import 'package:playshop_app/features/services/presentation/pages/services_page.dart';
-import 'package:playshop_app/features/shops/presentation/screens/discover_screen.dart';
-import 'package:playshop_app/features/shops/presentation/screens/create_shop_screen.dart';
-import 'package:playshop_app/features/shops/presentation/screens/edit_shop_screen.dart';
-import 'package:playshop_app/features/shops/presentation/screens/my_shops_screen.dart';
-import 'package:playshop_app/features/shops/presentation/screens/shop_screen.dart';
-import 'package:playshop_app/features/feed/presentation/screens/feed_screen.dart';
-import 'package:playshop_app/features/feed/presentation/screens/create_post_screen.dart';
-import 'package:playshop_app/features/auth/presentation/pages/settings_page.dart';
-import 'package:playshop_app/features/auth/presentation/pages/security_page.dart';
+import 'package:playshop_app/features/settings/presentation/pages/security_page.dart';
+import 'package:playshop_app/features/settings/presentation/pages/settings_page.dart';
+import 'package:playshop_app/features/shops/presentation/pages/create_shop_page.dart';
+import 'package:playshop_app/features/shops/presentation/pages/discover_page.dart';
+import 'package:playshop_app/features/shops/presentation/pages/edit_shop_page.dart';
+import 'package:playshop_app/features/shops/presentation/pages/my_shops_page.dart';
+import 'package:playshop_app/features/shops/presentation/pages/shop_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluate redirects when the session changes.
@@ -75,7 +75,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.shops,
-                builder: (_, _) => const DiscoverScreen(),
+                builder: (_, _) => const DiscoverPage(),
               ),
             ],
           ),
@@ -144,7 +144,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.create,
-        builder: (_, _) => const CreatePostScreen(),
+        builder: (_, _) => const CreatePostPage(),
       ),
       GoRoute(
         path: AppRoutes.forgotPassword,
@@ -203,26 +203,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.createShop,
-        builder: (_, _) => const CreateShopScreen(),
+        builder: (_, _) => const CreateShopPage(),
       ),
-      GoRoute(
-        path: AppRoutes.myShops,
-        builder: (_, _) => const MyShopsScreen(),
-      ),
+      GoRoute(path: AppRoutes.myShops, builder: (_, _) => const MyShopsPage()),
       GoRoute(
         path: AppRoutes.shop,
-        builder: (_, state) => ShopScreen(shopId: state.pathParameters['id']!),
+        builder: (_, state) => ShopPage(shopId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.editShop,
         builder: (context, state) =>
-            EditShopScreen(shopId: state.pathParameters['id']!),
+            EditShopPage(shopId: state.pathParameters['id']!),
       ),
       // Offres : /offers/new et /offers/mine AVANT /offers/:id, sinon
       // « mine » serait pris pour l'identifiant d'une offre.
       GoRoute(
         path: AppRoutes.newOffer,
-        builder: (_, _) => const NewOfferScreen(),
+        builder: (_, _) => const NewOfferPage(),
       ),
       GoRoute(
         path: AppRoutes.publicProfile,
@@ -233,7 +230,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.myOffers,
-        builder: (_, _) => const MyOffersScreen(),
+        builder: (_, _) => const MyOffersPage(),
       ),
       GoRoute(
         path: AppRoutes.offer,

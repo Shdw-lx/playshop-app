@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/glass_tokens.dart';
 import 'package:playshop_app/core/responsive/breakpoints.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_dock.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_split_parts.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
-import 'package:playshop_app/app/theme/glass_tokens.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_split_parts.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
 
 /// Le fil sur grand écran : cartes à gauche, visionneuse immersive à droite.

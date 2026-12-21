@@ -8,8 +8,8 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_grid_v
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_header.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_split_view.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
-import 'package:playshop_app/shared/widgets/ps_background.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/upload/upload_banner.dart';
+import 'package:playshop_app/shared/widgets/ps_background.dart';
 
 /// Fil d'accueil. Téléphone : en-tête, onglets et grille de cartes.
 /// Tablette / ordinateur : grille à gauche et visionneuse immersive à droite.

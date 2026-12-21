@@ -2,10 +2,10 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/app/router/nav_create_button.dart';
 import 'package:playshop_app/app/theme/glass_tokens.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Pastille de verre verticale, posée au-dessus de la page (aucun fond).
 /// Ordre : Accueil, Découvrir, [+], Messages, Profil.

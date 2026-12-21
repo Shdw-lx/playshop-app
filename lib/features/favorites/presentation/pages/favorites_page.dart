@@ -12,10 +12,10 @@ import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/collection_card.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/collection_dialogs.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_filter_chip.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
-import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Maquette 75 : mes favoris, rangés en collections (privées).
 class FavoritesPage extends ConsumerWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:playshop_app/features/shops/data/shop_providers.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/shops/data/shop_providers.dart';
 
 /// Logo rond d'une boutique ; à défaut, sa première lettre.
 class ShopLogo extends ConsumerWidget {

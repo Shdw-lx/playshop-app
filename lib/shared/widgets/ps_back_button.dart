@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/pane_scope.dart';
+import 'package:playshop_app/shared/widgets/ps_icon.dart';
 
 /// Bouton retour unique de l'app : rond sombre à bordure fine en dégradé,
 /// zone de clic de 44 px. [circled] = style verre blanc, à réserver aux

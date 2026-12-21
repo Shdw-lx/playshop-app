@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:playshop_app/features/auth/data/profile_providers.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
 import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/domain/favorite_ref.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_actions.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/share_sheet.dart';
+import 'package:playshop_app/features/feed/domain/feed_rows.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/open_author.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/comments_sheet.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_avatar.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_audio.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_caption.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_frame.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_gallery.dart';
@@ -18,14 +20,12 @@ import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_o
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_rail.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_sound_pill.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_product_strip.dart';
+import 'package:playshop_app/features/profile/data/profile_providers.dart';
+import 'package:playshop_app/shared/widgets/blurred_cover.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_confirm_dialog.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/sign_in_gate.dart';
-import 'package:playshop_app/features/feed/domain/feed_rows.dart';
-import 'package:playshop_app/shared/widgets/blurred_cover.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_audio.dart';
 
 /// Une page plein écran du fil immersif (maquette 08).
 class ImmersivePage extends ConsumerWidget {

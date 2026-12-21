@@ -3,10 +3,10 @@ import 'package:playshop_app/app/theme/ps_text.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/feed_rows.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
-import 'package:playshop_app/shared/widgets/blurred_cover.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tile_badges.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_video_preview.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/media_ratio.dart';
+import 'package:playshop_app/shared/widgets/blurred_cover.dart';
 import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Le média d'une carte de la grille : photo, vidéo (aperçu), ou texte sur

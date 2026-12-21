@@ -1,8 +1,8 @@
-import 'dart:math' show max;
 import 'dart:async';
+import 'dart:math' show max;
 
-import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/domain/post_source.dart';

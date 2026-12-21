@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:playshop_app/core/network/upload_progress.dart';
+import 'package:playshop_app/shared/utils/format_price.dart';
 
 /// Les trois familles de la maquette 10 : Produits / Services / Gastronomie.
 enum OfferKind { product, service, gastronomy }

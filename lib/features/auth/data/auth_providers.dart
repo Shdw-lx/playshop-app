@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/config/app_config.dart';
-import 'package:playshop_app/features/auth/data/dio_auth_repository.dart';
-import 'package:playshop_app/features/auth/data/profile_providers.dart';
-import 'package:playshop_app/features/auth/domain/auth_repository.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/features/auth/data/dio_auth_repository.dart';
+import 'package:playshop_app/features/auth/domain/auth_repository.dart';
+import 'package:playshop_app/features/profile/data/profile_providers.dart';
 
 /// Implémentation DE DÉVELOPPEMENT : simule le serveur (≈ 0,7 s).
 ///  - connexion refusée si l'e-mail est `fail@test.com`

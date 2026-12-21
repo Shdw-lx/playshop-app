@@ -9,8 +9,8 @@ import 'package:playshop_app/features/shops/data/shop_lifecycle.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
 import 'package:playshop_app/features/shops/presentation/shop_errors.dart';
 import 'package:playshop_app/shared/widgets/ps_button.dart';
-import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:playshop_app/shared/widgets/ps_dialog.dart';
+import 'package:playshop_app/shared/widgets/ps_toast.dart';
 
 /// Brouillon de boutique (propriétaire) : ce qui manque, envoi en
 /// vérification et suppression.

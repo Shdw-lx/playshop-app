@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/feed_tabs.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_pager.dart';
 
 /// Le fil en plein écran, à partir de la carte touchée. Le retour ramène à la grille.
 class FeedViewerPage extends ConsumerWidget {

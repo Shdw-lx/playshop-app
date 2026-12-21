@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/network/absolute_url.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Les photos d'un message : une grande, ou une grille de deux colonnes.
 /// `bytes` (photos de l'appareil) passe avant `urls` (photos du serveur).

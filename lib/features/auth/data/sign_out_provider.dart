@@ -5,12 +5,12 @@ import 'package:playshop_app/core/network/auth_interceptor.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/core/security/token_storage.dart';
-import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/catalog/data/offer_providers.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/interests/data/interests_controller.dart';
+import 'package:playshop_app/features/profile/data/profile_providers.dart';
 import 'package:playshop_app/features/shops/data/shop_draft_store.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
-import 'package:playshop_app/features/interests/data/interests_controller.dart';
 
 /// Déconnexion complète : révoque la session sur le serveur, efface ce qui
 /// est gardé sur l'appareil (profil, publications, offres, favoris) pour

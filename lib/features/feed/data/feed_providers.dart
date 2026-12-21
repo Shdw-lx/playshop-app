@@ -1,13 +1,13 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
+import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/features/feed/data/dio_feed_repository.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
-import 'package:playshop_app/core/security/session_controller.dart';
-import 'package:dio/dio.dart' show CancelToken;
-import 'package:playshop_app/core/network/upload_progress.dart';
 
 final feedRepositoryProvider = Provider<FeedRepository>(
   (ref) => DioFeedRepository(

@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:playshop_app/features/feed/domain/video_edit.dart';
-import 'package:playshop_app/shared/utils/format_price.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:playshop_app/core/network/upload_progress.dart';
+import 'package:playshop_app/features/feed/domain/video_edit.dart';
+import 'package:playshop_app/shared/utils/format_price.dart';
 
 /// Carte de l'offre annoncée par une publication.
 class PostProduct {

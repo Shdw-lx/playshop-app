@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/messaging/data/conversation_filter.dart';
 import 'package:playshop_app/features/messaging/data/messaging_providers.dart';
 import 'package:playshop_app/features/messaging/domain/messaging_repository.dart';
+import 'package:playshop_app/features/messaging/presentation/widgets/conversation_actions_sheet.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/conversation_filters.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/conversation_search_field.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/conversation_tile.dart';
 import 'package:playshop_app/features/messaging/presentation/widgets/messaging_notice.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/features/messaging/presentation/widgets/conversation_actions_sheet.dart';
 
 /// Liste des conversations : titre, recherche, filtres et cartes (maquette 16).
 /// [selectedId] met en évidence la conversation ouverte à droite.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/shared/widgets/ps_round_button.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/shared/widgets/ps_round_button.dart';
 
 /// En-tête du carrousel (P2) : retour, titre et compteur « n / max ».
 class CarouselHeader extends StatelessWidget {

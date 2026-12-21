@@ -1,8 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:playshop_app/features/feed/domain/video_edit.dart';
-import 'package:video_player/video_player.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
+import 'package:video_player/video_player.dart';
 
 /// Matrice de couleurs de l'aperçu (le serveur applique son équivalent).
 List<double>? videoFilterMatrix(VideoFilter f) {

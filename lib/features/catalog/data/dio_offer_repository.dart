@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:playshop_app/core/network/api_endpoints.dart';
+import 'package:playshop_app/core/network/upload_progress.dart';
 import 'package:playshop_app/features/catalog/domain/offer.dart';
 import 'package:playshop_app/features/media/data/media_repository.dart';
 import 'package:playshop_app/features/shops/domain/shop.dart';
-import 'package:playshop_app/core/network/upload_progress.dart';
 
 /// Implémentation RÉELLE : /v1/products, /v1/discover/offers.
 /// Pour l'instant on lit la première page (50 offres) ; la pagination par

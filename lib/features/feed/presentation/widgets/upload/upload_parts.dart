@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/ps_text.dart';
-import 'package:playshop_app/features/feed/domain/upload_job.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/feed/domain/upload_job.dart';
 
 const _violet = PsColors.accent;
 const _blue = PsColors.accentBlue;

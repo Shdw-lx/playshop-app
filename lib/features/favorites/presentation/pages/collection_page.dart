@@ -7,10 +7,10 @@ import 'package:playshop_app/features/favorites/data/collections_controller.dart
 import 'package:playshop_app/features/favorites/data/favorite_providers.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/collection_dialogs.dart';
 import 'package:playshop_app/features/favorites/presentation/widgets/favorite_grid.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 import 'package:playshop_app/shared/widgets/ps_back_button.dart';
 import 'package:playshop_app/shared/widgets/ps_glow_background.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
-import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une collection de favoris. [collectionId] == 'all' : tous les favoris.
 class CollectionPage extends ConsumerWidget {

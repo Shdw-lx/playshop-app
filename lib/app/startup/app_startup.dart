@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
-import 'package:playshop_app/features/auth/data/profile_providers.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/profile/data/profile_providers.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
 
 const _patience = Duration(seconds: 8);

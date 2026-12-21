@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
-import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/immersive_photo.dart';
+import 'package:playshop_app/shared/widgets/ps_media_frame.dart';
 
 /// Média plein écran + voiles + colonne d'actions + légende (maquette I1).
 /// La colonne d'actions est à droite, centrée dans la hauteur ; la légende

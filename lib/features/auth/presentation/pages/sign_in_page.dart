@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/router/auth_navigation.dart';
 import 'package:playshop_app/app/router/routes.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
@@ -10,13 +11,12 @@ import 'package:playshop_app/features/auth/data/auth_providers.dart';
 import 'package:playshop_app/features/auth/domain/auth_repository.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_form_heading.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_mode_switch.dart';
+import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:playshop_app/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:playshop_app/shared/utils/validators.dart';
+import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_text_field.dart';
 import 'package:playshop_app/shared/widgets/ps_waving_hand.dart';
-import 'package:playshop_app/app/router/auth_navigation.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/auth_scaffold.dart';
-import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 
 /// Connexion (maquette 05). Sans Facebook ni Apple : seul Google est proposé.
 class SignInPage extends ConsumerStatefulWidget {

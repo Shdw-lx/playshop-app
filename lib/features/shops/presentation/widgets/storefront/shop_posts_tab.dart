@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
 import 'package:playshop_app/app/router/routes.dart';
-import 'package:playshop_app/features/auth/presentation/widgets/profile/profile_post_tile.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
+import 'package:playshop_app/features/profile/presentation/widgets/profile_post_tile.dart';
 import 'package:playshop_app/features/shops/presentation/widgets/storefront/shop_tab_bodies.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 

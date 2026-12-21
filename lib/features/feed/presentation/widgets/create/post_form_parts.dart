@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/create/post_media_strip.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 const _glass = PsColors.surfaceGlass;
 const _line = PsColors.white10;

@@ -7,9 +7,9 @@ import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/data/feed_providers.dart';
 import 'package:playshop_app/features/feed/domain/post.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/feed/post_card.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 import 'package:playshop_app/shared/widgets/ps_background.dart';
 import 'package:playshop_app/shared/widgets/ps_round_button.dart';
-import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une publication seule (ouverte par un lien partagé ou depuis les favoris).
 class PostDetailPage extends ConsumerWidget {

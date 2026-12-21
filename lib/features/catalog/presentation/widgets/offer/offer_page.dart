@@ -21,9 +21,9 @@ import 'package:playshop_app/features/favorites/presentation/widgets/favorite_ac
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/presentation/open_conversation.dart';
 import 'package:playshop_app/features/shops/data/shop_providers.dart';
+import 'package:playshop_app/shared/utils/navigation.dart';
 import 'package:playshop_app/shared/widgets/blurred_cover.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
-import 'package:playshop_app/shared/utils/navigation.dart';
 
 /// Une fiche d'offre en mode immersif (maquette 2.1). Chaque page garde sa
 /// taille choisie et sa photo courante.

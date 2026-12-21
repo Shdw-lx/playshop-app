@@ -11,13 +11,13 @@ import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_pr
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_rail.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_sheets.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_timeline.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_stub.dart'
+    if (dart.library.js_interop) 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_web.dart';
+import 'package:playshop_app/features/sounds/presentation/sound_sheet.dart';
 import 'package:playshop_app/shared/widgets/ps_coming_soon.dart';
 import 'package:playshop_app/shared/widgets/ps_cta_bar.dart';
 import 'package:playshop_app/shared/widgets/ps_toast.dart';
 import 'package:video_player/video_player.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_stub.dart'
-    if (dart.library.js_interop) 'package:playshop_app/features/feed/presentation/widgets/studio/studio_web_filter_web.dart';
-import 'package:playshop_app/features/sounds/presentation/sound_sheet.dart';
 
 /// Studio de montage (Board A, écran 22). Renvoie la vidéo avec son montage.
 class VideoStudioPage extends StatefulWidget {

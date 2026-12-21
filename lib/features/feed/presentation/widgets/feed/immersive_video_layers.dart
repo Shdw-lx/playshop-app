@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:video_player/video_player.dart';
 
 /// Vidéo nette, centrée ; si elle ne remplit pas l'écran, la même vidéo
 /// floutée occupe tout le fond (web : l'image d'aperçu floutée).

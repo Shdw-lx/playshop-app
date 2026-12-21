@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Aperçu muet de quelques secondes dans une carte, puis retour à l'image.
 /// Deux aperçus au maximum en même temps (données et mémoire).

@@ -5,18 +5,141 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a94fc64-2c15-4a15-af06-fe79b5348d96" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/env/dev.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/env/prod.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/env/staging.example.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/config/env_config.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/constants/app_constants.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/core/network/api_endpoints.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web_dev_config.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/core/config/app_config.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/config/app_config.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/core/network/auth_interceptor.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/network/auth_interceptor.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/core/network/dio_client.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/core/network/dio_client.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/analysis_options.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/analysis_options.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/app/router/app_router.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/app/router/app_router.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/app/router/side_nav_pill.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/app/router/side_nav_pill.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/app/startup/app_startup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/app/startup/app_startup.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/affiliates/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/affiliates/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/auth_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/data/auth_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/dio_auth_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/data/dio_auth_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/dio_profile_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/data/dio_profile_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/handle_checker.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/data/handle_checker.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/onboarding_store.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/onboarding/data/onboarding_store.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/profile_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/data/profile_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/data/sign_out_provider.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/data/sign_out_provider.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/domain/profile_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/domain/profile_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/edit_profile_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/pages/edit_profile_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/forgot_password_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/pages/forgot_password_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/profile_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/pages/profile_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/public_profile_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/pages/public_profile_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/security_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/pages/security_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/settings_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/pages/settings_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_in_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_in_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_up_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/pages/sign_up_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/splash_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/onboarding/presentation/pages/splash_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/statuses_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/pages/statuses_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/pages/welcome_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/onboarding/presentation/pages/welcome_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/auth_widgets.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/auth_widgets.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/onboarding/onboarding_widgets.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/onboarding/presentation/widgets/onboarding_widgets.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_about.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_about.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_banner_wave.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_banner_wave.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_bits.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_bits.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_country.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_country.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_details.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_details.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_edit_fields.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_edit_fields.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_edit_form.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_edit_form.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_edit_hero.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_edit_hero.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_edit_wide.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_edit_wide.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_guest_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_guest_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_handle_status.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_handle_status.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_header_buttons.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_header_buttons.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_identity.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_identity.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_post_tile.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_post_tile.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_posts.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_posts.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_role_chips.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_role_chips.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_stats.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_stats.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/profile_tabs.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_tabs.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/public_profile_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/public_profile_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile/public_profile_identity.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/public_profile_identity.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile_avatar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_avatar.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/profile_menu_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/profile_menu_button.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/settings/settings_card.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/widgets/settings_card.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/settings/settings_menu.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/widgets/settings_menu.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/settings/settings_pane.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/widgets/settings_pane.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/settings/settings_sections.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/settings/presentation/widgets/settings_sections.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/splash_glyphs.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/onboarding/presentation/widgets/splash_glyphs.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/statuses/status_card.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/statuses/status_card.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/statuses/status_glow_card.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/statuses/status_glow_card.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/statuses/status_labels.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/statuses/status_labels.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/auth/presentation/widgets/statuses/statuses_banner.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/profile/presentation/widgets/statuses/statuses_banner.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/bookings/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/bookings/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/data/dio_offer_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/data/dio_offer_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/domain/offer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/domain/offer.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/presentation/screens/my_offers_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/presentation/pages/my_offers_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/presentation/screens/new_offer_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/presentation/pages/new_offer_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/presentation/widgets/offer/offer_actions.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/presentation/widgets/offer/offer_actions.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/catalog/presentation/widgets/offer/offer_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/catalog/presentation/widgets/offer/offer_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/favorites/presentation/pages/collection_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/favorites/presentation/pages/collection_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/favorites/presentation/pages/favorites_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/favorites/presentation/pages/favorites_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/data/dio_feed_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/data/dio_feed_repository.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/data/feed_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/data/feed_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/data/post_list_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/data/post_list_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/domain/post.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/domain/post.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/carousel_editor_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/pages/carousel_editor_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/create_post_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/pages/create_post_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/feed_page.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/feed_viewer_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/pages/feed_viewer_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/post_detail_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/pages/post_detail_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/pages/video_studio_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/pages/video_studio_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/screens/create_post_screen.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/screens/feed_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/screens/feed_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/carousel/carousel_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/carousel/carousel_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_create_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_create_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_details_form.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_details_form.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_form_parts.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_form_parts.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_kind_picker.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/create/post_kind_picker.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/comment_tile.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/comment_tile.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_grid_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_grid_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_split_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_split_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_tile_media.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_tile_media.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_video_preview.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/feed_video_preview.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_frame.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_frame.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video_layers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video_layers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video_progress.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/immersive_video_progress.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/post_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/feed/post_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_crop_panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_crop_panel.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_editor_header.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_editor_header.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_editor_tools.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/photo/photo_editor_tools.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_preview.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_preview.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_rail.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_rail.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_sheets.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_sheets.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_timeline.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/studio/studio_timeline.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/upload/upload_parts.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/upload/upload_parts.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/upload/upload_text.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/feed/presentation/widgets/upload/upload_text.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/loyalty/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/loyalty/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/messaging/data/messaging_providers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/messaging/data/messaging_providers.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/chat_images.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/chat_images.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/conversation_list_pane.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/conversation_list_pane.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/conversation_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/messaging/presentation/widgets/conversation_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/notifications/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/notifications/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/orders/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/orders/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/payments/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/payments/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/services/data/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/services/domain/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/pages/shops_page.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/screens/create_shop_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/pages/create_shop_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/screens/discover_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/pages/discover_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/screens/edit_shop_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/pages/edit_shop_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/screens/my_shops_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/pages/my_shops_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/screens/shop_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/pages/shop_page.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/discover/discover_results.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/discover/discover_results.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/shop_logo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/shop_logo.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/storefront/shop_draft_card.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/storefront/shop_draft_card.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/storefront/shop_posts_tab.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/shops/presentation/widgets/storefront/shop_posts_tab.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/sounds/presentation/sound_import_sheet.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/sounds/presentation/sound_import_sheet.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/sounds/presentation/sound_sheet.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/sounds/presentation/sound_sheet.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/shared/widgets/ps_back_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/shared/widgets/ps_back_button.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/playshop_app.iml" beforeDir="false" afterPath="$PROJECT_DIR$/playshop_app.iml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -67,24 +190,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "web__config",
-    "io.flutter.project.isFirstOpen": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/shdw_mnrch/Desktop/playshop_app",
-    "show.migrate.to.gradle.popup": "false"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;refactor&quot;,
+    &quot;io.flutter.project.isFirstOpen&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/shdw_mnrch/Desktop/playshop_app&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="9a94fc64-2c15-4a15-af06-fe79b5348d96" name="Changes" comment="" />

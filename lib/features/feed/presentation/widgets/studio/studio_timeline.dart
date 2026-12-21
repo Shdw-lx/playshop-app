@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/features/feed/domain/video_edit.dart';
 import 'package:playshop_app/features/feed/presentation/widgets/studio/studio_trim_bar.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Une seule découpe : ce qui est entre les poignées est ce qui sera publié.
 /// Carte de verre sous la vidéo (maquette S3).

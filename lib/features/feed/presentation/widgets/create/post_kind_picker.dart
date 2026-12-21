@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
-import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind.dart';
 import 'package:playshop_app/app/theme/tokens.dart';
+import 'package:playshop_app/features/feed/presentation/widgets/create/post_kind.dart';
 
 const _glass = PsColors.surfaceGlass; // rgba(26,26,34,.55)
 const _line = PsColors.white10; // blanc .10

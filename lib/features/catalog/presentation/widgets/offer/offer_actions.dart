@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:playshop_app/app/l10n/generated/app_localizations.dart';
+import 'package:playshop_app/app/theme/tokens.dart';
 import 'package:playshop_app/shared/widgets/ps_icon.dart';
 import 'package:playshop_app/shared/widgets/ps_ticket_button.dart';
-import 'package:playshop_app/app/theme/tokens.dart';
 
 /// Bas de la carte : bouton ticket « Acheter · prix » et « Message » (icône).
 class OfferActions extends StatelessWidget {

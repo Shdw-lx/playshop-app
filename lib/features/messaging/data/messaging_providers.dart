@@ -2,11 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:playshop_app/core/network/dio_client.dart';
 import 'package:playshop_app/core/security/session_controller.dart';
 import 'package:playshop_app/core/security/token_storage.dart';
+import 'package:playshop_app/features/messaging/data/conversation_filter.dart';
 import 'package:playshop_app/features/messaging/data/dio_messaging_repository.dart';
 import 'package:playshop_app/features/messaging/data/messaging_socket.dart';
 import 'package:playshop_app/features/messaging/domain/messaging.dart';
 import 'package:playshop_app/features/messaging/domain/messaging_repository.dart';
-import 'package:playshop_app/features/messaging/data/conversation_filter.dart';
 
 final messagingSocketProvider = Provider<MessagingSocket>((ref) {
   final base = Uri.parse(ref.watch(dioProvider).options.baseUrl);
